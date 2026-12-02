@@ -1,5 +1,3 @@
-<!-- DRAFT, not committed. -->
-
 # hwyBLAS benchmarks: Eigen's BLAS/LAPACK comparison on a Ryzen 9 5950X
 
 These are single-thread measurements of hwyBLAS against OpenBLAS, Intel oneMKL and AOCL-BLIS, using the benchmark harness of

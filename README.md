@@ -391,6 +391,9 @@ routines, which conjugate a copy of the vectors as the reference CBLAS does.
 
 ## Performance
 
+More detailed single-threaded measurements, also against Eigen and of LAPACK
+routines, are in [doc/benchmarks](doc/benchmarks/README.md).
+
 Single-threaded GFLOP/s on an AMD Ryzen 9 5950X (Zen 3, AVX2), compared
 with OpenBLAS 0.3.34, MKL and AOCL-BLAS, square matrices, `trans = NN`:
 
