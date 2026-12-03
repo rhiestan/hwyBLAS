@@ -330,22 +330,22 @@ blasint Hegv(blasint itype, char jobz, char uplo, blasint n, T* a, blasint lda,
     info = -8;
   }
 
-  blasint lwkopt = 0;
+  Wsize lwkopt = 0;
   if (info == 0) {
     const char opts[2] = {uplo, '\0'};
     const blasint nb =
         Ilaenv<T>(1, RealOrComplex<T>("SYTRD", "HETRD"), opts, n, -1, -1, -1);
-    blasint lwkmin;
+    Wsize lwkmin = 0;
     if constexpr (kComplex) {
-      lwkmin = Max<blasint>(1, 2 * n - 1);
-      lwkopt = Max<blasint>(1, (nb + 1) * n);
+      lwkmin = Max<Wsize>(1, 2 * n - 1);
+      lwkopt = Max<Wsize>(1, (nb + 1) * n);
     } else {
-      lwkmin = Max<blasint>(1, 3 * n - 1);
-      lwkopt = Max(lwkmin, (nb + 2) * n);
+      lwkmin = Max<Wsize>(1, 3 * n - 1);
+      lwkopt = Max<Wsize>(lwkmin, (nb + 2) * n);
     }
     WORK(1) = WorkSize<T>(lwkopt);
 
-    if (lwork < lwkmin && !lquery) info = -11;
+    if (WorkTooSmall(lwork, lwkmin, lquery)) info = -11;
   }
 
   if (info != 0) {
@@ -401,17 +401,18 @@ blasint Hegvd(blasint itype, char jobz, char uplo, blasint n, T* a, blasint lda,
   if constexpr (kComplex) lquery = lquery || lrwork == -1;
 
   blasint info = 0;
-  blasint lwmin, lrwmin = 1, liwmin;
+  blasint liwmin;
+  Wsize lwmin = 0, lrwmin = 1;
   if (n <= 1) {
     lwmin = 1;
     lrwmin = 1;
     liwmin = 1;
   } else if (wantz) {
     if constexpr (kComplex) {
-      lwmin = 2 * n + n * n;
-      lrwmin = 1 + 5 * n + 2 * n * n;
+      lwmin = 2 * n + Wsize(n) * n;
+      lrwmin = 1 + 5 * n + 2 * Wsize(n) * n;
     } else {
-      lwmin = 1 + 6 * n + 2 * (n * n);
+      lwmin = 1 + 6 * n + 2 * (Wsize(n) * n);
     }
     liwmin = 3 + 5 * n;
   } else {
@@ -423,8 +424,8 @@ blasint Hegvd(blasint itype, char jobz, char uplo, blasint n, T* a, blasint lda,
     }
     liwmin = 1;
   }
-  blasint lopt = lwmin;
-  blasint lropt = lrwmin;
+  Wsize lopt = lwmin;
+  Wsize lropt = lrwmin;
   blasint liopt = liwmin;
   if (itype < 1 || itype > 3) {
     info = -1;
@@ -445,9 +446,9 @@ blasint Hegvd(blasint itype, char jobz, char uplo, blasint n, T* a, blasint lda,
     if constexpr (kComplex) RWORK(1) = WorkSize<R>(lropt);
     IWORK(1) = liopt;
 
-    if (lwork < lwmin && !lquery) {
+    if (WorkTooSmall(lwork, lwmin, lquery)) {
       info = -11;
-    } else if (kComplex && lrwork < lrwmin && !lquery) {
+    } else if (kComplex && WorkTooSmall(lrwork, lrwmin, lquery)) {
       info = -13;
     } else if (liwork < liwmin && !lquery) {
       info = kComplex ? -15 : -13;

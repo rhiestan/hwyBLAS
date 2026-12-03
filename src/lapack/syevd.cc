@@ -71,7 +71,8 @@ blasint Heevd(char jobz, char uplo, blasint n, T* a, blasint lda, RealT<T>* w,
     info = -5;
   }
 
-  blasint lwmin = 1, lrwmin = 1, liwmin = 1, lopt = 1, lropt = 1, liopt = 1;
+  blasint liwmin = 1, liopt = 1;
+  Wsize lwmin = 1, lrwmin = 1, lopt = 1, lropt = 1;
   if (info == 0) {
     if (n <= 1) {
       liwmin = 1;
@@ -84,10 +85,10 @@ blasint Heevd(char jobz, char uplo, blasint n, T* a, blasint lda, RealT<T>* w,
       if (wantz) {
         liwmin = 3 + 5 * n;
         if constexpr (kComplex) {
-          lwmin = 2 * n + n * n;
-          lrwmin = 1 + 5 * n + 2 * (n * n);
+          lwmin = 2 * n + Wsize(n) * n;
+          lrwmin = 1 + 5 * n + 2 * (Wsize(n) * n);
         } else {
-          lwmin = 1 + 6 * n + 2 * (n * n);
+          lwmin = 1 + 6 * n + 2 * (Wsize(n) * n);
         }
       } else {
         liwmin = 1;
@@ -100,7 +101,7 @@ blasint Heevd(char jobz, char uplo, blasint n, T* a, blasint lda, RealT<T>* w,
       }
       const blasint nb =
           Ilaenv<T>(1, RealOrComplex<T>("SYTRD", "HETRD"), opts, n, -1, -1, -1);
-      lopt = Max(lwmin, (kComplex ? 1 : 2) * n + n * nb);
+      lopt = Max<Wsize>(lwmin, (kComplex ? 1 : 2) * n + n * nb);
       lropt = lrwmin;
       liopt = liwmin;
     }
@@ -108,9 +109,9 @@ blasint Heevd(char jobz, char uplo, blasint n, T* a, blasint lda, RealT<T>* w,
     if constexpr (kComplex) RWORK(1) = WorkSize<R>(lropt);
     IWORK(1) = liopt;
 
-    if (lwork < lwmin && !lquery) {
+    if (WorkTooSmall(lwork, lwmin, lquery)) {
       info = -8;
-    } else if (kComplex && lrwork < lrwmin && !lquery) {
+    } else if (kComplex && WorkTooSmall(lrwork, lrwmin, lquery)) {
       info = -10;
     } else if (liwork < liwmin && !lquery) {
       info = kComplex ? -12 : -10;
@@ -236,9 +237,9 @@ blasint Stevd(char jobz, blasint n, R* d, R* e, R* z, blasint ldz, R* work,
 
   blasint info = 0;
   blasint liwmin = 1;
-  blasint lwmin = 1;
+  Wsize lwmin = 1;
   if (n > 1 && wantz) {
-    lwmin = 1 + 4 * n + (n * n);
+    lwmin = 1 + 4 * n + (Wsize(n) * n);
     liwmin = 3 + 5 * n;
   }
 
@@ -254,7 +255,7 @@ blasint Stevd(char jobz, blasint n, R* d, R* e, R* z, blasint ldz, R* work,
     WORK(1) = WorkSize<R>(lwmin);
     IWORK(1) = liwmin;
 
-    if (lwork < lwmin && !lquery) {
+    if (WorkTooSmall(lwork, lwmin, lquery)) {
       info = -8;
     } else if (liwork < liwmin && !lquery) {
       info = -10;

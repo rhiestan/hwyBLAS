@@ -41,13 +41,13 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
   const Matrix<R> U(u, ldu);
   const Matrix<R> VT(vt, ldvt);
   const Vector<R> WORK(work);
-  blasint bdspac, blk, chunk, i, ie, il, ir, iscl, itau, itaup, itauq, iu, ivt,
-      ldwkvt, ldwrkl, ldwrkr, ldwrku, lwork_dgebrd_mm, lwork_dgebrd_mn,
-      lwork_dgebrd_nn, lwork_dgelqf_mn, lwork_dgeqrf_mn, lwork_dorglq_mn,
-      lwork_dorglq_nn, lwork_dorgqr_mm, lwork_dorgqr_mn, lwork_dormbr_prt_mm,
+  blasint blk, chunk, i, ie, il, ir, iscl, itau, itaup, itauq, iu, ivt, ldwkvt,
+      ldwrkl, ldwrkr, ldwrku, lwork_dgebrd_mm, lwork_dgebrd_mn, lwork_dgebrd_nn,
+      lwork_dgelqf_mn, lwork_dgeqrf_mn, lwork_dorglq_mn, lwork_dorglq_nn,
+      lwork_dorgqr_mm, lwork_dorgqr_mn, lwork_dormbr_prt_mm,
       lwork_dormbr_prt_mn, lwork_dormbr_prt_nn, lwork_dormbr_qln_mm,
-      lwork_dormbr_qln_mn, lwork_dormbr_qln_nn, maxwrk, minmn, minwrk, mnthr,
-      nwork, wrkbl;
+      lwork_dormbr_qln_mn, lwork_dormbr_qln_nn, minmn, mnthr, nwork;
+  Wsize bdspac = 0, maxwrk = 0, minwrk = 0, wrkbl = 0;
   bool lquery, wntqa, wntqas, wntqn, wntqo, wntqs;
   R anrm, bignum, eps, smlnum;
   blasint info = 0;
@@ -90,7 +90,7 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
         // keep 7*N for backwards compatibility.
         bdspac = 7 * n;
       } else {
-        bdspac = 3 * n * n + 4 * n;
+        bdspac = 3 * Wsize(n) * n + 4 * n;
       }
       // Compute space preferred for each routine
       Gebrd(m, n, DUM.ptr(1), m, DUM.ptr(1), DUM.ptr(1), DUM.ptr(1), DUM.ptr(1),
@@ -123,66 +123,66 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
         if (wntqn) {
           // Path 1 (M >> N, JOBZ='N')
           wrkbl = n + lwork_dgeqrf_mn;
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dgebrd_nn);
-          maxwrk = Max<blasint>(wrkbl, bdspac + n);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dgebrd_nn);
+          maxwrk = Max<Wsize>(wrkbl, bdspac + n);
           minwrk = bdspac + n;
         } else if (wntqo) {
           // Path 2 (M >> N, JOBZ='O')
           wrkbl = n + lwork_dgeqrf_mn;
-          wrkbl = Max<blasint>(wrkbl, n + lwork_dorgqr_mn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dgebrd_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_qln_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + bdspac);
-          maxwrk = wrkbl + 2 * n * n;
-          minwrk = bdspac + 2 * n * n + 3 * n;
+          wrkbl = Max<Wsize>(wrkbl, n + lwork_dorgqr_mn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dgebrd_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_qln_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + bdspac);
+          maxwrk = wrkbl + 2 * Wsize(n) * n;
+          minwrk = bdspac + 2 * Wsize(n) * n + 3 * n;
         } else if (wntqs) {
           // Path 3 (M >> N, JOBZ='S')
           wrkbl = n + lwork_dgeqrf_mn;
-          wrkbl = Max<blasint>(wrkbl, n + lwork_dorgqr_mn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dgebrd_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_qln_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + bdspac);
-          maxwrk = wrkbl + n * n;
-          minwrk = bdspac + n * n + 3 * n;
+          wrkbl = Max<Wsize>(wrkbl, n + lwork_dorgqr_mn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dgebrd_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_qln_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + bdspac);
+          maxwrk = wrkbl + Wsize(n) * n;
+          minwrk = bdspac + Wsize(n) * n + 3 * n;
         } else if (wntqa) {
           // Path 4 (M >> N, JOBZ='A')
           wrkbl = n + lwork_dgeqrf_mn;
-          wrkbl = Max<blasint>(wrkbl, n + lwork_dorgqr_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dgebrd_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_qln_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + bdspac);
-          maxwrk = wrkbl + n * n;
-          minwrk = n * n + Max<blasint>(3 * n + bdspac, n + m);
+          wrkbl = Max<Wsize>(wrkbl, n + lwork_dorgqr_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dgebrd_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_qln_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + bdspac);
+          maxwrk = wrkbl + Wsize(n) * n;
+          minwrk = Wsize(n) * n + Max<Wsize>(3 * n + bdspac, n + m);
         }
       } else {
         // Path 5 (M >= N, but not much larger)
         wrkbl = 3 * n + lwork_dgebrd_mn;
         if (wntqn) {
           // Path 5n (M >= N, jobz='N')
-          maxwrk = Max<blasint>(wrkbl, 3 * n + bdspac);
-          minwrk = 3 * n + Max<blasint>(m, bdspac);
+          maxwrk = Max<Wsize>(wrkbl, 3 * n + bdspac);
+          minwrk = 3 * n + Max<Wsize>(m, bdspac);
         } else if (wntqo) {
           // Path 5o (M >= N, jobz='O')
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_qln_mn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + bdspac);
-          maxwrk = wrkbl + m * n;
-          minwrk = 3 * n + Max<blasint>(m, n * n + bdspac);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_qln_mn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + bdspac);
+          maxwrk = wrkbl + Wsize(m) * n;
+          minwrk = 3 * n + Max<Wsize>(m, Wsize(n) * n + bdspac);
         } else if (wntqs) {
           // Path 5s (M >= N, jobz='S')
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_qln_mn);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
-          maxwrk = Max<blasint>(wrkbl, 3 * n + bdspac);
-          minwrk = 3 * n + Max<blasint>(m, bdspac);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_qln_mn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
+          maxwrk = Max<Wsize>(wrkbl, 3 * n + bdspac);
+          minwrk = 3 * n + Max<Wsize>(m, bdspac);
         } else if (wntqa) {
           // Path 5a (M >= N, jobz='A')
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_qln_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
-          maxwrk = Max<blasint>(wrkbl, 3 * n + bdspac);
-          minwrk = 3 * n + Max<blasint>(m, bdspac);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_qln_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * n + lwork_dormbr_prt_nn);
+          maxwrk = Max<Wsize>(wrkbl, 3 * n + bdspac);
+          minwrk = 3 * n + Max<Wsize>(m, bdspac);
         }
       }
     } else if (minmn > 0) {
@@ -192,7 +192,7 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
         // keep 7*N for backwards compatibility.
         bdspac = 7 * m;
       } else {
-        bdspac = 3 * m * m + 4 * m;
+        bdspac = 3 * Wsize(m) * m + 4 * m;
       }
       // Compute space preferred for each routine
       Gebrd(m, n, DUM.ptr(1), m, DUM.ptr(1), DUM.ptr(1), DUM.ptr(1), DUM.ptr(1),
@@ -224,72 +224,72 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
         if (wntqn) {
           // Path 1t (N >> M, JOBZ='N')
           wrkbl = m + lwork_dgelqf_mn;
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dgebrd_mm);
-          maxwrk = Max<blasint>(wrkbl, bdspac + m);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dgebrd_mm);
+          maxwrk = Max<Wsize>(wrkbl, bdspac + m);
           minwrk = bdspac + m;
         } else if (wntqo) {
           // Path 2t (N >> M, JOBZ='O')
           wrkbl = m + lwork_dgelqf_mn;
-          wrkbl = Max<blasint>(wrkbl, m + lwork_dorglq_mn);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dgebrd_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_prt_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + bdspac);
-          maxwrk = wrkbl + 2 * m * m;
-          minwrk = bdspac + 2 * m * m + 3 * m;
+          wrkbl = Max<Wsize>(wrkbl, m + lwork_dorglq_mn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dgebrd_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_prt_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + bdspac);
+          maxwrk = wrkbl + 2 * Wsize(m) * m;
+          minwrk = bdspac + 2 * Wsize(m) * m + 3 * m;
         } else if (wntqs) {
           // Path 3t (N >> M, JOBZ='S')
           wrkbl = m + lwork_dgelqf_mn;
-          wrkbl = Max<blasint>(wrkbl, m + lwork_dorglq_mn);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dgebrd_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_prt_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + bdspac);
-          maxwrk = wrkbl + m * m;
-          minwrk = bdspac + m * m + 3 * m;
+          wrkbl = Max<Wsize>(wrkbl, m + lwork_dorglq_mn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dgebrd_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_prt_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + bdspac);
+          maxwrk = wrkbl + Wsize(m) * m;
+          minwrk = bdspac + Wsize(m) * m + 3 * m;
         } else if (wntqa) {
           // Path 4t (N >> M, JOBZ='A')
           wrkbl = m + lwork_dgelqf_mn;
-          wrkbl = Max<blasint>(wrkbl, m + lwork_dorglq_nn);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dgebrd_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_prt_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + bdspac);
-          maxwrk = wrkbl + m * m;
-          minwrk = m * m + Max<blasint>(3 * m + bdspac, m + n);
+          wrkbl = Max<Wsize>(wrkbl, m + lwork_dorglq_nn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dgebrd_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_prt_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + bdspac);
+          maxwrk = wrkbl + Wsize(m) * m;
+          minwrk = Wsize(m) * m + Max<Wsize>(3 * m + bdspac, m + n);
         }
       } else {
         // Path 5t (N > M, but not much larger)
         wrkbl = 3 * m + lwork_dgebrd_mn;
         if (wntqn) {
           // Path 5tn (N > M, jobz='N')
-          maxwrk = Max<blasint>(wrkbl, 3 * m + bdspac);
-          minwrk = 3 * m + Max<blasint>(n, bdspac);
+          maxwrk = Max<Wsize>(wrkbl, 3 * m + bdspac);
+          minwrk = 3 * m + Max<Wsize>(n, bdspac);
         } else if (wntqo) {
           // Path 5to (N > M, jobz='O')
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_prt_mn);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + bdspac);
-          maxwrk = wrkbl + m * n;
-          minwrk = 3 * m + Max<blasint>(n, m * m + bdspac);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_prt_mn);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + bdspac);
+          maxwrk = wrkbl + Wsize(m) * n;
+          minwrk = 3 * m + Max<Wsize>(n, Wsize(m) * m + bdspac);
         } else if (wntqs) {
           // Path 5ts (N > M, jobz='S')
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_prt_mn);
-          maxwrk = Max<blasint>(wrkbl, 3 * m + bdspac);
-          minwrk = 3 * m + Max<blasint>(n, bdspac);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_prt_mn);
+          maxwrk = Max<Wsize>(wrkbl, 3 * m + bdspac);
+          minwrk = 3 * m + Max<Wsize>(n, bdspac);
         } else if (wntqa) {
           // Path 5ta (N > M, jobz='A')
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
-          wrkbl = Max<blasint>(wrkbl, 3 * m + lwork_dormbr_prt_nn);
-          maxwrk = Max<blasint>(wrkbl, 3 * m + bdspac);
-          minwrk = 3 * m + Max<blasint>(n, bdspac);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_qln_mm);
+          wrkbl = Max<Wsize>(wrkbl, 3 * m + lwork_dormbr_prt_nn);
+          maxwrk = Max<Wsize>(wrkbl, 3 * m + bdspac);
+          minwrk = 3 * m + Max<Wsize>(n, bdspac);
         }
       }
     }
-    maxwrk = Max<blasint>(maxwrk, minwrk);
+    maxwrk = Max<Wsize>(maxwrk, minwrk);
     WORK(1) = WorkSize<T>(maxwrk);
-    if (lwork < minwrk && !lquery) {
+    if (WorkTooSmall(lwork, minwrk, lquery)) {
       info = -12;
     }
   }
@@ -357,10 +357,10 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
         // N right singular vectors to be computed in VT
         ir = 1;
         // WORK(IR) is LDWRKR by N
-        if (lwork >= lda * n + n * n + 3 * n + bdspac) {
+        if (lwork >= Wsize(lda) * n + Wsize(n) * n + 3 * n + bdspac) {
           ldwrkr = lda;
         } else {
-          ldwrkr = (lwork - n * n - 3 * n - bdspac) / n;
+          ldwrkr = static_cast<blasint>((lwork - n * n - 3 * n - bdspac) / n);
         }
         itau = ir + ldwrkr * n;
         nwork = itau + n;
@@ -537,7 +537,7 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
       } else if (wntqo) {
         // Path 5o (M >= N, JOBZ='O')
         iu = nwork;
-        if (lwork >= m * n + 3 * n + bdspac) {
+        if (lwork >= Wsize(m) * n + 3 * n + bdspac) {
           // WORK( IU ) is M by N
           ldwrku = m;
           nwork = iu + ldwrku * n;
@@ -564,7 +564,7 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
         // Workspace: prefer 3*N [e, tauq, taup] + N*N [U] + N*NB [work]
         Unmbr('P', 'R', 'T', n, n, n, a, lda, WORK.ptr(itaup), vt, ldvt,
               WORK.ptr(nwork), lwork - nwork + 1);
-        if (lwork >= m * n + 3 * n + bdspac) {
+        if (lwork >= Wsize(m) * n + 3 * n + bdspac) {
           // Path 5o-fast
           // Overwrite WORK(IU) by left singular vectors of A
           // Workspace: need   3*N [e, tauq, taup] + M*N [U] + N    [work]
@@ -670,7 +670,7 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
         // WORK(IVT) is M by M
         // WORK(IL)  is M by M; it is later resized to M by chunk for gemm
         il = ivt + m * m;
-        if (lwork >= m * n + m * m + 3 * m + bdspac) {
+        if (lwork >= Wsize(m) * n + Wsize(m) * m + 3 * m + bdspac) {
           ldwrkl = m;
           chunk = n;
         } else {
@@ -852,7 +852,7 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
         // Path 5to (N > M, JOBZ='O')
         ldwkvt = m;
         ivt = nwork;
-        if (lwork >= m * n + 3 * m + bdspac) {
+        if (lwork >= Wsize(m) * n + 3 * m + bdspac) {
           // WORK( IVT ) is M by N
           Laset('F', m, n, zero, zero, WORK.ptr(ivt), ldwkvt);
           nwork = ivt + ldwkvt * n;
@@ -876,7 +876,7 @@ blasint GesddReal(char jobz, blasint m, blasint n, T* a, blasint lda, T* s,
         // Workspace: prefer 3*M [e, tauq, taup] + M*M [VT] + M*NB [work]
         Unmbr('Q', 'L', 'N', m, m, n, a, lda, WORK.ptr(itauq), u, ldu,
               WORK.ptr(nwork), lwork - nwork + 1);
-        if (lwork >= m * n + 3 * m + bdspac) {
+        if (lwork >= Wsize(m) * n + 3 * m + bdspac) {
           // Path 5to-fast
           // Overwrite WORK(IVT) by left singular vectors of A
           // Workspace: need   3*M [e, tauq, taup] + M*N [VT] + M    [work]
@@ -985,8 +985,9 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
       lwork_zungbr_p_nn, lwork_zungbr_q_mm, lwork_zungbr_q_mn, lwork_zunglq_mn,
       lwork_zunglq_nn, lwork_zungqr_mm, lwork_zungqr_mn, lwork_zunmbr_prc_mm,
       lwork_zunmbr_prc_mn, lwork_zunmbr_prc_nn, lwork_zunmbr_qln_mm,
-      lwork_zunmbr_qln_mn, lwork_zunmbr_qln_nn, maxwrk, minmn, minwrk, mnthr1,
-      mnthr2, nrwork, nwork, wrkbl;
+      lwork_zunmbr_qln_mn, lwork_zunmbr_qln_nn, minmn, mnthr1, mnthr2, nrwork,
+      nwork;
+  Wsize maxwrk = 0, minwrk = 0, wrkbl = 0;
   bool lquery, wntqa, wntqas, wntqn, wntqo, wntqs;
   R anrm, bignum, eps, smlnum;
   blasint info = 0;
@@ -1066,35 +1067,35 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         if (wntqn) {
           // Path 1 (M >> N, JOBZ='N')
           maxwrk = n + lwork_zgeqrf_mn;
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zgebrd_nn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zgebrd_nn);
           minwrk = 3 * n;
         } else if (wntqo) {
           // Path 2 (M >> N, JOBZ='O')
           wrkbl = n + lwork_zgeqrf_mn;
-          wrkbl = Max<blasint>(wrkbl, n + lwork_zungqr_mn);
-          wrkbl = Max<blasint>(wrkbl, 2 * n + lwork_zgebrd_nn);
-          wrkbl = Max<blasint>(wrkbl, 2 * n + lwork_zunmbr_qln_nn);
-          wrkbl = Max<blasint>(wrkbl, 2 * n + lwork_zunmbr_prc_nn);
-          maxwrk = m * n + n * n + wrkbl;
-          minwrk = 2 * n * n + 3 * n;
+          wrkbl = Max<Wsize>(wrkbl, n + lwork_zungqr_mn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * n + lwork_zgebrd_nn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * n + lwork_zunmbr_qln_nn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * n + lwork_zunmbr_prc_nn);
+          maxwrk = Wsize(m) * n + Wsize(n) * n + wrkbl;
+          minwrk = 2 * Wsize(n) * n + 3 * n;
         } else if (wntqs) {
           // Path 3 (M >> N, JOBZ='S')
           wrkbl = n + lwork_zgeqrf_mn;
-          wrkbl = Max<blasint>(wrkbl, n + lwork_zungqr_mn);
-          wrkbl = Max<blasint>(wrkbl, 2 * n + lwork_zgebrd_nn);
-          wrkbl = Max<blasint>(wrkbl, 2 * n + lwork_zunmbr_qln_nn);
-          wrkbl = Max<blasint>(wrkbl, 2 * n + lwork_zunmbr_prc_nn);
-          maxwrk = n * n + wrkbl;
-          minwrk = n * n + 3 * n;
+          wrkbl = Max<Wsize>(wrkbl, n + lwork_zungqr_mn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * n + lwork_zgebrd_nn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * n + lwork_zunmbr_qln_nn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * n + lwork_zunmbr_prc_nn);
+          maxwrk = Wsize(n) * n + wrkbl;
+          minwrk = Wsize(n) * n + 3 * n;
         } else if (wntqa) {
           // Path 4 (M >> N, JOBZ='A')
           wrkbl = n + lwork_zgeqrf_mn;
-          wrkbl = Max<blasint>(wrkbl, n + lwork_zungqr_mm);
-          wrkbl = Max<blasint>(wrkbl, 2 * n + lwork_zgebrd_nn);
-          wrkbl = Max<blasint>(wrkbl, 2 * n + lwork_zunmbr_qln_nn);
-          wrkbl = Max<blasint>(wrkbl, 2 * n + lwork_zunmbr_prc_nn);
-          maxwrk = n * n + wrkbl;
-          minwrk = n * n + Max<blasint>(3 * n, n + m);
+          wrkbl = Max<Wsize>(wrkbl, n + lwork_zungqr_mm);
+          wrkbl = Max<Wsize>(wrkbl, 2 * n + lwork_zgebrd_nn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * n + lwork_zunmbr_qln_nn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * n + lwork_zunmbr_prc_nn);
+          maxwrk = Wsize(n) * n + wrkbl;
+          minwrk = Wsize(n) * n + Max<Wsize>(3 * n, n + m);
         }
       } else if (m >= mnthr2) {
         // Path 5 (M >> N, but not as much as MNTHR1)
@@ -1102,18 +1103,18 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         minwrk = 2 * n + m;
         if (wntqo) {
           // Path 5o (M >> N, JOBZ='O')
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zungbr_p_nn);
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zungbr_q_mn);
-          maxwrk = maxwrk + m * n;
-          minwrk = minwrk + n * n;
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zungbr_p_nn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zungbr_q_mn);
+          maxwrk = maxwrk + Wsize(m) * n;
+          minwrk = minwrk + Wsize(n) * n;
         } else if (wntqs) {
           // Path 5s (M >> N, JOBZ='S')
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zungbr_p_nn);
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zungbr_q_mn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zungbr_p_nn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zungbr_q_mn);
         } else if (wntqa) {
           // Path 5a (M >> N, JOBZ='A')
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zungbr_p_nn);
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zungbr_q_mm);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zungbr_p_nn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zungbr_q_mm);
         }
       } else {
         // Path 6 (M >= N, but not much larger)
@@ -1121,18 +1122,18 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         minwrk = 2 * n + m;
         if (wntqo) {
           // Path 6o (M >= N, JOBZ='O')
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zunmbr_prc_nn);
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zunmbr_qln_mn);
-          maxwrk = maxwrk + m * n;
-          minwrk = minwrk + n * n;
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zunmbr_prc_nn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zunmbr_qln_mn);
+          maxwrk = maxwrk + Wsize(m) * n;
+          minwrk = minwrk + Wsize(n) * n;
         } else if (wntqs) {
           // Path 6s (M >= N, JOBZ='S')
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zunmbr_qln_mn);
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zunmbr_prc_nn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zunmbr_qln_mn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zunmbr_prc_nn);
         } else if (wntqa) {
           // Path 6a (M >= N, JOBZ='A')
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zunmbr_qln_mm);
-          maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zunmbr_prc_nn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zunmbr_qln_mm);
+          maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zunmbr_prc_nn);
         }
       }
     } else if (minmn > 0) {
@@ -1176,35 +1177,35 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         if (wntqn) {
           // Path 1t (N >> M, JOBZ='N')
           maxwrk = m + lwork_zgelqf_mn;
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zgebrd_mm);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zgebrd_mm);
           minwrk = 3 * m;
         } else if (wntqo) {
           // Path 2t (N >> M, JOBZ='O')
           wrkbl = m + lwork_zgelqf_mn;
-          wrkbl = Max<blasint>(wrkbl, m + lwork_zunglq_mn);
-          wrkbl = Max<blasint>(wrkbl, 2 * m + lwork_zgebrd_mm);
-          wrkbl = Max<blasint>(wrkbl, 2 * m + lwork_zunmbr_qln_mm);
-          wrkbl = Max<blasint>(wrkbl, 2 * m + lwork_zunmbr_prc_mm);
-          maxwrk = m * n + m * m + wrkbl;
-          minwrk = 2 * m * m + 3 * m;
+          wrkbl = Max<Wsize>(wrkbl, m + lwork_zunglq_mn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * m + lwork_zgebrd_mm);
+          wrkbl = Max<Wsize>(wrkbl, 2 * m + lwork_zunmbr_qln_mm);
+          wrkbl = Max<Wsize>(wrkbl, 2 * m + lwork_zunmbr_prc_mm);
+          maxwrk = Wsize(m) * n + Wsize(m) * m + wrkbl;
+          minwrk = 2 * Wsize(m) * m + 3 * m;
         } else if (wntqs) {
           // Path 3t (N >> M, JOBZ='S')
           wrkbl = m + lwork_zgelqf_mn;
-          wrkbl = Max<blasint>(wrkbl, m + lwork_zunglq_mn);
-          wrkbl = Max<blasint>(wrkbl, 2 * m + lwork_zgebrd_mm);
-          wrkbl = Max<blasint>(wrkbl, 2 * m + lwork_zunmbr_qln_mm);
-          wrkbl = Max<blasint>(wrkbl, 2 * m + lwork_zunmbr_prc_mm);
-          maxwrk = m * m + wrkbl;
-          minwrk = m * m + 3 * m;
+          wrkbl = Max<Wsize>(wrkbl, m + lwork_zunglq_mn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * m + lwork_zgebrd_mm);
+          wrkbl = Max<Wsize>(wrkbl, 2 * m + lwork_zunmbr_qln_mm);
+          wrkbl = Max<Wsize>(wrkbl, 2 * m + lwork_zunmbr_prc_mm);
+          maxwrk = Wsize(m) * m + wrkbl;
+          minwrk = Wsize(m) * m + 3 * m;
         } else if (wntqa) {
           // Path 4t (N >> M, JOBZ='A')
           wrkbl = m + lwork_zgelqf_mn;
-          wrkbl = Max<blasint>(wrkbl, m + lwork_zunglq_nn);
-          wrkbl = Max<blasint>(wrkbl, 2 * m + lwork_zgebrd_mm);
-          wrkbl = Max<blasint>(wrkbl, 2 * m + lwork_zunmbr_qln_mm);
-          wrkbl = Max<blasint>(wrkbl, 2 * m + lwork_zunmbr_prc_mm);
-          maxwrk = m * m + wrkbl;
-          minwrk = m * m + Max<blasint>(3 * m, m + n);
+          wrkbl = Max<Wsize>(wrkbl, m + lwork_zunglq_nn);
+          wrkbl = Max<Wsize>(wrkbl, 2 * m + lwork_zgebrd_mm);
+          wrkbl = Max<Wsize>(wrkbl, 2 * m + lwork_zunmbr_qln_mm);
+          wrkbl = Max<Wsize>(wrkbl, 2 * m + lwork_zunmbr_prc_mm);
+          maxwrk = Wsize(m) * m + wrkbl;
+          minwrk = Wsize(m) * m + Max<Wsize>(3 * m, m + n);
         }
       } else if (n >= mnthr2) {
         // Path 5t (N >> M, but not as much as MNTHR1)
@@ -1212,18 +1213,18 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         minwrk = 2 * m + n;
         if (wntqo) {
           // Path 5to (N >> M, JOBZ='O')
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zungbr_q_mm);
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zungbr_p_mn);
-          maxwrk = maxwrk + m * n;
-          minwrk = minwrk + m * m;
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zungbr_q_mm);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zungbr_p_mn);
+          maxwrk = maxwrk + Wsize(m) * n;
+          minwrk = minwrk + Wsize(m) * m;
         } else if (wntqs) {
           // Path 5ts (N >> M, JOBZ='S')
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zungbr_q_mm);
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zungbr_p_mn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zungbr_q_mm);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zungbr_p_mn);
         } else if (wntqa) {
           // Path 5ta (N >> M, JOBZ='A')
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zungbr_q_mm);
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zungbr_p_nn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zungbr_q_mm);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zungbr_p_nn);
         }
       } else {
         // Path 6t (N > M, but not much larger)
@@ -1231,26 +1232,29 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         minwrk = 2 * m + n;
         if (wntqo) {
           // Path 6to (N > M, JOBZ='O')
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zunmbr_qln_mm);
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zunmbr_prc_mn);
-          maxwrk = maxwrk + m * n;
-          minwrk = minwrk + m * m;
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zunmbr_qln_mm);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zunmbr_prc_mn);
+          maxwrk = maxwrk + Wsize(m) * n;
+          minwrk = minwrk + Wsize(m) * m;
         } else if (wntqs) {
           // Path 6ts (N > M, JOBZ='S')
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zunmbr_qln_mm);
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zunmbr_prc_mn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zunmbr_qln_mm);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zunmbr_prc_mn);
         } else if (wntqa) {
           // Path 6ta (N > M, JOBZ='A')
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zunmbr_qln_mm);
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zunmbr_prc_nn);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zunmbr_qln_mm);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zunmbr_prc_nn);
         }
       }
     }
-    maxwrk = Max<blasint>(maxwrk, minwrk);
+    maxwrk = Max<Wsize>(maxwrk, minwrk);
   }
   if (info == 0) {
     WORK(1) = WorkSize<T>(maxwrk);
-    if (lwork < minwrk && !lquery) {
+    // RWORK has no length argument. With singular vectors xBDSDC gets a part
+    // of it as its WORK, indexed with 32 bits up to 3*MIN(M,N)**2.
+    const Wsize rsize = wntqn ? 0 : 3 * Wsize(minmn) * minmn + 4 * Wsize(minmn);
+    if (WorkTooSmall(lwork, minwrk, lquery) || rsize > kMaxWorkspace) {
       info = -12;
     }
   }
@@ -1323,7 +1327,7 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         // WORK(IU) is N by N
         ldwrku = n;
         ir = iu + ldwrku * n;
-        if (lwork >= m * n + n * n + 3 * n) {
+        if (lwork >= Wsize(m) * n + Wsize(n) * n + 3 * n) {
           // WORK(IR) is M by N
           ldwrkr = m;
         } else {
@@ -1571,7 +1575,7 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         // RWorkspace: need   0
         Ungbr('Q', m, n, n, a, lda, WORK.ptr(itauq), WORK.ptr(nwork),
               lwork - nwork + 1);
-        if (lwork >= m * n + 3 * n) {
+        if (lwork >= Wsize(m) * n + 3 * n) {
           // WORK( IU ) is M by N
           ldwrku = m;
         } else {
@@ -1719,7 +1723,7 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         iru = nrwork;
         irvt = iru + n * n;
         nrwork = irvt + n * n;
-        if (lwork >= m * n + 3 * n) {
+        if (lwork >= Wsize(m) * n + 3 * n) {
           // WORK( IU ) is M by N
           ldwrku = m;
         } else {
@@ -1744,7 +1748,7 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         Lacp2('F', n, n, RWORK.ptr(irvt), n, vt, ldvt);
         Unmbr('P', 'R', 'C', n, n, n, a, lda, WORK.ptr(itaup), vt, ldvt,
               WORK.ptr(nwork), lwork - nwork + 1);
-        if (lwork >= m * n + 3 * n) {
+        if (lwork >= Wsize(m) * n + 3 * n) {
           // Path 6o-fast
           // Copy real matrix RWORK(IRU) to complex matrix WORK(IU)
           // Overwrite WORK(IU) by left singular vectors of A, copying
@@ -1887,7 +1891,7 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         ldwkvt = m;
         // WORK(IVT) is M by M
         il = ivt + ldwkvt * m;
-        if (lwork >= m * n + m * m + 3 * m) {
+        if (lwork >= Wsize(m) * n + Wsize(m) * m + 3 * m) {
           // WORK(IL) M by N
           ldwrkl = m;
           chunk = n;
@@ -2139,7 +2143,7 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         Ungbr('P', m, n, m, a, lda, WORK.ptr(itaup), WORK.ptr(nwork),
               lwork - nwork + 1);
         ldwkvt = m;
-        if (lwork >= m * n + 3 * m) {
+        if (lwork >= Wsize(m) * n + 3 * m) {
           // WORK( IVT ) is M by N
           nwork = ivt + ldwkvt * n;
           chunk = n;
@@ -2287,7 +2291,7 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         // Path 6to (N > M, JOBZ='O')
         ldwkvt = m;
         ivt = nwork;
-        if (lwork >= m * n + 3 * m) {
+        if (lwork >= Wsize(m) * n + 3 * m) {
           // WORK( IVT ) is M by N
           Laset('F', m, n, czero, czero, WORK.ptr(ivt), ldwkvt);
           nwork = ivt + ldwkvt * n;
@@ -2315,7 +2319,7 @@ blasint GesddComplex(char jobz, blasint m, blasint n, T* a, blasint lda,
         Lacp2('F', m, m, RWORK.ptr(iru), m, u, ldu);
         Unmbr('Q', 'L', 'N', m, m, n, a, lda, WORK.ptr(itauq), u, ldu,
               WORK.ptr(nwork), lwork - nwork + 1);
-        if (lwork >= m * n + 3 * m) {
+        if (lwork >= Wsize(m) * n + 3 * m) {
           // Path 6to-fast
           // Copy real matrix RWORK(IRVT) to complex matrix WORK(IVT)
           // Overwrite WORK(IVT) by right singular vectors of A,

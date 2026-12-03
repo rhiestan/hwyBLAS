@@ -1163,8 +1163,9 @@ blasint TgsylReal(char trans, blasint ijob, blasint m, blasint n, const R* a,
   const Matrix<R> F(f, ldf);
   const Vector<blasint> IWORK(iwork);
   const Vector<R> WORK(work);
-  blasint i, ie, ifunc, iround, is, isolve, j, je, js, k, linfo, lwmin, mb, nb,
-      p, ppqq, pq, q;
+  blasint i, ie, ifunc, iround, is, isolve, j, je, js, k, linfo, mb, nb, p,
+      ppqq, pq, q;
+  Wsize lwmin = 0;
   bool lquery, notran;
   R dscale, dsum, scale2, scaloc;
   blasint info = 0;
@@ -1199,7 +1200,7 @@ blasint TgsylReal(char trans, blasint ijob, blasint m, blasint n, const R* a,
   if (info == 0) {
     if (notran) {
       if (ijob == 1 || ijob == 2) {
-        lwmin = Max<blasint>(1, 2 * m * n);
+        lwmin = Max<Wsize>(1, 2 * Wsize(m) * n);
       } else {
         lwmin = 1;
       }
@@ -1207,7 +1208,7 @@ blasint TgsylReal(char trans, blasint ijob, blasint m, blasint n, const R* a,
       lwmin = 1;
     }
     WORK(1) = WorkSize<T>(lwmin);
-    if (lwork < lwmin && !lquery) {
+    if (WorkTooSmall(lwork, lwmin, lquery)) {
       info = -20;
     }
   }
@@ -1465,8 +1466,9 @@ blasint TgsylComplex(char trans, blasint ijob, blasint m, blasint n, const T* a,
   const Matrix<T> F(f, ldf);
   const Vector<blasint> IWORK(iwork);
   const Vector<T> WORK(work);
-  blasint i, ie, ifunc, iround, is, isolve, j, je, js, k, linfo, lwmin, mb, nb,
-      p, pq, q;
+  blasint i, ie, ifunc, iround, is, isolve, j, je, js, k, linfo, mb, nb, p, pq,
+      q;
+  Wsize lwmin = 0;
   bool lquery, notran;
   R dscale, dsum, scale2, scaloc;
   blasint info = 0;
@@ -1501,7 +1503,7 @@ blasint TgsylComplex(char trans, blasint ijob, blasint m, blasint n, const T* a,
   if (info == 0) {
     if (notran) {
       if (ijob == 1 || ijob == 2) {
-        lwmin = Max<blasint>(1, 2 * m * n);
+        lwmin = Max<Wsize>(1, 2 * Wsize(m) * n);
       } else {
         lwmin = 1;
       }
@@ -1509,7 +1511,7 @@ blasint TgsylComplex(char trans, blasint ijob, blasint m, blasint n, const T* a,
       lwmin = 1;
     }
     WORK(1) = WorkSize<T>(lwmin);
-    if (lwork < lwmin && !lquery) {
+    if (WorkTooSmall(lwork, lwmin, lquery)) {
       info = -20;
     }
   }
@@ -2407,7 +2409,8 @@ blasint Tgexc(bool wantq, bool wantz, blasint n, R* a, blasint lda, R* b,
   const Matrix<R> Q(q, ldq);
   const Vector<R> WORK(work);
   const Matrix<R> Z(z, ldz);
-  blasint here, lwmin, nbf, nbl, nbnext;
+  blasint here, nbf, nbl, nbnext;
+  Wsize lwmin = 0;
   bool lquery;
   blasint info = 0;
   lquery = (lwork == -1);
@@ -2433,7 +2436,7 @@ blasint Tgexc(bool wantq, bool wantz, blasint n, R* a, blasint lda, R* b,
       lwmin = 4 * n + 16;
     }
     WORK(1) = WorkSize<T>(lwmin);
-    if (lwork < lwmin && !lquery) {
+    if (WorkTooSmall(lwork, lwmin, lquery)) {
       info = -15;
     }
   }
@@ -2735,7 +2738,8 @@ blasint Tgsen(blasint ijob, bool wantq, bool wantz, const blasint* select,
   const Vector<const blasint> SELECT(select);
   const Vector<R> WORK(work);
   const Matrix<R> Z(z, ldz);
-  blasint i, ierr, ijb, k, kase, kk, ks, liwmin, lwmin, mn2, n1, n2;
+  blasint i, ierr, ijb, k, kase, kk, ks, liwmin, mn2, n1, n2;
+  Wsize lwmin = 0;
   bool lquery, pair, swap, wantd, wantd1, wantd2, wantp;
   R dsum, eps, rdscal, smlnum;
   // Set by xTGSYL where it is read; initialized for clang-tidy.
@@ -2791,18 +2795,18 @@ blasint Tgsen(blasint ijob, bool wantq, bool wantz, const blasint* select,
   }
   if (ijob == 1 || ijob == 2 || ijob == 4) {
     // Deviation (see above): + 1.
-    lwmin = Max<blasint>(1, 4 * n + 16, 2 * *m * (n - *m) + 1);
+    lwmin = Max<Wsize>(1, 4 * n + 16, 2 * Wsize(*m) * (n - *m) + 1);
     liwmin = Max<blasint>(1, n + 6);
   } else if (ijob == 3 || ijob == 5) {
-    lwmin = Max<blasint>(1, 4 * n + 16, 4 * *m * (n - *m));
+    lwmin = Max<Wsize>(1, 4 * n + 16, 4 * Wsize(*m) * (n - *m));
     liwmin = Max<blasint>(1, 2 * *m * (n - *m), n + 6);
   } else {
-    lwmin = Max<blasint>(1, 4 * n + 16);
+    lwmin = Max<Wsize>(1, 4 * n + 16);
     liwmin = 1;
   }
   WORK(1) = WorkSize<T>(lwmin);
   IWORK(1) = liwmin;
-  if (lwork < lwmin && !lquery) {
+  if (WorkTooSmall(lwork, lwmin, lquery)) {
     info = -22;
   } else if (liwork < liwmin && !lquery) {
     info = -24;
@@ -3058,7 +3062,8 @@ blasint Tgsen(blasint ijob, bool wantq, bool wantz, const blasint* select,
   const Vector<const blasint> SELECT(select);
   const Vector<T> WORK(work);
   const Matrix<T> Z(z, ldz);
-  blasint i, ierr, ijb, k, kase, ks, liwmin, lwmin, mn2, n1, n2;
+  blasint i, ierr, ijb, k, kase, ks, liwmin, mn2, n1, n2;
+  Wsize lwmin = 0;
   bool lquery, swap, wantd, wantd1, wantd2, wantp;
   R dsum, rdscal, safmin;
   // Set by xTGSYL where it is read; initialized for clang-tidy.
@@ -3104,10 +3109,10 @@ blasint Tgsen(blasint ijob, bool wantq, bool wantz, const blasint* select,
   }
   if (ijob == 1 || ijob == 2 || ijob == 4) {
     // Deviation (see above): + 1.
-    lwmin = Max<blasint>(1, 2 * *m * (n - *m) + 1);
+    lwmin = Max<Wsize>(1, 2 * Wsize(*m) * (n - *m) + 1);
     liwmin = Max<blasint>(1, n + 2);
   } else if (ijob == 3 || ijob == 5) {
-    lwmin = Max<blasint>(1, 4 * *m * (n - *m));
+    lwmin = Max<Wsize>(1, 4 * Wsize(*m) * (n - *m));
     liwmin = Max<blasint>(1, 2 * *m * (n - *m), n + 2);
   } else {
     lwmin = 1;
@@ -3115,7 +3120,7 @@ blasint Tgsen(blasint ijob, bool wantq, bool wantz, const blasint* select,
   }
   WORK(1) = WorkSize<T>(lwmin);
   IWORK(1) = liwmin;
-  if (lwork < lwmin && !lquery) {
+  if (WorkTooSmall(lwork, lwmin, lquery)) {
     info = -21;
   } else if (liwork < liwmin && !lquery) {
     info = -23;

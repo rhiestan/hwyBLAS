@@ -58,8 +58,8 @@ void Lassq(blasint n, const T* x, blasint incx, RealT<T>* scale,
   //    tsml -- values smaller than this are scaled up by ssml
   bool notbig = true;
   R asml = zero, amed = zero, abig = zero;
-  blasint ix = 1;
-  if (incx < 0) ix = 1 - (n - 1) * incx;
+  ptrdiff_t ix = 1;
+  if (incx < 0) ix = 1 - static_cast<ptrdiff_t>(n - 1) * incx;
   const auto accumulate = [&](R ax) {
     if (ax > tbig) {
       abig = abig + (ax * sbig) * (ax * sbig);

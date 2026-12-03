@@ -21,6 +21,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <limits>
 
 #include "src/common.h"
@@ -50,14 +51,15 @@ class Matrix {
   blasint ld_;
 };
 
-// X(*): vector with 1-based indices.
+// X(*): vector with 1-based indices. Indices are ptrdiff_t: with a stride
+// such as LDA, (n - 1) * inc exceeds 32 bits for arrays of 2**31 elements.
 template <typename T>
 class Vector {
  public:
   explicit Vector(T* data) : data_(data) {}
 
-  T& operator()(blasint i) const { return data_[i - 1]; }
-  T* ptr(blasint i) const { return data_ + (i - 1); }
+  T& operator()(ptrdiff_t i) const { return data_[i - 1]; }
+  T* ptr(ptrdiff_t i) const { return data_ + (i - 1); }
 
  private:
   T* data_;
@@ -147,7 +149,7 @@ constexpr T Max(T a, T b, Rest... rest) {
   if constexpr (sizeof...(rest) == 0) {
     return m;
   } else {
-    return Max(m, rest...);
+    return Max<T>(m, rest...);
   }
 }
 template <typename T, typename... Rest>
@@ -156,7 +158,7 @@ constexpr T Min(T a, T b, Rest... rest) {
   if constexpr (sizeof...(rest) == 0) {
     return m;
   } else {
-    return Min(m, rest...);
+    return Min<T>(m, rest...);
   }
 }
 
@@ -342,6 +344,19 @@ struct LaConstants {
   }
 };
 
+// Workspace sizes grow as N**2 and can exceed a 32-bit LWORK from N of about
+// 26000. They are computed in 64 bits. A routine whose minimum exceeds
+// kMaxWorkspace (the largest float below 2**31, so that the size survives
+// WORK(1) in every precision) rejects the call, also a workspace query; a
+// larger optimum is returned as kMaxWorkspace.
+using Wsize = std::int64_t;
+inline constexpr Wsize kMaxWorkspace = 2147483520;
+
+// Whether `lwork` falls short of `minimum`.
+inline bool WorkTooSmall(blasint lwork, Wsize minimum, bool lquery) {
+  return minimum > kMaxWorkspace || (!lquery && lwork < minimum);
+}
+
 // WORK(1) = LWORK: a workspace size returned in the first element of a
 // workspace array of type T. In single precision (float and c32), the
 // routines use SROUNDUP_LWORK(LWORK), which rounds up so that the float
@@ -349,11 +364,12 @@ struct LaConstants {
 // routines use this for every workspace size, also where a single-precision
 // routine of LAPACK 3.12.1 still returns REAL(LWORK), which can round down.
 template <typename T>
-T WorkSize(blasint lwork) {
+T WorkSize(Wsize lwork) {
   using R = RealT<T>;
-  R size = static_cast<R>(lwork);
+  const Wsize clamped = lwork < kMaxWorkspace ? lwork : kMaxWorkspace;
+  R size = static_cast<R>(clamped);
   if constexpr (std::is_same_v<R, float>) {
-    if (static_cast<blasint>(size) < lwork) {
+    if (static_cast<Wsize>(size) < clamped) {
       size = size * (1.0f + std::numeric_limits<float>::epsilon());
     }
   }

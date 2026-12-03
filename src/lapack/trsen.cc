@@ -2777,7 +2777,8 @@ blasint Trsen(char job, char compq, const blasint* select, blasint n, R* t,
   const Vector<R> WR(wr);
   blasint ierr, k, kase, kk, ks, n1, n2, nn;
   // Set below for every valid JOB.
-  blasint liwmin = 0, lwmin = 0;
+  blasint liwmin = 0;
+  Wsize lwmin = 0;
   bool lquery, pair, swap, wantbh, wantq, wants, wantsp;
   // SCALE is initialized: Trsyl sets it after the first Lacn2 call, which
   // the static analyzer cannot see.
@@ -2821,18 +2822,19 @@ blasint Trsen(char job, char compq, const blasint* select, blasint n, R* t,
     }
     n1 = *m;
     n2 = n - *m;
-    nn = n1 * n2;
+    // Truncated only if the call is rejected below (2*NN or NN exceeds LWORK).
+    nn = static_cast<blasint>(Wsize(n1) * n2);
     if (wantsp) {
-      lwmin = Max<blasint>(1, 2 * nn);
+      lwmin = Max<Wsize>(1, 2 * (Wsize(n1) * n2));
       liwmin = Max<blasint>(1, nn);
     } else if (Lsame(job, 'N')) {
-      lwmin = Max<blasint>(1, n);
+      lwmin = Max<Wsize>(1, n);
       liwmin = 1;
     } else if (Lsame(job, 'E')) {
-      lwmin = Max<blasint>(1, nn);
+      lwmin = Max<Wsize>(1, Wsize(n1) * n2);
       liwmin = 1;
     }
-    if (lwork < lwmin && !lquery) {
+    if (WorkTooSmall(lwork, lwmin, lquery)) {
       info = -15;
     } else if (liwork < liwmin && !lquery) {
       info = -17;
@@ -2958,7 +2960,7 @@ blasint Trsen(char job, char compq, const blasint* select, blasint n, T* t,
   const Vector<T> WORK(work);
   blasint k, kase, ks, n1, n2, nn;
   // Set below for every valid JOB.
-  blasint lwmin = 0;
+  Wsize lwmin = 0;
   bool lquery, wantbh, wantq, wants, wantsp;
   // SCALE is initialized: Trsyl sets it after the first Lacn2 call, which
   // the static analyzer cannot see.
@@ -2974,15 +2976,16 @@ blasint Trsen(char job, char compq, const blasint* select, blasint n, T* t,
   }
   n1 = *m;
   n2 = n - *m;
-  nn = n1 * n2;
+  // Truncated only if the call is rejected below (2*NN or NN exceeds LWORK).
+  nn = static_cast<blasint>(Wsize(n1) * n2);
   blasint info = 0;
   lquery = (lwork == -1);
   if (wantsp) {
-    lwmin = Max<blasint>(1, 2 * nn);
+    lwmin = Max<Wsize>(1, 2 * (Wsize(n1) * n2));
   } else if (Lsame(job, 'N')) {
     lwmin = 1;
   } else if (Lsame(job, 'E')) {
-    lwmin = Max<blasint>(1, nn);
+    lwmin = Max<Wsize>(1, Wsize(n1) * n2);
   }
   if (!Lsame(job, 'N') && !wants && !wantsp) {
     info = -1;
@@ -2994,7 +2997,7 @@ blasint Trsen(char job, char compq, const blasint* select, blasint n, T* t,
     info = -6;
   } else if (ldq < 1 || (wantq && ldq < n)) {
     info = -8;
-  } else if (lwork < lwmin && !lquery) {
+  } else if (WorkTooSmall(lwork, lwmin, lquery)) {
     info = -14;
   }
   if (info == 0) {

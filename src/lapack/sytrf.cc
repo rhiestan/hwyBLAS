@@ -61,8 +61,10 @@ void Symv(char uplo, blasint n, T alpha, const T* a, blasint lda, const T* x,
     if (n == 0 || (alpha == zero && beta == one)) return;
 
     // Set up the start points in X and Y.
-    const blasint kx = incx > 0 ? 1 : 1 - (n - 1) * incx;
-    const blasint ky = incy > 0 ? 1 : 1 - (n - 1) * incy;
+    const ptrdiff_t kx =
+        incx > 0 ? 1 : 1 - static_cast<ptrdiff_t>(n - 1) * incx;
+    const ptrdiff_t ky =
+        incy > 0 ? 1 : 1 - static_cast<ptrdiff_t>(n - 1) * incy;
 
     // Start the operations. In this version the elements of A are accessed
     // sequentially with one pass through the triangular part of A.
@@ -76,7 +78,7 @@ void Symv(char uplo, blasint n, T alpha, const T* a, blasint lda, const T* x,
           for (blasint i = 1; i <= n; ++i) Y(i) = beta * Y(i);
         }
       } else {
-        blasint iy = ky;
+        ptrdiff_t iy = ky;
         if (beta == zero) {
           for (blasint i = 1; i <= n; ++i) {
             Y(iy) = zero;
@@ -104,13 +106,13 @@ void Symv(char uplo, blasint n, T alpha, const T* a, blasint lda, const T* x,
           Y(j) = Y(j) + temp1 * A(j, j) + alpha * temp2;
         }
       } else {
-        blasint jx = kx;
-        blasint jy = ky;
+        ptrdiff_t jx = kx;
+        ptrdiff_t jy = ky;
         for (blasint j = 1; j <= n; ++j) {
           const T temp1 = alpha * X(jx);
           T temp2 = zero;
-          blasint ix = kx;
-          blasint iy = ky;
+          ptrdiff_t ix = kx;
+          ptrdiff_t iy = ky;
           for (blasint i = 1; i <= j - 1; ++i) {
             Y(iy) = Y(iy) + temp1 * A(i, j);
             temp2 = temp2 + A(i, j) * X(ix);
@@ -136,14 +138,14 @@ void Symv(char uplo, blasint n, T alpha, const T* a, blasint lda, const T* x,
           Y(j) = Y(j) + alpha * temp2;
         }
       } else {
-        blasint jx = kx;
-        blasint jy = ky;
+        ptrdiff_t jx = kx;
+        ptrdiff_t jy = ky;
         for (blasint j = 1; j <= n; ++j) {
           const T temp1 = alpha * X(jx);
           T temp2 = zero;
           Y(jy) = Y(jy) + temp1 * A(j, j);
-          blasint ix = jx;
-          blasint iy = jy;
+          ptrdiff_t ix = jx;
+          ptrdiff_t iy = jy;
           for (blasint i = j + 1; i <= n; ++i) {
             ix = ix + incx;
             iy = iy + incy;
@@ -193,7 +195,8 @@ void Syr(char uplo, blasint n, T alpha, const T* x, blasint incx, T* a,
 
     // Set the start point in X if the increment is not unity. (KX is used
     // only then.)
-    const blasint kx = incx <= 0 ? 1 - (n - 1) * incx : 1;
+    const ptrdiff_t kx =
+        incx <= 0 ? 1 - static_cast<ptrdiff_t>(n - 1) * incx : 1;
 
     // Start the operations. In this version the elements of A are accessed
     // sequentially with one pass through the triangular part of A.
@@ -207,11 +210,11 @@ void Syr(char uplo, blasint n, T alpha, const T* x, blasint incx, T* a,
           }
         }
       } else {
-        blasint jx = kx;
+        ptrdiff_t jx = kx;
         for (blasint j = 1; j <= n; ++j) {
           if (X(jx) != zero) {
             const T temp = alpha * X(jx);
-            blasint ix = kx;
+            ptrdiff_t ix = kx;
             for (blasint i = 1; i <= j; ++i) {
               A(i, j) = A(i, j) + X(ix) * temp;
               ix = ix + incx;
@@ -230,11 +233,11 @@ void Syr(char uplo, blasint n, T alpha, const T* x, blasint incx, T* a,
           }
         }
       } else {
-        blasint jx = kx;
+        ptrdiff_t jx = kx;
         for (blasint j = 1; j <= n; ++j) {
           if (X(jx) != zero) {
             const T temp = alpha * X(jx);
-            blasint ix = jx;
+            ptrdiff_t ix = jx;
             for (blasint i = j; i <= n; ++i) {
               A(i, j) = A(i, j) + X(ix) * temp;
               ix = ix + incx;

@@ -46,8 +46,8 @@ blasint Geev(char jobvl, char jobvr, blasint n, R* a, blasint lda, R* wr, R* wi,
   const Vector<R> WI(wi);
   const Vector<R> WORK(work);
   const Vector<R> WR(wr);
-  blasint hswork, i, ibal, ihi, ilo, itau, iwrk, k, lwork_trevc, maxwrk, minwrk,
-      nout;
+  blasint hswork, i, ibal, ihi, ilo, itau, iwrk, k, lwork_trevc, nout;
+  Wsize maxwrk = 0, minwrk = 0;
   bool lquery, scalea, wantvl, wantvr;
   R anrm, bignum, cs, cscale, eps, r, scl, smlnum, sn;
   // Set wherever it is read (eigenvectors are wanted); initialized for the
@@ -88,38 +88,38 @@ blasint Geev(char jobvl, char jobvr, blasint n, R* a, blasint lda, R* wr, R* wi,
       maxwrk = 2 * n + n * Ilaenv<T>(1, "GEHRD", " ", n, 1, n, 0);
       if (wantvl) {
         minwrk = 4 * n;
-        maxwrk = Max<blasint>(
+        maxwrk = Max<Wsize>(
             maxwrk, 2 * n + (n - 1) * Ilaenv<T>(1, "ORGHR", " ", n, 1, n, -1));
         info = Hseqr('S', 'V', n, 1, n, a, lda, wr, wi, vl, ldvl, work, -1);
         hswork = static_cast<blasint>(WORK(1));
-        maxwrk = Max<blasint>(maxwrk, n + 1, n + hswork);
+        maxwrk = Max<Wsize>(maxwrk, n + 1, n + hswork);
         Trevc3('L', 'B', select, n, a, lda, vl, ldvl, vr, ldvr, n, &nout, work,
                -1);
         lwork_trevc = static_cast<blasint>(WORK(1));
-        maxwrk = Max<blasint>(maxwrk, n + lwork_trevc);
-        maxwrk = Max<blasint>(maxwrk, 4 * n);
+        maxwrk = Max<Wsize>(maxwrk, n + lwork_trevc);
+        maxwrk = Max<Wsize>(maxwrk, 4 * n);
       } else if (wantvr) {
         minwrk = 4 * n;
-        maxwrk = Max<blasint>(
+        maxwrk = Max<Wsize>(
             maxwrk, 2 * n + (n - 1) * Ilaenv<T>(1, "ORGHR", " ", n, 1, n, -1));
         info = Hseqr('S', 'V', n, 1, n, a, lda, wr, wi, vr, ldvr, work, -1);
         hswork = static_cast<blasint>(WORK(1));
-        maxwrk = Max<blasint>(maxwrk, n + 1, n + hswork);
+        maxwrk = Max<Wsize>(maxwrk, n + 1, n + hswork);
         Trevc3('R', 'B', select, n, a, lda, vl, ldvl, vr, ldvr, n, &nout, work,
                -1);
         lwork_trevc = static_cast<blasint>(WORK(1));
-        maxwrk = Max<blasint>(maxwrk, n + lwork_trevc);
-        maxwrk = Max<blasint>(maxwrk, 4 * n);
+        maxwrk = Max<Wsize>(maxwrk, n + lwork_trevc);
+        maxwrk = Max<Wsize>(maxwrk, 4 * n);
       } else {
         minwrk = 3 * n;
         info = Hseqr('E', 'N', n, 1, n, a, lda, wr, wi, vr, ldvr, work, -1);
         hswork = static_cast<blasint>(WORK(1));
-        maxwrk = Max<blasint>(maxwrk, n + 1, n + hswork);
+        maxwrk = Max<Wsize>(maxwrk, n + 1, n + hswork);
       }
-      maxwrk = Max<blasint>(maxwrk, minwrk);
+      maxwrk = Max<Wsize>(maxwrk, minwrk);
     }
     WORK(1) = WorkSize<T>(maxwrk);
-    if (lwork < minwrk && !lquery) {
+    if (WorkTooSmall(lwork, minwrk, lquery)) {
       info = -13;
     }
   }
@@ -289,8 +289,8 @@ blasint Geev(char jobvl, char jobvr, blasint n, T* a, blasint lda, T* w, T* vl,
   const Matrix<T> VR(vr, ldvr);
   const Vector<T> W(w);
   const Vector<T> WORK(work);
-  blasint hswork, i, ibal, ihi, ilo, itau, iwrk, k, lwork_trevc, maxwrk, minwrk,
-      nout;
+  blasint hswork, i, ibal, ihi, ilo, itau, iwrk, k, lwork_trevc, nout;
+  Wsize maxwrk = 0, minwrk = 0;
   // Set wherever it is read (eigenvectors are wanted); initialized for the
   // compiler.
   blasint irwork = 0;
@@ -336,29 +336,29 @@ blasint Geev(char jobvl, char jobvr, blasint n, T* a, blasint lda, T* w, T* vl,
       maxwrk = n + n * Ilaenv<T>(1, "GEHRD", " ", n, 1, n, 0);
       minwrk = 2 * n;
       if (wantvl) {
-        maxwrk = Max<blasint>(
+        maxwrk = Max<Wsize>(
             maxwrk, n + (n - 1) * Ilaenv<T>(1, "UNGHR", " ", n, 1, n, -1));
         Trevc3('L', 'B', select, n, a, lda, vl, ldvl, vr, ldvr, n, &nout, work,
                -1, rwork, -1);
         lwork_trevc = static_cast<blasint>(std::real(WORK(1)));
-        maxwrk = Max<blasint>(maxwrk, n + lwork_trevc);
+        maxwrk = Max<Wsize>(maxwrk, n + lwork_trevc);
         info = Hseqr('S', 'V', n, 1, n, a, lda, w, vl, ldvl, work, -1);
       } else if (wantvr) {
-        maxwrk = Max<blasint>(
+        maxwrk = Max<Wsize>(
             maxwrk, n + (n - 1) * Ilaenv<T>(1, "UNGHR", " ", n, 1, n, -1));
         Trevc3('R', 'B', select, n, a, lda, vl, ldvl, vr, ldvr, n, &nout, work,
                -1, rwork, -1);
         lwork_trevc = static_cast<blasint>(std::real(WORK(1)));
-        maxwrk = Max<blasint>(maxwrk, n + lwork_trevc);
+        maxwrk = Max<Wsize>(maxwrk, n + lwork_trevc);
         info = Hseqr('S', 'V', n, 1, n, a, lda, w, vr, ldvr, work, -1);
       } else {
         info = Hseqr('E', 'N', n, 1, n, a, lda, w, vr, ldvr, work, -1);
       }
       hswork = static_cast<blasint>(std::real(WORK(1)));
-      maxwrk = Max<blasint>(maxwrk, hswork, minwrk);
+      maxwrk = Max<Wsize>(maxwrk, hswork, minwrk);
     }
     WORK(1) = WorkSize<T>(maxwrk);
-    if (lwork < minwrk && !lquery) {
+    if (WorkTooSmall(lwork, minwrk, lquery)) {
       info = -12;
     }
   }
@@ -531,7 +531,8 @@ blasint Geevx(char balanc, char jobvl, char jobvr, char sense, blasint n, R* a,
   const Vector<R> WI(wi);
   const Vector<R> WORK(work);
   const Vector<R> WR(wr);
-  blasint hswork, i, icond, itau, iwrk, k, lwork_trevc, maxwrk, minwrk, nout;
+  blasint hswork, i, icond, itau, iwrk, k, lwork_trevc, nout;
+  Wsize maxwrk = 0, minwrk = 0;
   bool lquery, scalea, wantvl, wantvr, wntsnb, wntsne, wntsnn, wntsnv;
   R anrm, bignum, cs, eps, r, scl, smlnum, sn;
   // Set and used only if SCALEA.
@@ -587,13 +588,13 @@ blasint Geevx(char balanc, char jobvl, char jobvr, char sense, blasint n, R* a,
         Trevc3('L', 'B', select, n, a, lda, vl, ldvl, vr, ldvr, n, &nout, work,
                -1);
         lwork_trevc = static_cast<blasint>(WORK(1));
-        maxwrk = Max<blasint>(maxwrk, n + lwork_trevc);
+        maxwrk = Max<Wsize>(maxwrk, n + lwork_trevc);
         info = Hseqr('S', 'V', n, 1, n, a, lda, wr, wi, vl, ldvl, work, -1);
       } else if (wantvr) {
         Trevc3('R', 'B', select, n, a, lda, vl, ldvl, vr, ldvr, n, &nout, work,
                -1);
         lwork_trevc = static_cast<blasint>(WORK(1));
-        maxwrk = Max<blasint>(maxwrk, n + lwork_trevc);
+        maxwrk = Max<Wsize>(maxwrk, n + lwork_trevc);
         info = Hseqr('S', 'V', n, 1, n, a, lda, wr, wi, vr, ldvr, work, -1);
       } else {
         if (wntsnn) {
@@ -605,24 +606,24 @@ blasint Geevx(char balanc, char jobvl, char jobvr, char sense, blasint n, R* a,
       hswork = static_cast<blasint>(WORK(1));
       if ((!wantvl) && (!wantvr)) {
         minwrk = 2 * n;
-        if (!wntsnn) minwrk = Max<blasint>(minwrk, n * n + 6 * n);
-        maxwrk = Max<blasint>(maxwrk, hswork);
-        if (!wntsnn) maxwrk = Max<blasint>(maxwrk, n * n + 6 * n);
+        if (!wntsnn) minwrk = Max<Wsize>(minwrk, Wsize(n) * n + 6 * n);
+        maxwrk = Max<Wsize>(maxwrk, hswork);
+        if (!wntsnn) maxwrk = Max<Wsize>(maxwrk, Wsize(n) * n + 6 * n);
       } else {
         minwrk = 3 * n;
         if ((!wntsnn) && (!wntsne))
-          minwrk = Max<blasint>(minwrk, n * n + 6 * n);
-        maxwrk = Max<blasint>(maxwrk, hswork);
-        maxwrk = Max<blasint>(
+          minwrk = Max<Wsize>(minwrk, Wsize(n) * n + 6 * n);
+        maxwrk = Max<Wsize>(maxwrk, hswork);
+        maxwrk = Max<Wsize>(
             maxwrk, n + (n - 1) * Ilaenv<T>(1, "ORGHR", " ", n, 1, n, -1));
         if ((!wntsnn) && (!wntsne))
-          maxwrk = Max<blasint>(maxwrk, n * n + 6 * n);
-        maxwrk = Max<blasint>(maxwrk, 3 * n);
+          maxwrk = Max<Wsize>(maxwrk, Wsize(n) * n + 6 * n);
+        maxwrk = Max<Wsize>(maxwrk, 3 * n);
       }
-      maxwrk = Max<blasint>(maxwrk, minwrk);
+      maxwrk = Max<Wsize>(maxwrk, minwrk);
     }
     WORK(1) = WorkSize<T>(maxwrk);
-    if (lwork < minwrk && !lquery) {
+    if (WorkTooSmall(lwork, minwrk, lquery)) {
       info = -21;
     }
   }
@@ -812,7 +813,8 @@ blasint Geevx(char balanc, char jobvl, char jobvr, char sense, blasint n, T* a,
   const Matrix<T> VR(vr, ldvr);
   const Vector<T> W(w);
   const Vector<T> WORK(work);
-  blasint hswork, i, icond, itau, iwrk, k, lwork_trevc, maxwrk, minwrk, nout;
+  blasint hswork, i, icond, itau, iwrk, k, lwork_trevc, nout;
+  Wsize maxwrk = 0, minwrk = 0;
   bool lquery, scalea, wantvl, wantvr, wntsnb, wntsne, wntsnn, wntsnv;
   R anrm, bignum, eps, scl, smlnum;
   // Set and used only if SCALEA.
@@ -870,13 +872,13 @@ blasint Geevx(char balanc, char jobvl, char jobvr, char sense, blasint n, T* a,
         Trevc3('L', 'B', select, n, a, lda, vl, ldvl, vr, ldvr, n, &nout, work,
                -1, rwork, -1);
         lwork_trevc = static_cast<blasint>(std::real(WORK(1)));
-        maxwrk = Max<blasint>(maxwrk, lwork_trevc);
+        maxwrk = Max<Wsize>(maxwrk, lwork_trevc);
         info = Hseqr('S', 'V', n, 1, n, a, lda, w, vl, ldvl, work, -1);
       } else if (wantvr) {
         Trevc3('R', 'B', select, n, a, lda, vl, ldvl, vr, ldvr, n, &nout, work,
                -1, rwork, -1);
         lwork_trevc = static_cast<blasint>(std::real(WORK(1)));
-        maxwrk = Max<blasint>(maxwrk, lwork_trevc);
+        maxwrk = Max<Wsize>(maxwrk, lwork_trevc);
         info = Hseqr('S', 'V', n, 1, n, a, lda, w, vr, ldvr, work, -1);
       } else {
         if (wntsnn) {
@@ -888,22 +890,26 @@ blasint Geevx(char balanc, char jobvl, char jobvr, char sense, blasint n, T* a,
       hswork = static_cast<blasint>(std::real(WORK(1)));
       if ((!wantvl) && (!wantvr)) {
         minwrk = 2 * n;
-        if (!(wntsnn || wntsne)) minwrk = Max<blasint>(minwrk, n * n + 2 * n);
-        maxwrk = Max<blasint>(maxwrk, hswork);
-        if (!(wntsnn || wntsne)) maxwrk = Max<blasint>(maxwrk, n * n + 2 * n);
+        if (!(wntsnn || wntsne))
+          minwrk = Max<Wsize>(minwrk, Wsize(n) * n + 2 * n);
+        maxwrk = Max<Wsize>(maxwrk, hswork);
+        if (!(wntsnn || wntsne))
+          maxwrk = Max<Wsize>(maxwrk, Wsize(n) * n + 2 * n);
       } else {
         minwrk = 2 * n;
-        if (!(wntsnn || wntsne)) minwrk = Max<blasint>(minwrk, n * n + 2 * n);
-        maxwrk = Max<blasint>(maxwrk, hswork);
-        maxwrk = Max<blasint>(
+        if (!(wntsnn || wntsne))
+          minwrk = Max<Wsize>(minwrk, Wsize(n) * n + 2 * n);
+        maxwrk = Max<Wsize>(maxwrk, hswork);
+        maxwrk = Max<Wsize>(
             maxwrk, n + (n - 1) * Ilaenv<T>(1, "UNGHR", " ", n, 1, n, -1));
-        if (!(wntsnn || wntsne)) maxwrk = Max<blasint>(maxwrk, n * n + 2 * n);
-        maxwrk = Max<blasint>(maxwrk, 2 * n);
+        if (!(wntsnn || wntsne))
+          maxwrk = Max<Wsize>(maxwrk, Wsize(n) * n + 2 * n);
+        maxwrk = Max<Wsize>(maxwrk, 2 * n);
       }
-      maxwrk = Max<blasint>(maxwrk, minwrk);
+      maxwrk = Max<Wsize>(maxwrk, minwrk);
     }
     WORK(1) = WorkSize<T>(maxwrk);
-    if (lwork < minwrk && !lquery) {
+    if (WorkTooSmall(lwork, minwrk, lquery)) {
       info = -20;
     }
   }
@@ -1097,10 +1103,11 @@ blasint Geesx(char jobvs, char sort, GeesSelectReal<R> select, char sense,
   const Vector<R> WORK(work);
   const Vector<R> WR(wr);
   blasint hswork, i, i1, i2, ibal, icond, ieval, ihi, ilo, inxt, ip, itau, iwrk,
-      liwrk, lwrk, minwrk;
+      liwrk;
+  Wsize lwrk = 0, minwrk = 0;
   // Set for N > 0, the only case in which it is read; initialized for the
   // compiler.
-  blasint maxwrk = 1;
+  Wsize maxwrk = 1;
   bool cursl, lastsl, lquery, lst2sl, scalea, wantsb, wantse, wantsn, wantst,
       wantsv, wantvs;
   R anrm, bignum, eps, smlnum;
@@ -1152,19 +1159,22 @@ blasint Geesx(char jobvs, char sort, GeesSelectReal<R> select, char sense,
       ieval = Hseqr('S', jobvs, n, 1, n, a, lda, wr, wi, vs, ldvs, work, -1);
       hswork = static_cast<blasint>(WORK(1));
       if (!wantvs) {
-        maxwrk = Max<blasint>(maxwrk, n + hswork);
+        maxwrk = Max<Wsize>(maxwrk, n + hswork);
       } else {
-        maxwrk = Max<blasint>(
+        maxwrk = Max<Wsize>(
             maxwrk, 2 * n + (n - 1) * Ilaenv<T>(1, "ORGHR", " ", n, 1, n, -1));
-        maxwrk = Max<blasint>(maxwrk, n + hswork);
+        maxwrk = Max<Wsize>(maxwrk, n + hswork);
       }
       lwrk = maxwrk;
-      if (!wantsn) lwrk = Max<blasint>(lwrk, n + (n * n) / 2);
-      if (wantsv || wantsb) liwrk = (n * n) / 4;
+      if (!wantsn) lwrk = Max<Wsize>(lwrk, n + (Wsize(n) * n) / 2);
+      if (wantsv || wantsb) {
+        liwrk =
+            static_cast<blasint>(Min<Wsize>((Wsize(n) * n) / 4, kMaxWorkspace));
+      }
     }
     IWORK(1) = liwrk;
     WORK(1) = WorkSize<T>(lwrk);
-    if (lwork < minwrk && !lquery) {
+    if (WorkTooSmall(lwork, minwrk, lquery)) {
       info = -16;
     } else if (liwork < 1 && !lquery) {
       info = -18;
@@ -1240,7 +1250,7 @@ blasint Geesx(char jobvs, char sort, GeesSelectReal<R> select, char sense,
     icond =
         Trsen(sense, jobvs, bwork, n, a, lda, vs, ldvs, wr, wi, sdim, rconde,
               rcondv, WORK.ptr(iwrk), lwork - iwrk + 1, iwork, liwork);
-    if (!wantsn) maxwrk = Max<blasint>(maxwrk, n + 2 * *sdim * (n - *sdim));
+    if (!wantsn) maxwrk = Max<Wsize>(maxwrk, n + 2 * *sdim * (n - *sdim));
     if (icond == -15) {
       // Not enough real workspace
       info = -16;
@@ -1366,10 +1376,11 @@ blasint Geesx(char jobvs, char sort, GeesSelectComplex<RealT<T>> select,
   const Vector<R> RWORK(rwork);
   const Vector<T> W(w);
   const Vector<T> WORK(work);
-  blasint hswork, i, ibal, icond, ieval, ihi, ilo, itau, iwrk, lwrk, minwrk;
+  blasint hswork, i, ibal, icond, ieval, ihi, ilo, itau, iwrk;
+  Wsize lwrk = 0, minwrk = 0;
   // Set for N > 0, the only case in which it is read; initialized for the
   // compiler.
-  blasint maxwrk = 1;
+  Wsize maxwrk = 1;
   bool lquery, scalea, wantsb, wantse, wantsn, wantst, wantsv, wantvs;
   R anrm, bignum, cscale, eps, smlnum;
   // Test the input arguments
@@ -1417,17 +1428,17 @@ blasint Geesx(char jobvs, char sort, GeesSelectComplex<RealT<T>> select,
       ieval = Hseqr('S', jobvs, n, 1, n, a, lda, w, vs, ldvs, work, -1);
       hswork = static_cast<blasint>(std::real(WORK(1)));
       if (!wantvs) {
-        maxwrk = Max<blasint>(maxwrk, hswork);
+        maxwrk = Max<Wsize>(maxwrk, hswork);
       } else {
-        maxwrk = Max<blasint>(
+        maxwrk = Max<Wsize>(
             maxwrk, n + (n - 1) * Ilaenv<T>(1, "UNGHR", " ", n, 1, n, -1));
-        maxwrk = Max<blasint>(maxwrk, hswork);
+        maxwrk = Max<Wsize>(maxwrk, hswork);
       }
       lwrk = maxwrk;
-      if (!wantsn) lwrk = Max<blasint>(lwrk, (n * n) / 2);
+      if (!wantsn) lwrk = Max<Wsize>(lwrk, (Wsize(n) * n) / 2);
     }
     WORK(1) = WorkSize<T>(lwrk);
-    if (lwork < minwrk && !lquery) {
+    if (WorkTooSmall(lwork, minwrk, lquery)) {
       info = -15;
     }
   }
@@ -1500,7 +1511,7 @@ blasint Geesx(char jobvs, char sort, GeesSelectComplex<RealT<T>> select,
     // (RWorkspace: none)
     icond = Trsen(sense, jobvs, bwork, n, a, lda, vs, ldvs, w, sdim, rconde,
                   rcondv, WORK.ptr(iwrk), lwork - iwrk + 1);
-    if (!wantsn) maxwrk = Max<blasint>(maxwrk, 2 * *sdim * (n - *sdim));
+    if (!wantsn) maxwrk = Max<Wsize>(maxwrk, 2 * *sdim * (n - *sdim));
     if (icond == -14) {
       // Not enough complex workspace
       info = -15;

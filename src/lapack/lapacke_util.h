@@ -53,7 +53,8 @@ template <typename T>
 bool VectorNancheck(lapack_int n, const T* x, lapack_int incx) {
   if (incx == 0) return IsNan(x[0]);
   const lapack_int inc = incx > 0 ? incx : -incx;
-  for (lapack_int i = 0; i < n * inc; i += inc) {
+  const ptrdiff_t end = static_cast<ptrdiff_t>(n) * inc;
+  for (ptrdiff_t i = 0; i < end; i += inc) {
     if (IsNan(x[i])) return true;
   }
   return false;
@@ -517,10 +518,10 @@ lapack_int WithWorkspace(const std::string& name, const Work& work) {
 // array of `size` elements (e.g. xGEQR2): allocates it and calls
 // work(work).
 template <typename T, typename Work>
-lapack_int WithWorkArray(const std::string& name, lapack_int size,
+lapack_int WithWorkArray(const std::string& name, size_t size,
                          const Work& work) {
   // Allocate memory for working array(s).
-  T* buffer = static_cast<T*>(malloc(sizeof(T) * static_cast<size_t>(size)));
+  T* buffer = static_cast<T*>(malloc(sizeof(T) * size));
   if (buffer == nullptr) {
     Xerbla(name, LAPACK_WORK_MEMORY_ERROR);
     return LAPACK_WORK_MEMORY_ERROR;

@@ -57,6 +57,30 @@ The results differ from the reference only in the cases described.
 | `slasy2`, `dlasy2` | When NaNs fill the rest of the 4 x 4 system (N1 = N2 = 2), no pivot is found and the rows and columns of the previous step's pivot are swapped | no swap (X is NaN in both) | `Lasy2`, `trsen.cc` |
 | `slaqr5` | Near the top of the matrix, the check whether to start a new bulge uses `T3 = T2*VT(3)` where `dlaqr5`, `claqr5` and `zlaqr5` use `T1*VT(3)` (a typo: T2 = T1*VT(2)) | uses `T1*VT(3)` as the other three do, so the check is the one the algorithm describes | `Laqr5` in `hseqr.cc` |
 
+### Sizes beyond 32 bits
+
+The interfaces are LP64 (32-bit integers), while workspaces grow as N**2
+and strides as N * LDA. The reference computes both in 32-bit arithmetic
+and takes them to be small enough.
+
+- Workspace sizes are computed in 64 bits. If the minimum exceeds
+  2147483520 (the largest `float` below 2**31), `?gesdd`, `?syevd`,
+  `?heevd`, `?stevd`, `?stedc`, `?sygvd`, `?hegvd` and the other drivers
+  with workspaces quadratic in N return the INFO of a too small LWORK
+  (`?stedc`, `?syevd`, ...: LRWORK), also for a workspace query. The
+  reference's formulas wrap around: a query returns INFO = 0 with a size
+  that is far too small (`dgesdd` with singular vectors from N of about
+  27000, `dsyevd` with eigenvectors from about 32800), which the argument
+  check then accepts. A larger optimal size is returned as 2147483520.
+- RWORK of `cgesdd`, `zgesdd` (reported as LWORK, INFO = -12) and of
+  `cgelsd`, `zgelsd`, and WORK of `?bdsdc` with COMPQ = 'I' (INFO = -3)
+  have no length argument; sizes beyond the limit are rejected.
+- Offsets of the form (N - 1) * INC are computed in 64 bits, where INC may
+  be a leading dimension: for example, `?larf1f` of the reference
+  computes the position of the last element of a row-stored reflector in a
+  32-bit integer, so LQ and wide SVD routines need
+  (N - 1) * LDA < 2**31 there.
+
 ### Faster kernels
 
 - `?getrf2` and `?potrf2`, and so `?getrf`, `?potrf` and the drivers that

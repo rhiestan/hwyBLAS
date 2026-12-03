@@ -1596,9 +1596,10 @@ blasint GelsdReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
   const Vector<R> S(s);
   const Vector<R> WORK(work);
   blasint iascl, ibscl, ie, il, itau, itaup, itauq, ldwork, liwork, maxmn,
-      maxwrk, minmn, minwrk, mm, mnthr, nlvl, nwork, smlsiz;
+      minmn, mm, mnthr, nlvl, nwork, smlsiz;
+  Wsize maxwrk = 0, minwrk = 0;
   // Set in the workspace computation for M, N > 0 (else the quick return).
-  blasint wlalsd = 0;
+  Wsize wlalsd = 0;
   bool lquery;
   R anrm, bignum, bnrm, eps, sfmin, smlnum;
   blasint info = 0;
@@ -1647,67 +1648,72 @@ blasint GelsdReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
       if (m >= n && m >= mnthr) {
         // Path 1a - overdetermined, with many more rows than columns.
         mm = n;
-        maxwrk = Max(maxwrk, n + n * Ilaenv<T>(1, "GEQRF", " ", m, n, -1, -1));
-        maxwrk =
-            Max(maxwrk, n + nrhs * Ilaenv<T>(1, "ORMQR", "LT", m, nrhs, n, -1));
+        maxwrk = Max<Wsize>(maxwrk,
+                            n + n * Ilaenv<T>(1, "GEQRF", " ", m, n, -1, -1));
+        maxwrk = Max<Wsize>(
+            maxwrk, n + nrhs * Ilaenv<T>(1, "ORMQR", "LT", m, nrhs, n, -1));
       }
       if (m >= n) {
         // Path 1 - overdetermined or exactly determined.
-        maxwrk = Max(maxwrk, 3 * n + (mm + n) * Ilaenv<T>(1, "GEBRD", " ", mm,
-                                                          n, -1, -1));
-        maxwrk = Max(maxwrk, 3 * n + nrhs * Ilaenv<T>(1, "ORMBR", "QLT", mm,
-                                                      nrhs, n, -1));
-        maxwrk = Max(maxwrk, 3 * n + (n - 1) * Ilaenv<T>(1, "ORMBR", "PLN", n,
-                                                         nrhs, n, -1));
-        wlalsd = 9 * n + 2 * n * smlsiz + 8 * n * nlvl + n * nrhs +
-                 ((smlsiz + 1) * (smlsiz + 1));
-        maxwrk = Max(maxwrk, 3 * n + wlalsd);
-        minwrk = Max(3 * n + mm, 3 * n + nrhs, 3 * n + wlalsd);
+        maxwrk = Max<Wsize>(
+            maxwrk,
+            3 * n + (mm + n) * Ilaenv<T>(1, "GEBRD", " ", mm, n, -1, -1));
+        maxwrk = Max<Wsize>(maxwrk, 3 * n + nrhs * Ilaenv<T>(1, "ORMBR", "QLT",
+                                                             mm, nrhs, n, -1));
+        maxwrk = Max<Wsize>(
+            maxwrk,
+            3 * n + (n - 1) * Ilaenv<T>(1, "ORMBR", "PLN", n, nrhs, n, -1));
+        wlalsd = 9 * n + 2 * Wsize(n) * smlsiz + 8 * Wsize(n) * nlvl +
+                 Wsize(n) * nrhs + ((smlsiz + 1) * (smlsiz + 1));
+        maxwrk = Max<Wsize>(maxwrk, 3 * n + wlalsd);
+        minwrk = Max<Wsize>(3 * n + mm, 3 * n + nrhs, 3 * n + wlalsd);
       }
       if (n > m) {
-        wlalsd = 9 * m + 2 * m * smlsiz + 8 * m * nlvl + m * nrhs +
-                 ((smlsiz + 1) * (smlsiz + 1));
+        wlalsd = 9 * m + 2 * Wsize(m) * smlsiz + 8 * Wsize(m) * nlvl +
+                 Wsize(m) * nrhs + ((smlsiz + 1) * (smlsiz + 1));
         if (n >= mnthr) {
           // Path 2a - underdetermined, with many more columns
           // than rows.
           maxwrk = m + m * Ilaenv<T>(1, "GELQF", " ", m, n, -1, -1);
-          maxwrk =
-              Max(maxwrk, m * m + 4 * m +
-                              2 * m * Ilaenv<T>(1, "GEBRD", " ", m, m, -1, -1));
-          maxwrk = Max(maxwrk,
-                       m * m + 4 * m +
-                           nrhs * Ilaenv<T>(1, "ORMBR", "QLT", m, nrhs, m, -1));
-          maxwrk = Max(maxwrk, m * m + 4 * m +
-                                   (m - 1) * Ilaenv<T>(1, "ORMBR", "PLN", m,
-                                                       nrhs, m, -1));
+          maxwrk = Max<Wsize>(
+              maxwrk, Wsize(m) * m + 4 * m +
+                          2 * m * Ilaenv<T>(1, "GEBRD", " ", m, m, -1, -1));
+          maxwrk = Max<Wsize>(
+              maxwrk, Wsize(m) * m + 4 * m +
+                          nrhs * Ilaenv<T>(1, "ORMBR", "QLT", m, nrhs, m, -1));
+          maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 4 * m +
+                                          (m - 1) * Ilaenv<T>(1, "ORMBR", "PLN",
+                                                              m, nrhs, m, -1));
           if (nrhs > 1) {
-            maxwrk = Max(maxwrk, m * m + m + m * nrhs);
+            maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + m + Wsize(m) * nrhs);
           } else {
-            maxwrk = Max(maxwrk, m * m + 2 * m);
+            maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 2 * m);
           }
-          maxwrk = Max(maxwrk,
-                       m + nrhs * Ilaenv<T>(1, "ORMLQ", "LT", n, nrhs, m, -1));
-          maxwrk = Max(maxwrk, m * m + 4 * m + wlalsd);
+          maxwrk = Max<Wsize>(
+              maxwrk, m + nrhs * Ilaenv<T>(1, "ORMLQ", "LT", n, nrhs, m, -1));
+          maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 4 * m + wlalsd);
           // XXX: Ensure the Path 2a case below is triggered.  The workspace
           // calculation should use queries for all routines eventually.
-          maxwrk = Max(maxwrk, 4 * m + m * m +
-                                   Max<blasint>(m, 2 * m - 4, nrhs, n - 3 * m));
+          maxwrk =
+              Max<Wsize>(maxwrk, 4 * m + Wsize(m) * m +
+                                     Max<Wsize>(m, 2 * m - 4, nrhs, n - 3 * m));
         } else {
           // Path 2 - remaining underdetermined cases.
           maxwrk = 3 * m + (n + m) * Ilaenv<T>(1, "GEBRD", " ", m, n, -1, -1);
-          maxwrk = Max(maxwrk, 3 * m + nrhs * Ilaenv<T>(1, "ORMBR", "QLT", m,
-                                                        nrhs, n, -1));
-          maxwrk = Max(
+          maxwrk = Max<Wsize>(
+              maxwrk,
+              3 * m + nrhs * Ilaenv<T>(1, "ORMBR", "QLT", m, nrhs, n, -1));
+          maxwrk = Max<Wsize>(
               maxwrk, 3 * m + m * Ilaenv<T>(1, "ORMBR", "PLN", n, nrhs, m, -1));
-          maxwrk = Max(maxwrk, 3 * m + wlalsd);
+          maxwrk = Max<Wsize>(maxwrk, 3 * m + wlalsd);
         }
-        minwrk = Max(3 * m + nrhs, 3 * m + m, 3 * m + wlalsd);
+        minwrk = Max<Wsize>(3 * m + nrhs, 3 * m + m, 3 * m + wlalsd);
       }
       minwrk = Min(minwrk, maxwrk);
       WORK(1) = WorkSize<T>(maxwrk);
       IWORK(1) = liwork;
 
-      if (lwork < minwrk && !lquery) info = -12;
+      if (WorkTooSmall(lwork, minwrk, lquery)) info = -12;
     }
   } else {
     // SGELSD: as above, but only for min(M,N) > 0.
@@ -1728,70 +1734,75 @@ blasint GelsdReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
           // Path 1a - overdetermined, with many more rows than
           //           columns.
           mm = n;
-          maxwrk =
-              Max(maxwrk, n + n * Ilaenv<T>(1, "GEQRF", " ", m, n, -1, -1));
-          maxwrk = Max(maxwrk,
-                       n + nrhs * Ilaenv<T>(1, "ORMQR", "LT", m, nrhs, n, -1));
+          maxwrk = Max<Wsize>(maxwrk,
+                              n + n * Ilaenv<T>(1, "GEQRF", " ", m, n, -1, -1));
+          maxwrk = Max<Wsize>(
+              maxwrk, n + nrhs * Ilaenv<T>(1, "ORMQR", "LT", m, nrhs, n, -1));
         }
         if (m >= n) {
           // Path 1 - overdetermined or exactly determined.
-          maxwrk = Max(maxwrk, 3 * n + (mm + n) * Ilaenv<T>(1, "GEBRD", " ", mm,
-                                                            n, -1, -1));
-          maxwrk = Max(maxwrk, 3 * n + nrhs * Ilaenv<T>(1, "ORMBR", "QLT", mm,
-                                                        nrhs, n, -1));
-          maxwrk = Max(maxwrk, 3 * n + (n - 1) * Ilaenv<T>(1, "ORMBR", "PLN", n,
-                                                           nrhs, n, -1));
-          wlalsd = 9 * n + 2 * n * smlsiz + 8 * n * nlvl + n * nrhs +
-                   ((smlsiz + 1) * (smlsiz + 1));
-          maxwrk = Max(maxwrk, 3 * n + wlalsd);
-          minwrk = Max(3 * n + mm, 3 * n + nrhs, 3 * n + wlalsd);
+          maxwrk = Max<Wsize>(
+              maxwrk,
+              3 * n + (mm + n) * Ilaenv<T>(1, "GEBRD", " ", mm, n, -1, -1));
+          maxwrk = Max<Wsize>(
+              maxwrk,
+              3 * n + nrhs * Ilaenv<T>(1, "ORMBR", "QLT", mm, nrhs, n, -1));
+          maxwrk = Max<Wsize>(
+              maxwrk,
+              3 * n + (n - 1) * Ilaenv<T>(1, "ORMBR", "PLN", n, nrhs, n, -1));
+          wlalsd = 9 * n + 2 * Wsize(n) * smlsiz + 8 * Wsize(n) * nlvl +
+                   Wsize(n) * nrhs + ((smlsiz + 1) * (smlsiz + 1));
+          maxwrk = Max<Wsize>(maxwrk, 3 * n + wlalsd);
+          minwrk = Max<Wsize>(3 * n + mm, 3 * n + nrhs, 3 * n + wlalsd);
         }
         if (n > m) {
-          wlalsd = 9 * m + 2 * m * smlsiz + 8 * m * nlvl + m * nrhs +
-                   ((smlsiz + 1) * (smlsiz + 1));
+          wlalsd = 9 * m + 2 * Wsize(m) * smlsiz + 8 * Wsize(m) * nlvl +
+                   Wsize(m) * nrhs + ((smlsiz + 1) * (smlsiz + 1));
           if (n >= mnthr) {
             // Path 2a - underdetermined, with many more columns
             //           than rows.
             maxwrk = m + m * Ilaenv<T>(1, "GELQF", " ", m, n, -1, -1);
-            maxwrk = Max(maxwrk,
-                         m * m + 4 * m +
-                             2 * m * Ilaenv<T>(1, "GEBRD", " ", m, m, -1, -1));
-            maxwrk = Max(maxwrk, m * m + 4 * m +
-                                     nrhs * Ilaenv<T>(1, "ORMBR", "QLT", m,
-                                                      nrhs, m, -1));
-            maxwrk = Max(maxwrk, m * m + 4 * m +
-                                     (m - 1) * Ilaenv<T>(1, "ORMBR", "PLN", m,
-                                                         nrhs, m, -1));
+            maxwrk = Max<Wsize>(
+                maxwrk, Wsize(m) * m + 4 * m +
+                            2 * m * Ilaenv<T>(1, "GEBRD", " ", m, m, -1, -1));
+            maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 4 * m +
+                                            nrhs * Ilaenv<T>(1, "ORMBR", "QLT",
+                                                             m, nrhs, m, -1));
+            maxwrk = Max<Wsize>(
+                maxwrk,
+                Wsize(m) * m + 4 * m +
+                    (m - 1) * Ilaenv<T>(1, "ORMBR", "PLN", m, nrhs, m, -1));
             if (nrhs > 1) {
-              maxwrk = Max(maxwrk, m * m + m + m * nrhs);
+              maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + m + Wsize(m) * nrhs);
             } else {
-              maxwrk = Max(maxwrk, m * m + 2 * m);
+              maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 2 * m);
             }
-            maxwrk = Max(
+            maxwrk = Max<Wsize>(
                 maxwrk, m + nrhs * Ilaenv<T>(1, "ORMLQ", "LT", n, nrhs, m, -1));
-            maxwrk = Max(maxwrk, m * m + 4 * m + wlalsd);
+            maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 4 * m + wlalsd);
             // XXX: Ensure the Path 2a case below is triggered.  The workspace
             // calculation should use queries for all routines eventually.
-            maxwrk =
-                Max(maxwrk, 4 * m + m * m +
-                                Max<blasint>(m, 2 * m - 4, nrhs, n - 3 * m));
+            maxwrk = Max<Wsize>(maxwrk,
+                                4 * m + Wsize(m) * m +
+                                    Max<Wsize>(m, 2 * m - 4, nrhs, n - 3 * m));
           } else {
             // Path 2 - remaining underdetermined cases.
             maxwrk = 3 * m + (n + m) * Ilaenv<T>(1, "GEBRD", " ", m, n, -1, -1);
-            maxwrk = Max(maxwrk, 3 * m + nrhs * Ilaenv<T>(1, "ORMBR", "QLT", m,
-                                                          nrhs, n, -1));
-            maxwrk = Max(maxwrk, 3 * m + m * Ilaenv<T>(1, "ORMBR", "PLN", n,
-                                                       nrhs, m, -1));
-            maxwrk = Max(maxwrk, 3 * m + wlalsd);
+            maxwrk = Max<Wsize>(
+                maxwrk,
+                3 * m + nrhs * Ilaenv<T>(1, "ORMBR", "QLT", m, nrhs, n, -1));
+            maxwrk = Max<Wsize>(maxwrk, 3 * m + m * Ilaenv<T>(1, "ORMBR", "PLN",
+                                                              n, nrhs, m, -1));
+            maxwrk = Max<Wsize>(maxwrk, 3 * m + wlalsd);
           }
-          minwrk = Max(3 * m + nrhs, 3 * m + m, 3 * m + wlalsd);
+          minwrk = Max<Wsize>(3 * m + nrhs, 3 * m + m, 3 * m + wlalsd);
         }
       }
       minwrk = Min(minwrk, maxwrk);
       WORK(1) = WorkSize<T>(maxwrk);
       IWORK(1) = liwork;
 
-      if (lwork < minwrk && !lquery) info = -12;
+      if (WorkTooSmall(lwork, minwrk, lquery)) info = -12;
     }
   }
 
@@ -1887,14 +1898,15 @@ blasint GelsdReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
     info = Unmbr('P', 'L', 'N', n, nrhs, n, a, lda, WORK.ptr(itaup), b, ldb,
                  WORK.ptr(nwork), lwork - nwork + 1);
   } else if (n >= mnthr &&
-             lwork >= 4 * m + m * m +
-                          Max<blasint>(m, 2 * m - 4, nrhs, n - 3 * m, wlalsd)) {
+             lwork >= 4 * m + Wsize(m) * m +
+                          Max<Wsize>(m, 2 * m - 4, nrhs, n - 3 * m, wlalsd)) {
     // Path 2a - underdetermined, with many more columns than rows
     // and sufficient workspace for an efficient algorithm.
     ldwork = m;
-    if (lwork >= Max<blasint>(4 * m + m * lda +
-                                  Max<blasint>(m, 2 * m - 4, nrhs, n - 3 * m),
-                              m * lda + m + m * nrhs, 4 * m + m * lda + wlalsd))
+    if (lwork >= Max<Wsize>(4 * m + Wsize(m) * lda +
+                                Max<Wsize>(m, 2 * m - 4, nrhs, n - 3 * m),
+                            Wsize(m) * lda + m + Wsize(m) * nrhs,
+                            4 * m + Wsize(m) * lda + wlalsd))
       ldwork = lda;
     itau = 1;
     nwork = m + 1;
@@ -1995,8 +2007,9 @@ blasint GelsdComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
   const Vector<R> RWORK(rwork);
   const Vector<R> S(s);
   const Vector<T> WORK(work);
-  blasint iascl, ibscl, ie, il, itau, itaup, itauq, ldwork, liwork, lrwork,
-      maxmn, maxwrk, minmn, minwrk, mm, nlvl, nrwork, nwork;
+  blasint iascl, ibscl, ie, il, itau, itaup, itauq, ldwork, liwork, maxmn,
+      minmn, mm, nlvl, nrwork, nwork;
+  Wsize lrwork = 0, maxwrk = 0, minwrk = 0;
   // Set in the workspace computation for M, N > 0 (else the quick return).
   blasint mnthr = 0, smlsiz = 0;
   bool lquery;
@@ -2041,74 +2054,75 @@ blasint GelsdComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
         // columns.
         mm = n;
         maxwrk =
-            Max<blasint>(maxwrk, n * Ilaenv<T>(1, "GEQRF", " ", m, n, -1, -1));
-        maxwrk = Max<blasint>(
-            maxwrk, nrhs * Ilaenv<T>(1, "UNMQR", "LC", m, nrhs, n, -1));
+            Max<Wsize>(maxwrk, n * Ilaenv<T>(1, "GEQRF", " ", m, n, -1, -1));
+        maxwrk = Max<Wsize>(maxwrk,
+                            nrhs * Ilaenv<T>(1, "UNMQR", "LC", m, nrhs, n, -1));
       }
       if (m >= n) {
         // Path 1 - overdetermined or exactly determined.
-        lrwork = 10 * n + 2 * n * smlsiz + 8 * n * nlvl + 3 * smlsiz * nrhs +
-                 Max<blasint>(((smlsiz + 1) * (smlsiz + 1)),
-                              n * (1 + nrhs) + 2 * nrhs);
-        maxwrk = Max<blasint>(
+        lrwork = 10 * n + 2 * Wsize(n) * smlsiz + 8 * Wsize(n) * nlvl +
+                 3 * smlsiz * nrhs +
+                 Max<Wsize>(((smlsiz + 1) * (smlsiz + 1)),
+                            n * (1 + nrhs) + 2 * nrhs);
+        maxwrk = Max<Wsize>(
             maxwrk,
             2 * n + (mm + n) * Ilaenv<T>(1, "GEBRD", " ", mm, n, -1, -1));
-        maxwrk = Max<blasint>(
-            maxwrk,
-            2 * n + nrhs * Ilaenv<T>(1, "UNMBR", "QLC", mm, nrhs, n, -1));
-        maxwrk = Max<blasint>(
+        maxwrk = Max<Wsize>(maxwrk, 2 * n + nrhs * Ilaenv<T>(1, "UNMBR", "QLC",
+                                                             mm, nrhs, n, -1));
+        maxwrk = Max<Wsize>(
             maxwrk,
             2 * n + (n - 1) * Ilaenv<T>(1, "UNMBR", "PLN", n, nrhs, n, -1));
-        maxwrk = Max<blasint>(maxwrk, 2 * n + n * nrhs);
-        minwrk = Max<blasint>(2 * n + mm, 2 * n + n * nrhs);
+        maxwrk = Max<Wsize>(maxwrk, 2 * n + Wsize(n) * nrhs);
+        minwrk = Max<Wsize>(2 * n + mm, 2 * n + Wsize(n) * nrhs);
       }
       if (n > m) {
-        lrwork = 10 * m + 2 * m * smlsiz + 8 * m * nlvl + 3 * smlsiz * nrhs +
-                 Max<blasint>(((smlsiz + 1) * (smlsiz + 1)),
-                              n * (1 + nrhs) + 2 * nrhs);
+        lrwork = 10 * m + 2 * Wsize(m) * smlsiz + 8 * Wsize(m) * nlvl +
+                 3 * smlsiz * nrhs +
+                 Max<Wsize>(((smlsiz + 1) * (smlsiz + 1)),
+                            n * (1 + nrhs) + 2 * nrhs);
         if (n >= mnthr) {
           // Path 2a - underdetermined, with many more columns
           // than rows.
           maxwrk = m + m * Ilaenv<T>(1, "GELQF", " ", m, n, -1, -1);
-          maxwrk = Max<blasint>(
-              maxwrk,
-              m * m + 4 * m + 2 * m * Ilaenv<T>(1, "GEBRD", " ", m, m, -1, -1));
-          maxwrk = Max<blasint>(
-              maxwrk, m * m + 4 * m +
+          maxwrk = Max<Wsize>(
+              maxwrk, Wsize(m) * m + 4 * m +
+                          2 * m * Ilaenv<T>(1, "GEBRD", " ", m, m, -1, -1));
+          maxwrk = Max<Wsize>(
+              maxwrk, Wsize(m) * m + 4 * m +
                           nrhs * Ilaenv<T>(1, "UNMBR", "QLC", m, nrhs, m, -1));
-          maxwrk = Max<blasint>(
-              maxwrk,
-              m * m + 4 * m +
-                  (m - 1) * Ilaenv<T>(1, "UNMLQ", "LC", n, nrhs, m, -1));
+          maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 4 * m +
+                                          (m - 1) * Ilaenv<T>(1, "UNMLQ", "LC",
+                                                              n, nrhs, m, -1));
           if (nrhs > 1) {
-            maxwrk = Max<blasint>(maxwrk, m * m + m + m * nrhs);
+            maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + m + Wsize(m) * nrhs);
           } else {
-            maxwrk = Max<blasint>(maxwrk, m * m + 2 * m);
+            maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 2 * m);
           }
-          maxwrk = Max<blasint>(maxwrk, m * m + 4 * m + m * nrhs);
+          maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 4 * m + Wsize(m) * nrhs);
           // XXX: Ensure the Path 2a case below is triggered.  The workspace
           // calculation should use queries for all routines eventually.
-          maxwrk = Max<blasint>(
-              maxwrk,
-              4 * m + m * m + Max<blasint>(m, 2 * m - 4, nrhs, n - 3 * m));
+          maxwrk =
+              Max<Wsize>(maxwrk, 4 * m + Wsize(m) * m +
+                                     Max<Wsize>(m, 2 * m - 4, nrhs, n - 3 * m));
         } else {
           // Path 2 - underdetermined.
           maxwrk = 2 * m + (n + m) * Ilaenv<T>(1, "GEBRD", " ", m, n, -1, -1);
-          maxwrk = Max<blasint>(
+          maxwrk = Max<Wsize>(
               maxwrk,
               2 * m + nrhs * Ilaenv<T>(1, "UNMBR", "QLC", m, nrhs, m, -1));
-          maxwrk = Max<blasint>(
+          maxwrk = Max<Wsize>(
               maxwrk, 2 * m + m * Ilaenv<T>(1, "UNMBR", "PLN", n, nrhs, m, -1));
-          maxwrk = Max<blasint>(maxwrk, 2 * m + m * nrhs);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + Wsize(m) * nrhs);
         }
-        minwrk = Max<blasint>(2 * m + n, 2 * m + m * nrhs);
+        minwrk = Max<Wsize>(2 * m + n, 2 * m + Wsize(m) * nrhs);
       }
     }
-    minwrk = Min<blasint>(minwrk, maxwrk);
+    minwrk = Min<Wsize>(minwrk, maxwrk);
     WORK(1) = WorkSize<T>(maxwrk);
     IWORK(1) = liwork;
     RWORK(1) = static_cast<R>(lrwork);
-    if (lwork < minwrk && !lquery) {
+    // RWORK has no length argument and is indexed with 32 bits.
+    if (WorkTooSmall(lwork, minwrk, lquery) || lrwork > kMaxWorkspace) {
       info = -12;
     }
   }
@@ -2208,14 +2222,14 @@ blasint GelsdComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
     info = Unmbr('P', 'L', 'N', n, nrhs, n, a, lda, WORK.ptr(itaup), b, ldb,
                  WORK.ptr(nwork), lwork - nwork + 1);
   } else if (n >= mnthr &&
-             lwork >=
-                 4 * m + m * m + Max<blasint>(m, 2 * m - 4, nrhs, n - 3 * m)) {
+             lwork >= 4 * m + Wsize(m) * m +
+                          Max<Wsize>(m, 2 * m - 4, nrhs, n - 3 * m)) {
     // Path 2a - underdetermined, with many more columns than rows
     // and sufficient workspace for an efficient algorithm.
     ldwork = m;
-    if (lwork >= Max<blasint>(4 * m + m * lda +
-                                  Max<blasint>(m, 2 * m - 4, nrhs, n - 3 * m),
-                              m * lda + m + m * nrhs))
+    if (lwork >= Max<Wsize>(4 * m + Wsize(m) * lda +
+                                Max<Wsize>(m, 2 * m - 4, nrhs, n - 3 * m),
+                            Wsize(m) * lda + m + Wsize(m) * nrhs))
       ldwork = lda;
     itau = 1;
     nwork = m + 1;

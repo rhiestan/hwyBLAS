@@ -2304,8 +2304,9 @@ blasint Stedc(char compz, blasint n, R* d, R* e, R* z, blasint ldz, R* work,
   const Vector<blasint> IWORK(iwork);
   const Vector<R> WORK(work);
   const Matrix<R> Z(z, ldz);
-  blasint finish, i, icompz, ii, j, k, lgn, liwmin, lwmin, m, smlsiz, start,
-      storez, strtrw;
+  blasint finish, i, icompz, ii, j, k, lgn, liwmin, m, smlsiz, start, storez,
+      strtrw;
+  Wsize lwmin = 0;
   bool lquery;
   R eps, orgnrm, p, tiny;
   blasint info = 0;
@@ -2340,16 +2341,16 @@ blasint Stedc(char compz, blasint n, R* d, R* e, R* z, blasint ldz, R* work,
       if ((blasint{1} << lgn) < n) lgn = lgn + 1;
       if ((blasint{1} << lgn) < n) lgn = lgn + 1;
       if (icompz == 1) {
-        lwmin = 1 + 3 * n + 2 * n * lgn + 4 * (n * n);
+        lwmin = 1 + 3 * n + 2 * Wsize(n) * lgn + 4 * (Wsize(n) * n);
         liwmin = 6 + 6 * n + 5 * n * lgn;
       } else {  // ICOMPZ = 2
-        lwmin = 1 + 4 * n + (n * n);
+        lwmin = 1 + 4 * n + (Wsize(n) * n);
         liwmin = 3 + 5 * n;
       }
     }
     WORK(1) = WorkSize<R>(lwmin);
     IWORK(1) = liwmin;
-    if (lwork < lwmin && !lquery) {
+    if (WorkTooSmall(lwork, lwmin, lquery)) {
       info = -8;
     } else if (liwork < liwmin && !lquery) {
       info = -10;
@@ -2515,8 +2516,8 @@ blasint Stedc(char compz, blasint n, RealT<T>* d, RealT<T>* e, T* z,
   const Vector<R> RWORK(rwork);
   const Vector<T> WORK(work);
   const Matrix<T> Z(z, ldz);
-  blasint finish, i, icompz, ii, j, k, lgn, liwmin, ll, lrwmin, lwmin, m,
-      smlsiz, start;
+  blasint finish, i, icompz, ii, j, k, lgn, liwmin, ll, m, smlsiz, start;
+  Wsize lrwmin = 0, lwmin = 0;
   bool lquery;
   R eps, orgnrm, p, tiny;
   blasint info = 0;
@@ -2552,20 +2553,20 @@ blasint Stedc(char compz, blasint n, RealT<T>* d, RealT<T>* e, T* z,
       lgn = static_cast<blasint>(std::log(R(n)) / std::log(two));
       if ((blasint{1} << lgn) < n) lgn = lgn + 1;
       if ((blasint{1} << lgn) < n) lgn = lgn + 1;
-      lwmin = n * n;
-      lrwmin = 1 + 3 * n + 2 * n * lgn + 4 * (n * n);
+      lwmin = Wsize(n) * n;
+      lrwmin = 1 + 3 * n + 2 * Wsize(n) * lgn + 4 * (Wsize(n) * n);
       liwmin = 6 + 6 * n + 5 * n * lgn;
     } else {  // ICOMPZ = 2
       lwmin = 1;
-      lrwmin = 1 + 4 * n + 2 * (n * n);
+      lrwmin = 1 + 4 * n + 2 * (Wsize(n) * n);
       liwmin = 3 + 5 * n;
     }
     WORK(1) = WorkSize<T>(lwmin);
     RWORK(1) = WorkSize<R>(lrwmin);
     IWORK(1) = liwmin;
-    if (lwork < lwmin && !lquery) {
+    if (WorkTooSmall(lwork, lwmin, lquery)) {
       info = -8;
-    } else if (lrwork < lrwmin && !lquery) {
+    } else if (WorkTooSmall(lrwork, lrwmin, lquery)) {
       info = -10;
     } else if (liwork < liwmin && !lquery) {
       info = -12;

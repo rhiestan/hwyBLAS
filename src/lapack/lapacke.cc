@@ -1287,9 +1287,10 @@ lapack_int Gesdd(int matrix_layout, char jobz, lapack_int m, lapack_int n, T* a,
     const size_t lrwork =
         lapack::Lsame(jobz, 'N')
             ? static_cast<size_t>(std::max<lapack_int>(1, 7 * minmn))
-            : static_cast<size_t>(std::max<lapack_int>(
-                  1, minmn * std::max(5 * minmn + 7,
-                                      2 * std::max(m, n) + 2 * minmn + 1)));
+            : static_cast<size_t>(std::max<int64_t>(
+                  1, int64_t{minmn} * std::max(5 * int64_t{minmn} + 7,
+                                               2 * int64_t{std::max(m, n)} +
+                                                   2 * int64_t{minmn} + 1)));
     // Allocate memory for working array(s).
     rwork = static_cast<R*>(malloc(sizeof(R) * lrwork));
     if (rwork == nullptr) {
@@ -1552,7 +1553,10 @@ lapack_int RealComplexProduct(int matrix_layout, lapack_int m, lapack_int n,
     }
   }
   return WithWorkArray<R>(
-      name, std::max<lapack_int>(1, 2 * m * n), [&](R* rwork) {
+      name,
+      static_cast<size_t>(
+          std::max<int64_t>(1, 2 * static_cast<int64_t>(m) * n)),
+      [&](R* rwork) {
         return RealComplexProductWork<T, kRealA>(matrix_layout, m, n, a, lda, b,
                                                  ldb, c, ldc, rwork);
       });

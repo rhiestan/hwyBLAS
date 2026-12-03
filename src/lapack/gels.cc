@@ -405,10 +405,10 @@ blasint GelssReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
   const Vector<R> DUM(dum);
   const Vector<R> S(s);
   const Vector<R> WORK(work);
-  blasint bdspac, bl, chunk, i, iascl, ibscl, ie, il, itau, itaup, itauq, iwork,
-      ldwork, lwork_dgebrd, lwork_dgelqf, lwork_dgeqrf, lwork_dorgbr,
-      lwork_dormbr, lwork_dormlq, lwork_dormqr, maxmn, maxwrk, minmn, minwrk,
-      mm;
+  blasint bl, chunk, i, iascl, ibscl, ie, il, itau, itaup, itauq, iwork, ldwork,
+      lwork_dgebrd, lwork_dgelqf, lwork_dgeqrf, lwork_dorgbr, lwork_dormbr,
+      lwork_dormlq, lwork_dormqr, maxmn, minmn, mm;
+  Wsize bdspac = 0, maxwrk = 0, minwrk = 0;
   // Set in the workspace computation for M, N > 0 (else the quick return).
   blasint mnthr = 0;
   bool lquery;
@@ -451,13 +451,13 @@ blasint GelssReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
                      DUM.ptr(1), -1);
         lwork_dormqr = static_cast<blasint>(DUM(1));
         mm = n;
-        maxwrk = Max<blasint>(maxwrk, n + lwork_dgeqrf);
-        maxwrk = Max<blasint>(maxwrk, n + lwork_dormqr);
+        maxwrk = Max<Wsize>(maxwrk, n + lwork_dgeqrf);
+        maxwrk = Max<Wsize>(maxwrk, n + lwork_dormqr);
       }
       if (m >= n) {
         // Path 1 - overdetermined or exactly determined
         // Compute workspace needed for DBDSQR
-        bdspac = Max<blasint>(1, 5 * n);
+        bdspac = Max<Wsize>(1, 5 * n);
         // Compute space needed for DGEBRD
         info = Gebrd(mm, n, a, lda, s, DUM.ptr(1), DUM.ptr(1), DUM.ptr(1),
                      DUM.ptr(1), -1);
@@ -470,18 +470,18 @@ blasint GelssReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
         info = Ungbr('P', n, n, n, a, lda, DUM.ptr(1), DUM.ptr(1), -1);
         lwork_dorgbr = static_cast<blasint>(DUM(1));
         // Compute total workspace needed
-        maxwrk = Max<blasint>(maxwrk, 3 * n + lwork_dgebrd);
-        maxwrk = Max<blasint>(maxwrk, 3 * n + lwork_dormbr);
-        maxwrk = Max<blasint>(maxwrk, 3 * n + lwork_dorgbr);
-        maxwrk = Max<blasint>(maxwrk, bdspac);
-        maxwrk = Max<blasint>(maxwrk, n * nrhs);
-        minwrk = Max<blasint>(3 * n + mm, 3 * n + nrhs, bdspac);
-        maxwrk = Max<blasint>(minwrk, maxwrk);
+        maxwrk = Max<Wsize>(maxwrk, 3 * n + lwork_dgebrd);
+        maxwrk = Max<Wsize>(maxwrk, 3 * n + lwork_dormbr);
+        maxwrk = Max<Wsize>(maxwrk, 3 * n + lwork_dorgbr);
+        maxwrk = Max<Wsize>(maxwrk, bdspac);
+        maxwrk = Max<Wsize>(maxwrk, Wsize(n) * nrhs);
+        minwrk = Max<Wsize>(3 * n + mm, 3 * n + nrhs, bdspac);
+        maxwrk = Max<Wsize>(minwrk, maxwrk);
       }
       if (n > m) {
         // Compute workspace needed for DBDSQR
-        bdspac = Max<blasint>(1, 5 * m);
-        minwrk = Max<blasint>(3 * m + nrhs, 3 * m + n, bdspac);
+        bdspac = Max<Wsize>(1, 5 * m);
+        minwrk = Max<Wsize>(3 * m + nrhs, 3 * m + n, bdspac);
         if (n >= mnthr) {
           // Path 2a - underdetermined, with many more columns
           // than rows
@@ -512,16 +512,16 @@ blasint GelssReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
           } else {
             maxwrk = m + m * Ilaenv<T>(1, "GELQF", " ", m, n, -1, -1);
           }
-          maxwrk = Max<blasint>(maxwrk, m * m + 4 * m + lwork_dgebrd);
-          maxwrk = Max<blasint>(maxwrk, m * m + 4 * m + lwork_dormbr);
-          maxwrk = Max<blasint>(maxwrk, m * m + 4 * m + lwork_dorgbr);
-          maxwrk = Max<blasint>(maxwrk, m * m + m + bdspac);
+          maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 4 * m + lwork_dgebrd);
+          maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 4 * m + lwork_dormbr);
+          maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 4 * m + lwork_dorgbr);
+          maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + m + bdspac);
           if (nrhs > 1) {
-            maxwrk = Max<blasint>(maxwrk, m * m + m + m * nrhs);
+            maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + m + Wsize(m) * nrhs);
           } else {
-            maxwrk = Max<blasint>(maxwrk, m * m + 2 * m);
+            maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 2 * m);
           }
-          maxwrk = Max<blasint>(maxwrk, m + lwork_dormlq);
+          maxwrk = Max<Wsize>(maxwrk, m + lwork_dormlq);
         } else {
           // Path 2 - underdetermined
           // Compute space needed for DGEBRD
@@ -536,16 +536,16 @@ blasint GelssReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
           info = Ungbr('P', m, n, m, a, lda, DUM.ptr(1), DUM.ptr(1), -1);
           lwork_dorgbr = static_cast<blasint>(DUM(1));
           maxwrk = 3 * m + lwork_dgebrd;
-          maxwrk = Max<blasint>(maxwrk, 3 * m + lwork_dormbr);
-          maxwrk = Max<blasint>(maxwrk, 3 * m + lwork_dorgbr);
-          maxwrk = Max<blasint>(maxwrk, bdspac);
-          maxwrk = Max<blasint>(maxwrk, n * nrhs);
+          maxwrk = Max<Wsize>(maxwrk, 3 * m + lwork_dormbr);
+          maxwrk = Max<Wsize>(maxwrk, 3 * m + lwork_dorgbr);
+          maxwrk = Max<Wsize>(maxwrk, bdspac);
+          maxwrk = Max<Wsize>(maxwrk, Wsize(n) * nrhs);
         }
       }
-      maxwrk = Max<blasint>(minwrk, maxwrk);
+      maxwrk = Max<Wsize>(minwrk, maxwrk);
     }
     WORK(1) = WorkSize<T>(maxwrk);
-    if (lwork < minwrk && !lquery) info = -12;
+    if (WorkTooSmall(lwork, minwrk, lquery)) info = -12;
   }
   if (info != 0) {
     Xerbla<T>("GELSS", -info);
@@ -651,7 +651,7 @@ blasint GelssReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
     }
     // Multiply B by right singular vectors
     // (Workspace: need N, prefer N*NRHS)
-    if (lwork >= ldb * nrhs && nrhs > 1) {
+    if (lwork >= Wsize(ldb) * nrhs && nrhs > 1) {
       Gemm('T', 'N', n, nrhs, n, one, a, lda, b, ldb, zero, work, ldb);
       Lacpy('G', n, nrhs, work, ldb, b, ldb);
     } else if (nrhs > 1) {
@@ -666,14 +666,14 @@ blasint GelssReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
       Copy(n, work, 1, b, 1);
     }
   } else if (n >= mnthr &&
-             lwork >=
-                 4 * m + m * m + Max<blasint>(m, 2 * m - 4, nrhs, n - 3 * m)) {
+             lwork >= 4 * m + Wsize(m) * m +
+                          Max<Wsize>(m, 2 * m - 4, nrhs, n - 3 * m)) {
     // Path 2a - underdetermined, with many more columns than rows
     // and sufficient workspace for an efficient algorithm
     ldwork = m;
-    if (lwork >= Max<blasint>(4 * m + m * lda +
-                                  Max<blasint>(m, 2 * m - 4, nrhs, n - 3 * m),
-                              m * lda + m + m * nrhs))
+    if (lwork >= Max<Wsize>(4 * m + Wsize(m) * lda +
+                                Max<Wsize>(m, 2 * m - 4, nrhs, n - 3 * m),
+                            Wsize(m) * lda + m + Wsize(m) * nrhs))
       ldwork = lda;
     itau = 1;
     iwork = m + 1;
@@ -724,7 +724,7 @@ blasint GelssReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
     iwork = ie;
     // Multiply B by right singular vectors of L in WORK(IL)
     // (Workspace: need M*M+2*M, prefer M*M+M+M*NRHS)
-    if (lwork >= ldb * nrhs + iwork - 1 && nrhs > 1) {
+    if (lwork >= Wsize(ldb) * nrhs + iwork - 1 && nrhs > 1) {
       Gemm('T', 'N', m, nrhs, m, one, WORK.ptr(il), ldwork, b, ldb, zero,
            WORK.ptr(iwork), ldb);
       Lacpy('G', m, nrhs, WORK.ptr(iwork), ldb, b, ldb);
@@ -788,7 +788,7 @@ blasint GelssReal(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
     }
     // Multiply B by right singular vectors of A
     // (Workspace: need N, prefer N*NRHS)
-    if (lwork >= ldb * nrhs && nrhs > 1) {
+    if (lwork >= Wsize(ldb) * nrhs && nrhs > 1) {
       Gemm('T', 'N', n, nrhs, m, one, a, lda, b, ldb, zero, work, ldb);
       Lacpy('F', n, nrhs, work, ldb, b, ldb);
     } else if (nrhs > 1) {
@@ -841,8 +841,8 @@ blasint GelssComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
   const Vector<T> WORK(work);
   blasint bl, chunk, i, iascl, ibscl, ie, il, irwork, itau, itaup, itauq, iwork,
       ldwork, lwork_zgebrd, lwork_zgelqf, lwork_zgeqrf, lwork_zungbr,
-      lwork_zunmbr, lwork_zunmlq, lwork_zunmqr, maxmn, maxwrk, minmn, minwrk,
-      mm;
+      lwork_zunmbr, lwork_zunmlq, lwork_zunmqr, maxmn, minmn, mm;
+  Wsize maxwrk = 0, minwrk = 0;
   // Set in the workspace computation for M, N > 0 (else the quick return).
   blasint mnthr = 0;
   bool lquery;
@@ -890,9 +890,9 @@ blasint GelssComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
         (void)lwork_zgeqrf;
         (void)lwork_zunmqr;
         mm = n;
-        maxwrk = Max<blasint>(maxwrk,
-                              n + n * Ilaenv<T>(1, "GEQRF", " ", m, n, -1, -1));
-        maxwrk = Max<blasint>(
+        maxwrk = Max<Wsize>(maxwrk,
+                            n + n * Ilaenv<T>(1, "GEQRF", " ", m, n, -1, -1));
+        maxwrk = Max<Wsize>(
             maxwrk, n + nrhs * Ilaenv<T>(1, "UNMQR", "LC", m, nrhs, n, -1));
       }
       if (m >= n) {
@@ -909,14 +909,14 @@ blasint GelssComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
         info = Ungbr('P', n, n, n, a, lda, DUM.ptr(1), DUM.ptr(1), -1);
         lwork_zungbr = static_cast<blasint>(std::real(DUM(1)));
         // Compute total workspace needed
-        maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zgebrd);
-        maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zunmbr);
-        maxwrk = Max<blasint>(maxwrk, 2 * n + lwork_zungbr);
-        maxwrk = Max<blasint>(maxwrk, n * nrhs);
-        minwrk = 2 * n + Max<blasint>(nrhs, m);
+        maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zgebrd);
+        maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zunmbr);
+        maxwrk = Max<Wsize>(maxwrk, 2 * n + lwork_zungbr);
+        maxwrk = Max<Wsize>(maxwrk, Wsize(n) * nrhs);
+        minwrk = 2 * n + Max<Wsize>(nrhs, m);
       }
       if (n > m) {
-        minwrk = 2 * m + Max<blasint>(nrhs, n);
+        minwrk = 2 * m + Max<Wsize>(nrhs, n);
         if (n >= mnthr) {
           // Path 2a - underdetermined, with many more columns
           // than rows
@@ -940,15 +940,15 @@ blasint GelssComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
           lwork_zunmlq = static_cast<blasint>(std::real(DUM(1)));
           // Compute total workspace needed
           maxwrk = m + lwork_zgelqf;
-          maxwrk = Max<blasint>(maxwrk, 3 * m + m * m + lwork_zgebrd);
-          maxwrk = Max<blasint>(maxwrk, 3 * m + m * m + lwork_zunmbr);
-          maxwrk = Max<blasint>(maxwrk, 3 * m + m * m + lwork_zungbr);
+          maxwrk = Max<Wsize>(maxwrk, 3 * m + Wsize(m) * m + lwork_zgebrd);
+          maxwrk = Max<Wsize>(maxwrk, 3 * m + Wsize(m) * m + lwork_zunmbr);
+          maxwrk = Max<Wsize>(maxwrk, 3 * m + Wsize(m) * m + lwork_zungbr);
           if (nrhs > 1) {
-            maxwrk = Max<blasint>(maxwrk, m * m + m + m * nrhs);
+            maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + m + Wsize(m) * nrhs);
           } else {
-            maxwrk = Max<blasint>(maxwrk, m * m + 2 * m);
+            maxwrk = Max<Wsize>(maxwrk, Wsize(m) * m + 2 * m);
           }
-          maxwrk = Max<blasint>(maxwrk, m + lwork_zunmlq);
+          maxwrk = Max<Wsize>(maxwrk, m + lwork_zunmlq);
         } else {
           // Path 2 - underdetermined
           // Compute space needed for ZGEBRD
@@ -963,15 +963,15 @@ blasint GelssComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
           info = Ungbr('P', m, n, m, a, lda, DUM.ptr(1), DUM.ptr(1), -1);
           lwork_zungbr = static_cast<blasint>(std::real(DUM(1)));
           maxwrk = 2 * m + lwork_zgebrd;
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zunmbr);
-          maxwrk = Max<blasint>(maxwrk, 2 * m + lwork_zungbr);
-          maxwrk = Max<blasint>(maxwrk, n * nrhs);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zunmbr);
+          maxwrk = Max<Wsize>(maxwrk, 2 * m + lwork_zungbr);
+          maxwrk = Max<Wsize>(maxwrk, Wsize(n) * nrhs);
         }
       }
-      maxwrk = Max<blasint>(minwrk, maxwrk);
+      maxwrk = Max<Wsize>(minwrk, maxwrk);
     }
     WORK(1) = WorkSize<T>(maxwrk);
-    if (lwork < minwrk && !lquery) info = -12;
+    if (WorkTooSmall(lwork, minwrk, lquery)) info = -12;
   }
   if (info != 0) {
     Xerbla<T>("GELSS", -info);
@@ -1084,7 +1084,7 @@ blasint GelssComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
     // Multiply B by right singular vectors
     // (CWorkspace: need N, prefer N*NRHS)
     // (RWorkspace: none)
-    if (lwork >= ldb * nrhs && nrhs > 1) {
+    if (lwork >= Wsize(ldb) * nrhs && nrhs > 1) {
       Gemm('C', 'N', n, nrhs, n, cone, a, lda, b, ldb, czero, work, ldb);
       Lacpy('G', n, nrhs, work, ldb, b, ldb);
     } else if (nrhs > 1) {
@@ -1100,12 +1100,12 @@ blasint GelssComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
       Copy(n, work, 1, b, 1);
     }
   } else if (n >= mnthr &&
-             lwork >= 3 * m + m * m + Max<blasint>(m, nrhs, n - 2 * m)) {
+             lwork >= 3 * m + Wsize(m) * m + Max<Wsize>(m, nrhs, n - 2 * m)) {
     // Underdetermined case, M much less than N
     // Path 2a - underdetermined, with many more columns than rows
     // and sufficient workspace for an efficient algorithm
     ldwork = m;
-    if (lwork >= 3 * m + m * lda + Max<blasint>(m, nrhs, n - 2 * m))
+    if (lwork >= 3 * m + Wsize(m) * lda + Max<Wsize>(m, nrhs, n - 2 * m))
       ldwork = lda;
     itau = 1;
     iwork = m + 1;
@@ -1162,7 +1162,7 @@ blasint GelssComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
     // Multiply B by right singular vectors of L in WORK(IL)
     // (CWorkspace: need M*M+2*M, prefer M*M+M+M*NRHS)
     // (RWorkspace: none)
-    if (lwork >= ldb * nrhs + iwork - 1 && nrhs > 1) {
+    if (lwork >= Wsize(ldb) * nrhs + iwork - 1 && nrhs > 1) {
       Gemm('C', 'N', m, nrhs, m, cone, WORK.ptr(il), ldwork, b, ldb, czero,
            WORK.ptr(iwork), ldb);
       Lacpy('G', m, nrhs, WORK.ptr(iwork), ldb, b, ldb);
@@ -1232,7 +1232,7 @@ blasint GelssComplex(blasint m, blasint n, blasint nrhs, T* a, blasint lda,
     // Multiply B by right singular vectors of A
     // (CWorkspace: need N, prefer N*NRHS)
     // (RWorkspace: none)
-    if (lwork >= ldb * nrhs && nrhs > 1) {
+    if (lwork >= Wsize(ldb) * nrhs && nrhs > 1) {
       Gemm('C', 'N', n, nrhs, m, cone, a, lda, b, ldb, czero, work, ldb);
       Lacpy('G', n, nrhs, work, ldb, b, ldb);
     } else if (nrhs > 1) {
@@ -1546,8 +1546,8 @@ blasint Gelsy(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
   const Vector<blasint> JPVT(jpvt);
   const Vector<R> RWORK(rwork);
   const Vector<T> WORK(work);
-  blasint i, iascl, ibscl, ismax, ismin, j, lwkmin, lwkopt, mn, nb, nb1, nb2,
-      nb3, nb4;
+  blasint i, iascl, ibscl, ismax, ismin, j, mn, nb, nb1, nb2, nb3, nb4;
+  Wsize lwkmin = 0, lwkopt = 0;
   bool lquery;
   R anrm, bignum, bnrm, smax, smaxpr, smin, sminpr, smlnum, wsize;
   T c1, c2, s1, s2;
@@ -1565,7 +1565,7 @@ blasint Gelsy(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
     nb3 = Ilaenv<T>(1, ormqr, " ", m, n, nrhs, -1);
     nb4 = Ilaenv<T>(1, ormrq, " ", m, n, nrhs, -1);
     nb = Max(nb1, nb2, nb3, nb4);
-    lwkopt = Max<blasint>(1, mn + 2 * n + nb * (n + 1), 2 * mn + nb * nrhs);
+    lwkopt = Max<Wsize>(1, mn + 2 * n + nb * (n + 1), 2 * mn + nb * nrhs);
     WORK(1) = WorkSize<T>(lwkopt);
   }
   lquery = (lwork == -1);
@@ -1595,13 +1595,13 @@ blasint Gelsy(blasint m, blasint n, blasint nrhs, T* a, blasint lda, T* b,
         nb3 = Ilaenv<T>(1, ormqr, " ", m, n, nrhs, -1);
         nb4 = Ilaenv<T>(1, ormrq, " ", m, n, nrhs, -1);
         nb = Max(nb1, nb2, nb3, nb4);
-        lwkmin = mn + Max<blasint>(2 * mn, n + 1, mn + nrhs);
+        lwkmin = mn + Max<Wsize>(2 * mn, n + 1, mn + nrhs);
         lwkopt =
-            Max<blasint>(lwkmin, mn + 2 * n + nb * (n + 1), 2 * mn + nb * nrhs);
+            Max<Wsize>(lwkmin, mn + 2 * n + nb * (n + 1), 2 * mn + nb * nrhs);
       }
       WORK(1) = WorkSize<T>(lwkopt);
 
-      if (lwork < lwkmin && !lquery) info = -12;
+      if (WorkTooSmall(lwork, lwkmin, lquery)) info = -12;
     }
   }
 

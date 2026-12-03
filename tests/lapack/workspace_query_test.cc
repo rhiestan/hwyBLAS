@@ -275,5 +275,53 @@ TYPED_TEST(WorkspaceQueryTest, GeneralizedSvdAndSylvesterWithoutTolerances) {
   ExpectQuery(info, work);
 }
 
+// Workspaces beyond 32 bits: a query returns the exact size while the
+// minimum fits, and rejects the call otherwise (the reference's 32-bit
+// formulas wrap around). Queries need no arrays.
+TEST(WorkspaceQueryLargeTest, SizesBeyond32Bits) {
+  double a = 0, w = 0, work = 0;
+  const I query = -1;
+  I iwork = 0, info = -99, liwork = -1;
+  I n = 27000;
+  dsyevd_("V", "L", &n, &a, &n, &w, &work, &query, &iwork, &liwork, &info);
+  EXPECT_EQ(info, 0);
+  EXPECT_EQ(work, 1.0 + 6.0 * n + 2.0 * n * n);
+
+  I m = 40000;
+  dsyevd_("V", "L", &m, &a, &m, &w, &work, &query, &iwork, &liwork, &info);
+  EXPECT_EQ(info, -8);
+  info = -99;
+  dstedc_("I", &m, &w, &w, &a, &m, &work, &query, &iwork, &liwork, &info);
+  EXPECT_EQ(info, 0);  // 1 + 4 N + N**2 still fits.
+  I big = 47000;
+  dstedc_("I", &big, &w, &w, &a, &big, &work, &query, &iwork, &liwork, &info);
+  EXPECT_EQ(info, -8);
+  dstevd_("V", &big, &w, &w, &a, &big, &work, &query, &iwork, &liwork, &info);
+  EXPECT_EQ(info, -8);
+  for (const char* jobz : {"A", "S", "O"}) {
+    SCOPED_TRACE(jobz);
+    info = -99;
+    dgesdd_(jobz, &n, &n, &a, &n, &w, &a, &n, &a, &n, &work, &query, &iwork,
+            &info);
+    EXPECT_EQ(info, -12);
+  }
+  // Complex xGESDD: LWORK is about N**2, and RWORK is indexed up to what
+  // xBDSDC takes, 3 N**2 + 4 N.
+  std::complex<double> za = 0, zwork = 0;
+  for (const I zn : {26000, 27000}) {
+    SCOPED_TRACE(zn);
+    info = -99;
+    zgesdd_("S", &zn, &zn, P(&za), &zn, &w, P(&za), &zn, P(&za), &zn, P(&zwork),
+            &query, &w, &iwork, &info);
+    EXPECT_EQ(info, zn == 26000 ? 0 : -12);
+  }
+  // Without singular vectors the workspace is linear in N.
+  info = -99;
+  dgesdd_("N", &m, &m, &a, &m, &w, &a, &m, &a, &m, &work, &query, &iwork,
+          &info);
+  EXPECT_EQ(info, 0);
+  EXPECT_GE(work, 7.0 * m);
+}
+
 }  // namespace
 }  // namespace hwyblas_test

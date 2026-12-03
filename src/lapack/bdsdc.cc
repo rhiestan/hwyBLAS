@@ -2677,7 +2677,8 @@ blasint Bdsdc(char uplo, char compq, blasint n, R* d, R* e, R* u, blasint ldu,
     info = -1;
   } else if (icompq < 0) {
     info = -2;
-  } else if (n < 0) {
+  } else if (n < 0 ||
+             (icompq == 2 && 3 * Wsize(n) * n + 4 * Wsize(n) > kMaxWorkspace)) {
     info = -3;
   } else if ((ldu < 1) || ((icompq == 2) && (ldu < n))) {
     info = -7;

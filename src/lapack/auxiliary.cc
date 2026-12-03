@@ -27,8 +27,8 @@ void Lacgv(blasint n, T* x, blasint incx) {
     if (incx == 1) {
       for (blasint i = 1; i <= n; ++i) X(i) = std::conj(X(i));
     } else {
-      blasint ioff = 1;
-      if (incx < 0) ioff = 1 - (n - 1) * incx;
+      ptrdiff_t ioff = 1;
+      if (incx < 0) ioff = 1 - static_cast<ptrdiff_t>(n - 1) * incx;
       for (blasint i = 1; i <= n; ++i) {
         X(ioff) = std::conj(X(ioff));
         ioff = ioff + incx;
@@ -99,23 +99,25 @@ void Lacrm(blasint m, blasint n, const T* a, blasint lda, const RealT<T>* b,
   if ((m == 0) || (n == 0)) return;
   for (blasint j = 1; j <= n; ++j) {
     for (blasint i = 1; i <= m; ++i) {
-      RWORK((j - 1) * m + i) = std::real(A(i, j));
+      RWORK(static_cast<ptrdiff_t>(j - 1) * m + i) = std::real(A(i, j));
     }
   }
-  const blasint l = m * n + 1;
+  const ptrdiff_t l = static_cast<ptrdiff_t>(m) * n + 1;
   Gemm<R>('N', 'N', m, n, n, one, rwork, m, b, ldb, zero, RWORK.ptr(l), m);
   for (blasint j = 1; j <= n; ++j) {
-    for (blasint i = 1; i <= m; ++i) C(i, j) = RWORK(l + (j - 1) * m + i - 1);
+    for (blasint i = 1; i <= m; ++i)
+      C(i, j) = RWORK(l + static_cast<ptrdiff_t>(j - 1) * m + i - 1);
   }
   for (blasint j = 1; j <= n; ++j) {
     for (blasint i = 1; i <= m; ++i) {
-      RWORK((j - 1) * m + i) = std::imag(A(i, j));
+      RWORK(static_cast<ptrdiff_t>(j - 1) * m + i) = std::imag(A(i, j));
     }
   }
   Gemm<R>('N', 'N', m, n, n, one, rwork, m, b, ldb, zero, RWORK.ptr(l), m);
   for (blasint j = 1; j <= n; ++j) {
     for (blasint i = 1; i <= m; ++i) {
-      C(i, j) = T(std::real(C(i, j)), RWORK(l + (j - 1) * m + i - 1));
+      C(i, j) = T(std::real(C(i, j)),
+                  RWORK(l + static_cast<ptrdiff_t>(j - 1) * m + i - 1));
     }
   }
 }
@@ -135,23 +137,25 @@ void Larcm(blasint m, blasint n, const RealT<T>* a, blasint lda, const T* b,
   if ((m == 0) || (n == 0)) return;
   for (blasint j = 1; j <= n; ++j) {
     for (blasint i = 1; i <= m; ++i) {
-      RWORK((j - 1) * m + i) = std::real(B(i, j));
+      RWORK(static_cast<ptrdiff_t>(j - 1) * m + i) = std::real(B(i, j));
     }
   }
-  const blasint l = m * n + 1;
+  const ptrdiff_t l = static_cast<ptrdiff_t>(m) * n + 1;
   Gemm<R>('N', 'N', m, n, m, one, a, lda, rwork, m, zero, RWORK.ptr(l), m);
   for (blasint j = 1; j <= n; ++j) {
-    for (blasint i = 1; i <= m; ++i) C(i, j) = RWORK(l + (j - 1) * m + i - 1);
+    for (blasint i = 1; i <= m; ++i)
+      C(i, j) = RWORK(l + static_cast<ptrdiff_t>(j - 1) * m + i - 1);
   }
   for (blasint j = 1; j <= n; ++j) {
     for (blasint i = 1; i <= m; ++i) {
-      RWORK((j - 1) * m + i) = std::imag(B(i, j));
+      RWORK(static_cast<ptrdiff_t>(j - 1) * m + i) = std::imag(B(i, j));
     }
   }
   Gemm<R>('N', 'N', m, n, m, one, a, lda, rwork, m, zero, RWORK.ptr(l), m);
   for (blasint j = 1; j <= n; ++j) {
     for (blasint i = 1; i <= m; ++i) {
-      C(i, j) = T(std::real(C(i, j)), RWORK(l + (j - 1) * m + i - 1));
+      C(i, j) = T(std::real(C(i, j)),
+                  RWORK(l + static_cast<ptrdiff_t>(j - 1) * m + i - 1));
     }
   }
 }
@@ -177,10 +181,10 @@ std::enable_if_t<IsComplex<T>::value> Rot(blasint n, T* cx, blasint incx, T* cy,
     return;
   }
   // Code for unequal increments or equal increments not equal to 1.
-  blasint ix = 1;
-  blasint iy = 1;
-  if (incx < 0) ix = (-n + 1) * incx + 1;
-  if (incy < 0) iy = (-n + 1) * incy + 1;
+  ptrdiff_t ix = 1;
+  ptrdiff_t iy = 1;
+  if (incx < 0) ix = static_cast<ptrdiff_t>(-n + 1) * incx + 1;
+  if (incy < 0) iy = static_cast<ptrdiff_t>(-n + 1) * incy + 1;
   for (blasint i = 1; i <= n; ++i) {
     const T stemp = c * CX(ix) + s * CY(iy);
     CY(iy) = c * CY(iy) - std::conj(s) * CX(ix);
@@ -212,7 +216,7 @@ blasint Imax1(blasint n, const T* zx, blasint incx) {
     }
   } else {
     // Code for increment not equal to 1.
-    blasint ix = 1;
+    ptrdiff_t ix = 1;
     R dmax = std::abs(ZX(1));
     ix = ix + incx;
     for (blasint i = 2; i <= n; ++i) {
@@ -241,8 +245,8 @@ RealT<T> Sum1(blasint n, const T* cx, blasint incx) {
   }
   // Code for increment not equal to 1 (DO I = 1, NINCX, INCX, which counts
   // down for INCX < 0; LAPACK calls it with INCX = 1).
-  const blasint nincx = n * incx;
-  for (blasint i = 1; incx > 0 ? i <= nincx : i >= nincx; i += incx) {
+  const ptrdiff_t nincx = static_cast<ptrdiff_t>(n) * incx;
+  for (ptrdiff_t i = 1; incx > 0 ? i <= nincx : i >= nincx; i += incx) {
     stemp = stemp + std::abs(CX(i));
   }
   return stemp;

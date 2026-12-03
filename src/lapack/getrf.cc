@@ -33,14 +33,15 @@ void Laswp(blasint n, T* a, blasint lda, blasint k1, blasint k2,
 
   // Interchange row I with row IPIV(K1 + (I - K1) * ABS(INCX)) for each of
   // rows K1 through K2.
-  blasint i1, i2, inc, ix0;
+  blasint i1, i2, inc;
+  ptrdiff_t ix0;
   if (incx > 0) {
     ix0 = k1;
     i1 = k1;
     i2 = k2;
     inc = 1;
   } else if (incx < 0) {
-    ix0 = k1 + (k1 - k2) * incx;
+    ix0 = k1 + static_cast<ptrdiff_t>(k1 - k2) * incx;
     i1 = k2;
     i2 = k1;
     inc = -1;
@@ -53,7 +54,7 @@ void Laswp(blasint n, T* a, blasint lda, blasint k1, blasint k2,
   blasint n32 = (n / 32) * 32;
   if (n32 != 0) {
     for (blasint j = 1; j <= n32; j += 32) {
-      blasint ix = ix0;
+      ptrdiff_t ix = ix0;
       for (blasint i = i1; in_range(i); i += inc) {
         const blasint ip = IPIV(ix);
         if (ip != i) {
@@ -67,7 +68,7 @@ void Laswp(blasint n, T* a, blasint lda, blasint k1, blasint k2,
   }
   if (n32 != n) {
     n32 = n32 + 1;
-    blasint ix = ix0;
+    ptrdiff_t ix = ix0;
     for (blasint i = i1; in_range(i); i += inc) {
       const blasint ip = IPIV(ix);
       if (ip != i) {

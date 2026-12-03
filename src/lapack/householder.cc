@@ -123,7 +123,7 @@ void Larf(char side, blasint m, blasint n, const T* v, blasint incv, T tau,
     // Set up variables for scanning V. LASTV begins pointing to the end of
     // V.
     lastv = applyleft ? m : n;
-    blasint i = (incv > 0) ? 1 + (lastv - 1) * incv : 1;
+    ptrdiff_t i = (incv > 0) ? 1 + static_cast<ptrdiff_t>(lastv - 1) * incv : 1;
     // Look for the last non-zero row in V.
     while (lastv > 0 && V(i) == zero) {
       lastv = lastv - 1;
@@ -179,7 +179,7 @@ void Larf1f(char side, blasint m, blasint n, const T* v, blasint incv, T tau,
     // Set up variables for scanning V. LASTV begins pointing to the end of
     // V.
     lastv = applyleft ? m : n;
-    blasint i = (incv > 0) ? 1 + (lastv - 1) * incv : 1;
+    ptrdiff_t i = (incv > 0) ? 1 + static_cast<ptrdiff_t>(lastv - 1) * incv : 1;
     // Look for the last non-zero row in V. Since we are assuming that
     // V(1) = 1, and it is not stored, so we shouldn't access it.
     while (lastv > 1 && V(i) == zero) {
@@ -256,7 +256,7 @@ void Larf1l(char side, blasint m, blasint n, const T* v, blasint incv, T tau,
   blasint firstv = 1;
   blasint lastv = 0;
   blasint lastc = 0;
-  blasint i = 1;
+  ptrdiff_t i = 1;
   if (tau != zero) {
     // Set up variables for scanning V. LASTV begins pointing to the end of
     // V up to V(1).
