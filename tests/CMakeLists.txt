@@ -94,6 +94,7 @@ endfunction()
 add_executable(hwyblas_tests
   gemm_test.cc
   gemv_test.cc
+  large_stride_test.cc
   level1_test.cc
   band_packed_test.cc
   cblas_test.cc
@@ -121,6 +122,7 @@ if(HWYBLAS_LAPACK)
     lapack/gesvd_test.cc
     lapack/getrf_test.cc
     lapack/householder_test.cc
+    lapack/large_stride_test.cc
     lapack/lapacke_validation_test.cc
     lapack/linear_test.cc
     lapack/norms_test.cc
