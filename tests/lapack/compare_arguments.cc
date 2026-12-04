@@ -8,8 +8,11 @@
 //                     queries <routine>
 //   compare_arguments <hwyblas library> <reference liblapack> <lapack.h>
 //                     record <routine>
+//   compare_arguments <hwyblas library> <reference liblapack> <lapack.h>
+//                     workspace <routine>
 //
-// "record" prints the table of argument_validation_test.cc (see Record).
+// "record" and "workspace" print the tables of argument_validation_test.cc
+// (see Record and RecordWorkspace).
 //
 // The routines and their arguments come from the declarations in lapack.h:
 // every routine that returns void and takes only integers, characters and
@@ -234,7 +237,7 @@ bool GuardedDispatch(size_t n, void* fn, void** a) {
 
 std::mt19937_64 rng;
 
-constexpr size_t kBufferBytes = 4096 * 16;
+size_t g_buffer_bytes = 4096 * 16;
 constexpr I kInfoUnset = 12345;
 
 struct Value {
@@ -295,14 +298,14 @@ struct Call {
 struct Outcome {
   bool crashed = false;
   I info = kInfoUnset;
-  double work = 0;
+  double work = 0, iwork = 0, rwork = 0;
 };
 
 class Buffers {
  public:
   explicit Buffers(const Routine& r) : routine_(&r) {
     for (size_t k = 0; k < r.params.size(); ++k) {
-      pristine_.emplace_back(kBufferBytes, 0);
+      pristine_.emplace_back(g_buffer_bytes, 0);
       Fill(k, InitialStyle(r.params[k]));
     }
   }
@@ -329,7 +332,7 @@ class Buffers {
     const Param& p = routine_->params[k];
     std::vector<unsigned char>& b = pristine_[k];
     if (p.kind != Kind::kBuffer) return;
-    const size_t count = kBufferBytes / p.element;
+    const size_t count = g_buffer_bytes / p.element;
     std::uniform_real_distribution<double> d(-1, 1), positive(0.5, 1.5);
     for (size_t i = 0; i < count; ++i) {
       if (p.is_integer_buffer) {
@@ -399,6 +402,21 @@ class Buffers {
         memcpy(&o.work, work[r.work].data(), 8);
       }
     }
+    for (size_t k = 0; k < r.params.size(); ++k) {
+      if (r.params[k].name == "iwork") {
+        I x;
+        memcpy(&x, work[k].data(), sizeof(I));
+        o.iwork = static_cast<double>(x);
+      } else if (r.params[k].name == "rwork") {
+        if (r.params[k].element == 4) {
+          float x;
+          memcpy(&x, work[k].data(), 4);
+          o.rwork = x;
+        } else {
+          memcpy(&o.rwork, work[k].data(), 8);
+        }
+      }
+    }
     return o;
   }
 
@@ -418,6 +436,31 @@ std::string Describe(const Call& call) {
                                          : std::to_string(call.values[k].i);
   }
   return s;
+}
+
+// The arguments as the tables of argument_validation_test.cc give them.
+std::string Line(const Routine& r, const Call& call) {
+  std::string line;
+  for (size_t i = 0; i < r.params.size(); ++i) {
+    const Param& p = r.params[i];
+    if (i > 0) line += ' ';
+    if (p.kind == Kind::kChar) {
+      line += call.values[i].c;
+    } else if (p.kind == Kind::kInt) {
+      line += std::to_string(call.values[i].i);
+    } else if (static_cast<int>(i) == r.info) {
+      line += '!';
+    } else if (p.name == "work") {
+      line += '@';
+    } else if (p.name == "iwork") {
+      line += '%';
+    } else if (p.name == "rwork") {
+      line += '&';
+    } else {
+      line += p.is_integer_buffer ? '#' : '.';
+    }
+  }
+  return line;
 }
 
 std::atomic<long long> g_case_start{0};
@@ -716,19 +759,7 @@ int Record(const std::vector<Routine>& routines, const BlasLibrary& ref,
     const bool rejected = o.info < 0 && k < static_cast<long>(params.size()) &&
                           params[k].kind != Kind::kBuffer;
     if (!rejected && !(o.info == 0 && empty)) return;
-    std::string line;
-    for (size_t i = 0; i < params.size(); ++i) {
-      if (i > 0) line += ' ';
-      if (params[i].kind == Kind::kChar) {
-        line += call.values[i].c;
-      } else if (params[i].kind == Kind::kInt) {
-        line += std::to_string(call.values[i].i);
-      } else if (static_cast<int>(i) == routine->info) {
-        line += '!';
-      } else {
-        line += params[i].is_integer_buffer ? '#' : '.';
-      }
-    }
+    const std::string line = Line(*routine, call);
     if (done.insert(line).second) {
       printf("{HWY(%s), \"%s\", %d},\n", name.c_str(), line.c_str(),
              int(o.info));
@@ -800,6 +831,96 @@ int Record(const std::vector<Routine>& routines, const BlasLibrary& ref,
   return 0;
 }
 
+// The workspace queries of argument_validation_test.cc: random dimensions,
+// some large enough for blocked code, with every option. Prints for each
+// accepted query WORK(1), IWORK(1) and RWORK(1) of the reference, and for
+// some of them the largest workspace sizes that it rejects. The reals are
+// zero and the leading dimensions 300.
+int RecordWorkspace(const std::vector<Routine>& routines,
+                    const BlasLibrary& ref, const BlasLibrary& hwy,
+                    const std::string& name) {
+  const Routine* routine = nullptr;
+  for (const Routine& r : routines) {
+    if (r.name == name) routine = &r;
+  }
+  if (routine == nullptr || !hwy.Find(name.c_str()) ||
+      !ref.Find(name.c_str())) {
+    fprintf(stderr, "%s: not found\n", name.c_str());
+    return 2;
+  }
+  const std::vector<Param>& params = routine->params;
+  std::vector<size_t> sizes, dimensions;
+  for (size_t k = 0; k < params.size(); ++k) {
+    if (params[k].kind != Kind::kInt) continue;
+    if (params[k].int_class == IntClass::kWorkspace) sizes.push_back(k);
+    if (params[k].int_class == IntClass::kDimension) dimensions.push_back(k);
+  }
+  if (sizes.empty()) return 0;
+  rng.seed(1);
+  Buffers buffers(*routine);
+  Call valid{routine, std::vector<Value>(params.size())};
+  StartWatchdog();
+  Runner runner{hwy, ref};
+  if (!runner.FindValid(buffers, valid)) return 0;
+  g_buffer_bytes = 300 * 300 * 16;
+  Buffers zeros(*routine);
+  for (size_t k = 0; k < params.size(); ++k) zeros.Fill(k, -1);
+  const I kSizes[] = {0, 1, 2, 3, 5, 8, 33, 70, 130, 200};
+  std::set<std::string> done, shapes;
+  int accepted = 0, minima = 0;
+  for (int trial = 0; trial < 3000 && accepted < 40; ++trial) {
+    Call call = valid;
+    for (size_t k = 0; k < params.size(); ++k) {
+      if (params[k].kind == Kind::kChar) {
+        call.values[k].c = "NUTLCVASORBEPQGIDFHKXM"[rng() % 22];
+        if (rng() % 2) call.values[k].c = valid.values[k].c;
+      } else if (params[k].kind == Kind::kInt) {
+        call.values[k].i = params[k].int_class == IntClass::kLeading ? 300
+                           : params[k].int_class == IntClass::kWorkspace
+                               ? -1
+                               : kSizes[rng() % std::size(kSizes)];
+        // Ranges such as ILO and IHI, or K <= N.
+        if (params[k].int_class == IntClass::kDimension && rng() % 4 == 0) {
+          call.values[k].i = 1;
+        }
+      }
+    }
+    const Outcome o = runner.Execute(ref, zeros, call);
+    if (o.crashed || o.info != 0 || KnownDeviation(*routine, call)) continue;
+    const std::string line = Line(*routine, call);
+    if (!done.insert(line).second) continue;
+    ++accepted;
+    printf("{HWY(%s), \"%s\", 0, %.17g, %.17g, %.17g},\n", name.c_str(),
+           line.c_str(), o.work, o.iwork, o.rwork);
+    fflush(stdout);
+    if (minima >= 12) continue;
+    ++minima;
+    for (const size_t k : sizes) {
+      // Only one size is given; the others stay queries, which some routines
+      // do not allow: then nothing is rejected.
+      Call given = call;
+      for (const size_t other : sizes) given.values[other].i = 100000;
+      const auto rejected = [&](I x) {
+        given.values[k].i = x;
+        const Outcome y = runner.Execute(ref, zeros, given);
+        return !y.crashed && y.info == -static_cast<I>(k + 1);
+      };
+      // The bounds only reject: nothing is computed here.
+      if (!rejected(0)) continue;
+      I low = 0, high = 100000;  // rejected, accepted
+      while (high - low > 1) {
+        const I middle = (low + high) / 2;
+        (rejected(middle) ? low : high) = middle;
+      }
+      given.values[k].i = low;
+      printf("{HWY(%s), \"%s\", %d, 0, 0, 0},\n", name.c_str(),
+             Line(*routine, given).c_str(), -static_cast<int>(k + 1));
+      fflush(stdout);
+    }
+  }
+  return 0;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -836,6 +957,11 @@ int main(int argc, char** argv) {
   }
   if (strcmp(argv[4], "record") == 0 && argc > 5) {
     return Record(routines, ref, hwy, argv[5]);
+  }
+  if (strcmp(argv[4], "workspace") == 0 && argc > 5) {
+    // The default block sizes, as in the test.
+    set_ilaenv(nullptr);
+    return RecordWorkspace(routines, ref, hwy, argv[5]);
   }
   fprintf(stderr, "unknown command\n");
   return 2;
