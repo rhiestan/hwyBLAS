@@ -91,6 +91,37 @@ function(hwyblas_add_gtest_target_tests exe shards)
   endforeach()
 endfunction()
 
+# HWYBLAS_TARGET: a baseline target, in lower case, and values that do not name
+# a target (a prefix of one, nothing).
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(AMD64|amd64|x86_64|x86|i[3-6]86)$")
+  set(_baseline SSE2)
+elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|AARCH64|arm64|ARM64)$")
+  set(_baseline NEON_WITHOUT_AES)
+else()
+  set(_baseline "")
+endif()
+if(_baseline)
+  add_executable(target_selection_test target_selection_test.c)
+  target_link_libraries(target_selection_test PRIVATE hwyblas::hwyblas)
+  string(TOLOWER ${_baseline} _lower)
+  string(SUBSTRING ${_baseline} 0 3 _prefix)
+  foreach(case "named;${_lower};${_baseline}" "unset;;all"
+               "prefix;${_prefix};all" "unknown;none;all")
+    list(GET case 0 _name)
+    list(GET case 1 _value)
+    list(GET case 2 _expected)
+    add_test(NAME TargetSelection.${_name}
+      COMMAND target_selection_test ${_expected})
+    set_tests_properties(TargetSelection.${_name} PROPERTIES
+      ENVIRONMENT "HWYBLAS_TARGET=${_value}" TIMEOUT 60)
+    # No warning where a target or nothing is named.
+    if(_name MATCHES "^(named|unset)$")
+      set_tests_properties(TargetSelection.${_name} PROPERTIES
+        FAIL_REGULAR_EXPRESSION "hwyBLAS:")
+    endif()
+  endforeach()
+endif()
+
 add_executable(hwyblas_tests
   gemm_test.cc
   gemv_test.cc

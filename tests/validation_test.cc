@@ -687,5 +687,26 @@ TYPED_TEST(ValidationTest, Matcopy) {
   I(8, imatcopy('C', 'N', 0, 0, 1, 0));
 }
 
+// The default message of xerbla_: the name ends at the given length, or
+// before a blank (Fortran pads with blanks) or a NUL.
+TEST(XerblaTest, RoutineName) {
+  const auto message = [](const char* name, size_t length) {
+    const hwyblas_int info = 8;
+    ::testing::internal::CaptureStderr();
+    xerbla_(name, &info, length);
+    return ::testing::internal::GetCapturedStderr();
+  };
+  const auto expected = [](const std::string& name) {
+    return " ** On entry to " + name +
+           " parameter number 8 had an illegal value\n";
+  };
+  EXPECT_EQ(message("DGEMM", 5), expected("DGEMM"));
+  EXPECT_EQ(message("DGEMMXYZ", 5), expected("DGEMM"));
+  EXPECT_EQ(message("DGEMM XYZ", 9), expected("DGEMM"));
+  EXPECT_EQ(message("DGE\0XYZ", 7), expected("DGE"));
+  EXPECT_EQ(message("", 0), expected(""));
+  EXPECT_EQ(message(" XYZ", 4), expected(""));
+}
+
 }  // namespace
 }  // namespace hwyblas_test
