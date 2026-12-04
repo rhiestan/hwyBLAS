@@ -123,6 +123,7 @@ if(HWYBLAS_LAPACK)
     lapack/getrf_test.cc
     lapack/householder_test.cc
     lapack/large_stride_test.cc
+    lapack/overflow_test.cc
     lapack/lapacke_validation_test.cc
     lapack/linear_test.cc
     lapack/norms_test.cc
