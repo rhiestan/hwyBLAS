@@ -6,6 +6,10 @@
 //                     <routine> [trials] [seed] [Fortran source]
 //   compare_arguments <hwyblas library> <reference liblapack> <lapack.h>
 //                     queries <routine>
+//   compare_arguments <hwyblas library> <reference liblapack> <lapack.h>
+//                     record <routine>
+//
+// "record" prints the table of argument_validation_test.cc (see Record).
 //
 // The routines and their arguments come from the declarations in lapack.h:
 // every routine that returns void and takes only integers, characters and
@@ -344,6 +348,8 @@ class Buffers {
         case 2:
           v = 1;
           break;
+        case -1:  // zeros, as in argument_validation_test.cc
+          break;
         default:
           v = positive(rng);
           break;
@@ -671,6 +677,129 @@ int RunQueries(const std::vector<Routine>& routines, const BlasLibrary& hwy,
   return mismatches ? 1 : 0;
 }
 
+// The deterministic boundary cases of argument_validation_test.cc: from valid
+// calls, and from calls with all dimensions zero, one argument at a time is
+// changed to the values around its limit. Prints a table line for each call
+// that the reference rejects because of a character or integer argument, and
+// for each accepted call with all dimensions zero, with the reference's INFO.
+// The calls run on the buffers of the test (zero reals, integers 1, 2, ...),
+// so that the test sees what is recorded here.
+int Record(const std::vector<Routine>& routines, const BlasLibrary& ref,
+           const BlasLibrary& hwy, const std::string& name) {
+  const Routine* routine = nullptr;
+  for (const Routine& r : routines) {
+    if (r.name == name) routine = &r;
+  }
+  if (routine == nullptr || !hwy.Find(name.c_str()) ||
+      !ref.Find(name.c_str())) {
+    fprintf(stderr, "%s: not found\n", name.c_str());
+    return 2;
+  }
+  const std::vector<Param>& params = routine->params;
+  StartWatchdog();
+  Runner runner{hwy, ref};
+  Buffers zeros(*routine);
+  for (size_t k = 0; k < params.size(); ++k) zeros.Fill(k, -1);
+  const auto is_dimension = [&](size_t k) {
+    return params[k].kind == Kind::kInt &&
+           params[k].int_class == IntClass::kDimension;
+  };
+  std::set<std::string> done;
+  const auto emit = [&](const Call& call) {
+    bool empty = true;
+    for (size_t k = 0; k < params.size(); ++k) {
+      if (is_dimension(k) && call.values[k].i != 0) empty = false;
+    }
+    const Outcome o = runner.Execute(ref, zeros, call);
+    if (o.crashed || KnownDeviation(*routine, call)) return;
+    const long k = -static_cast<long>(o.info) - 1;
+    const bool rejected = o.info < 0 && k < static_cast<long>(params.size()) &&
+                          params[k].kind != Kind::kBuffer;
+    if (!rejected && !(o.info == 0 && empty)) return;
+    std::string line;
+    for (size_t i = 0; i < params.size(); ++i) {
+      if (i > 0) line += ' ';
+      if (params[i].kind == Kind::kChar) {
+        line += call.values[i].c;
+      } else if (params[i].kind == Kind::kInt) {
+        line += std::to_string(call.values[i].i);
+      } else if (static_cast<int>(i) == routine->info) {
+        line += '!';
+      } else {
+        line += params[i].is_integer_buffer ? '#' : '.';
+      }
+    }
+    if (done.insert(line).second) {
+      printf("{HWY(%s), \"%s\", %d},\n", name.c_str(), line.c_str(),
+             int(o.info));
+      fflush(stdout);
+    }
+  };
+  // The calls that differ from `base` in one argument.
+  const auto vary = [&](const Call& base) {
+    emit(base);
+    for (size_t k = 0; k < params.size(); ++k) {
+      if (params[k].kind == Kind::kBuffer) continue;
+      Call call = base;
+      if (params[k].kind == Kind::kChar) {
+        call.values[k].c = '?';
+        emit(call);
+        continue;
+      }
+      for (const I x : {-1, 0}) {
+        call.values[k].i = x;
+        emit(call);
+      }
+      if (is_dimension(k)) continue;
+      // The largest leading dimension or workspace size that is rejected.
+      for (I x = 300; x > 0; --x) {
+        call.values[k].i = x;
+        const Outcome o = runner.Execute(ref, zeros, call);
+        if (!o.crashed && o.info == -static_cast<I>(k + 1)) {
+          emit(call);
+          break;
+        }
+      }
+    }
+  };
+  // The options of each character argument that the reference accepts.
+  const auto options = [&](const Call& base) {
+    vary(base);
+    for (size_t k = 0; k < params.size(); ++k) {
+      if (params[k].kind != Kind::kChar) continue;
+      for (const char c : std::string("NUTLCVASORBEPQGIDFHKXM")) {
+        Call call = base;
+        call.values[k].c = c;
+        const Outcome o = runner.Execute(ref, zeros, call);
+        if (!o.crashed && o.info != -static_cast<I>(k + 1)) vary(call);
+      }
+    }
+  };
+  rng.seed(1);
+  Buffers buffers(*routine);
+  Call valid{routine, std::vector<Value>(params.size())};
+  if (!runner.FindValid(buffers, valid)) return 0;
+  options(valid);
+  Call empty = valid;
+  for (size_t k = 0; k < params.size(); ++k) {
+    if (is_dimension(k)) empty.values[k].i = 0;
+  }
+  vary(empty);
+  // All dimensions zero and the smallest other sizes, then one dimension
+  // negative or one.
+  for (size_t k = 0; k < params.size(); ++k) {
+    if (params[k].kind == Kind::kInt && !is_dimension(k)) empty.values[k].i = 1;
+  }
+  vary(empty);
+  for (size_t k = 0; k < params.size(); ++k) {
+    if (!is_dimension(k)) continue;
+    Call call = empty;
+    call.values[k].i = 1;
+    vary(call);
+  }
+  return 0;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -704,6 +833,9 @@ int main(int argc, char** argv) {
   }
   if (strcmp(argv[4], "queries") == 0 && argc > 5) {
     return RunQueries(routines, hwy, ref, argv[5]);
+  }
+  if (strcmp(argv[4], "record") == 0 && argc > 5) {
+    return Record(routines, ref, hwy, argv[5]);
   }
   fprintf(stderr, "unknown command\n");
   return 2;
