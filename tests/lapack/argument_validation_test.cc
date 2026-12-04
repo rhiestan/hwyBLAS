@@ -10,17 +10,26 @@
 //
 // Copyright (c) 2026, Roman Hiestand. BSD 3-Clause License.
 
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include <algorithm>
+#include <complex>
+#include <map>
+#include <memory>
+#include <random>
 #include <sstream>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
 #include "gtest/gtest.h"
 #include "hwyblas/hwyblas.h"
 #include "hwyblas/lapack.h"
+#include "large_stride_util.h"
+#include "test_util.h"
 
 namespace {
 
@@ -171,6 +180,231 @@ TEST(LapackArgumentTest, InfoAtTheLimits) { Replay(kChecks, 4096 * 16); }
 // ones, also for orders that use blocked code.
 TEST(LapackArgumentTest, WorkspaceSizes) {
   Replay(kWorkspaceChecks, 300 * 300 * 16);
+}
+
+// ---------------------------------------------------------------------------
+// Runs with workspaces of exactly the minimum and the optimal size
+
+// An array that ends where the accessible memory ends.
+class Guarded {
+ public:
+  explicit Guarded(size_t bytes)
+      : memory_(Round(bytes) + kPage), data_(nullptr) {
+    if (memory_.base() != nullptr &&
+        (bytes == 0 || memory_.Commit(0, Round(bytes)))) {
+      data_ = memory_.base() + Round(bytes) - bytes;
+    }
+  }
+  void* data() const { return data_; }
+
+ private:
+  static constexpr size_t kPage = 65536;  // a multiple of every page size
+  static size_t Round(size_t bytes) {
+    return (bytes + kPage - 1) / kPage * kPage;
+  }
+  hwyblas_test::Reservation memory_;
+  char* data_;
+};
+
+struct Shape {
+  const Check* query = nullptr;  // LWORK = -1
+  // The minimum of the size argument at a position.
+  std::map<size_t, long> minimum;
+};
+
+std::vector<std::string> Words(const char* arguments) {
+  std::vector<std::string> words;
+  std::istringstream in(arguments);
+  for (std::string word; in >> word;) words.push_back(word);
+  return words;
+}
+
+bool IsArray(const std::string& w) {
+  return w == "@" || w == "%" || w == "&";
+}
+
+// No routine may access a workspace beyond the size it is given.
+// An access beyond it faults; HWYBLAS_TRACE_CASES=1 names each call before it
+// runs. The reals are random, the sizes those of the table.
+TEST(LapackArgumentTest, WorkspaceIsNotExceeded) {
+  // The queries of the table and, after each, the largest rejected sizes.
+  std::vector<Shape> shapes;
+  for (const Check& check : kWorkspaceChecks) {
+    if (check.info == 0) {
+      shapes.push_back(Shape{&check, {}});
+      continue;
+    }
+    const size_t k = static_cast<size_t>(-check.info - 1);
+    const std::vector<std::string> words = Words(check.arguments);
+    ASSERT_FALSE(shapes.empty());
+    if (k > 0 && IsArray(words[k - 1])) {
+      shapes.back().minimum[k] = std::stol(words[k]) + 1;
+    }
+  }
+
+  const auto previous = hwyblas_set_error_handler(Quiet);
+  constexpr size_t kBytes = 300 * 300 * 16, kElements = kBytes / 8;
+  const bool trace = getenv("HWYBLAS_TRACE_CASES") != nullptr;
+  std::vector<std::vector<double>> reals;
+  std::vector<std::vector<hwyblas_int>> integers;
+  int runs = 0;
+  for (const Shape& shape : shapes) {
+    if (shape.minimum.empty()) continue;
+    const Check& check = *shape.query;
+    const std::vector<std::string> words = Words(check.arguments);
+    const size_t n = words.size();
+    const bool is_complex = check.routine[0] == 'z';
+    for (const bool optimal : {false, true}) {
+      // Values in [-0.5, 0.5), the same everywhere.
+      std::mt19937_64 rng(1);
+      std::vector<hwyblas_int> values(n);
+      std::vector<char> options(n);
+      std::vector<void*> arguments(n);
+      std::vector<std::unique_ptr<Guarded>> guards;
+      hwyblas_int info = 0;
+      reals.resize(std::max(reals.size(), n));
+      integers.resize(std::max(integers.size(), n));
+      for (size_t k = 0; k < n; ++k) {
+        const std::string& w = words[k];
+        // The size of the array before a size argument, in elements.
+        const bool sized = k + 1 < n && IsArray(w) &&
+                           shape.minimum.count(k + 1) != 0;
+        if (w == "!") {
+          arguments[k] = &info;
+        } else if (sized) {
+          const double query_value = w == "@"   ? check.work
+                                     : w == "%" ? check.iwork
+                                                : check.rwork;
+          const long size =
+              std::max(shape.minimum.at(k + 1),
+                       optimal ? static_cast<long>(query_value) : 1L);
+          const size_t element = w == "%"   ? sizeof(hwyblas_int)
+                                 : w == "&" ? sizeof(double)
+                                 : is_complex ? 2 * sizeof(double)
+                                              : sizeof(double);
+          guards.push_back(std::make_unique<Guarded>(size * element));
+          arguments[k] = guards.back()->data();
+          ASSERT_NE(arguments[k], nullptr);
+          values[k + 1] = static_cast<hwyblas_int>(size);
+          arguments[k + 1] = &values[k + 1];
+          ++k;
+        } else if (w == "#" || w == "%") {
+          integers[k].resize(kElements);
+          for (size_t i = 0; i < kElements; ++i) {
+            integers[k][i] = static_cast<hwyblas_int>(i + 1);
+          }
+          arguments[k] = integers[k].data();
+        } else if (IsArray(w) || w == ".") {
+          reals[k].resize(kElements);
+          for (double& x : reals[k]) {
+            x = static_cast<double>(rng() >> 11) * 0x1p-53 - 0.5;
+          }
+          arguments[k] = reals[k].data();
+        } else if (w[0] == '-' || (w[0] >= '0' && w[0] <= '9')) {
+          // A size without a recorded minimum gets plenty.
+          values[k] = static_cast<hwyblas_int>(std::stol(w));
+          if (values[k] == -1 && k > 0 && IsArray(words[k - 1])) {
+            values[k] = 100000;
+          }
+          arguments[k] = &values[k];
+        } else {
+          options[k] = w[0];
+          arguments[k] = &options[k];
+        }
+      }
+      if (trace) {
+        fprintf(stderr, "%s %s %s\n", check.routine,
+                optimal ? "optimal" : "minimum", check.arguments);
+      }
+      Dispatch<80>(n, check.function, arguments.data());
+      ++runs;
+    }
+  }
+  hwyblas_set_error_handler(previous);
+  EXPECT_GT(runs, 1000);
+}
+
+// Unlike the reference, which accepts LWORK = 1 and writes past WORK,
+// xGGSVP3 and xGGSVD3 reject a workspace that does not suffice
+// (doc/deviations.md), and stay within the smallest one that they accept.
+template <typename T>
+void CheckGsvdMinimumWorkspace() {
+  using hwyblas_test::P;
+  constexpr bool kComplex = !std::is_same_v<T, double>;
+  const auto previous = hwyblas_set_error_handler(Quiet);
+  const hwyblas_int shapes[][3] = {{8, 1, 70}, {0, 5, 7},    {7, 0, 5},
+                                   {70, 3, 2}, {5, 6, 0},    {30, 40, 20},
+                                   {0, 0, 9},  {40, 50, 3}, {1, 1, 1}};
+  for (const auto& shape : shapes) {
+    const hwyblas_int m = shape[0], p = shape[1], n = shape[2];
+    for (const char* job : {"NNN", "UVQ"}) {
+      const bool wantv = job[1] == 'V';
+      const hwyblas_int geqp3 =
+          n == 0 || (m == 0 && p == 0) ? 1 : (kComplex ? n : 3 * n) + 1;
+      const hwyblas_int vp3 =
+          std::max({geqp3, m, wantv ? p : 0, hwyblas_int{1}});
+      const hwyblas_int vd3 = std::max({2 * n, n + vp3, hwyblas_int{1}});
+      const hwyblas_int lda = std::max(m, 1), ldb = std::max(p, 1);
+      const hwyblas_int ldu = lda, ldv = ldb, ldq = std::max(n, 1);
+      std::vector<T> a(lda * ldq), b(ldb * ldq), u(ldu * ldu), v(ldv * ldv),
+          q(ldq * ldq), tau(ldq);
+      std::vector<double> alpha(ldq), beta(ldq), rwork(2 * ldq);
+      std::vector<hwyblas_int> iwork(ldq);
+      std::mt19937_64 rng(1);
+      for (auto* x : {&a, &b}) {
+        for (T& value : *x) {
+          value = T(static_cast<double>(rng() >> 11) * 0x1p-53 - 0.5);
+        }
+      }
+      const double tol = 1e-13;
+      hwyblas_int k = 0, l = 0, info = 0;
+      for (const bool svd : {false, true}) {
+        const hwyblas_int minimum = svd ? vd3 : vp3;
+        Guarded work(minimum * sizeof(T));
+        ASSERT_NE(work.data(), nullptr);
+        T* w = static_cast<T*>(work.data());
+        for (const hwyblas_int lwork : {minimum - 1, minimum}) {
+          std::vector<T> a2 = a, b2 = b;
+          if constexpr (kComplex) {
+            if (svd) {
+              zggsvd3_(&job[0], &job[1], &job[2], &m, &n, &p, &k, &l,
+                       P(a2.data()), &lda, P(b2.data()), &ldb, alpha.data(),
+                       beta.data(), P(u.data()), &ldu, P(v.data()), &ldv,
+                       P(q.data()), &ldq, P(w), &lwork, rwork.data(),
+                       iwork.data(), &info);
+            } else {
+              zggsvp3_(&job[0], &job[1], &job[2], &m, &p, &n, P(a2.data()),
+                       &lda, P(b2.data()), &ldb, &tol, &tol, &k, &l,
+                       P(u.data()), &ldu, P(v.data()), &ldv, P(q.data()), &ldq,
+                       iwork.data(), rwork.data(), P(tau.data()), P(w), &lwork,
+                       &info);
+            }
+          } else {
+            if (svd) {
+              dggsvd3_(&job[0], &job[1], &job[2], &m, &n, &p, &k, &l,
+                       a2.data(), &lda, b2.data(), &ldb, alpha.data(),
+                       beta.data(), u.data(), &ldu, v.data(), &ldv, q.data(),
+                       &ldq, w, &lwork, iwork.data(), &info);
+            } else {
+              dggsvp3_(&job[0], &job[1], &job[2], &m, &p, &n, a2.data(), &lda,
+                       b2.data(), &ldb, &tol, &tol, &k, &l, u.data(), &ldu,
+                       v.data(), &ldv, q.data(), &ldq, iwork.data(),
+                       tau.data(), w, &lwork, &info);
+            }
+          }
+          EXPECT_EQ(info, lwork < minimum ? -24 : 0)
+              << (kComplex ? "z " : "d ") << (svd ? "ggsvd3 " : "ggsvp3 ") << job << " " << m << " " << p
+              << " " << n << " lwork " << lwork;
+        }
+      }
+    }
+  }
+  hwyblas_set_error_handler(previous);
+}
+
+TEST(LapackArgumentTest, GsvdMinimumWorkspace) {
+  CheckGsvdMinimumWorkspace<double>();
+  CheckGsvdMinimumWorkspace<std::complex<double>>();
 }
 
 }  // namespace

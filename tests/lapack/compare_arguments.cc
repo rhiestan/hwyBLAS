@@ -638,6 +638,11 @@ int Run(const std::vector<Routine>& routines, const BlasLibrary& hwy,
       }
       if (y.info >= 0) ++accepted;
       if (KnownDeviation(*routine, call)) continue;
+      // xGGSVP3 and xGGSVD3 reject a small LWORK that the reference accepts
+      // and then exceeds (doc/deviations.md).
+      if (name.compare(1, 4, "ggsv") == 0 && x.info == -24 && y.info == 0) {
+        continue;
+      }
       bool query = routine->lwork >= 0 && call.values[routine->lwork].i == -1 &&
                    x.info == 0 && y.info == 0 && routine->work >= 0;
       if (x.info != y.info) {

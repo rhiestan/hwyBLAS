@@ -611,13 +611,29 @@ L100:
   return info;
 }
 
+// The smallest LWORK of xGGSVP3 that suffices for its xGEQP3 calls (on B,
+// P-by-N, and on at most N columns of A, M-by-N) and for the routines that
+// apply and form the reflectors. LAPACK accepts any LWORK >= 1 and then
+// writes past WORK.
+template <typename T>
+static blasint Ggsvp3MinWork(bool wantv, blasint m, blasint p, blasint n) {
+  const auto geqp3 = [n](blasint rows) -> blasint {
+    if (Min(rows, n) == 0) return 1;
+    return IsComplex<T>::value ? n + 1 : 3 * n + 1;
+  };
+  blasint lwkmin = Max<blasint>(geqp3(p), geqp3(m));
+  lwkmin = Max<blasint>(lwkmin, m);
+  if (wantv) lwkmin = Max<blasint>(lwkmin, p);
+  return lwkmin;
+}
+
 // xGGSVP3: the preprocessing for the GSVD of the M-by-N matrix A and the
 // P-by-N matrix B: orthogonal (unitary) U, V, Q such that U**H*A*Q = ( 0
 // A12 A13 ; 0 0 A23 ; 0 0 0 ) and V**H*B*Q = ( 0 0 B13 ; 0 0 0 ) with K
 // + L columns, A12 (K-by-K) and B13 (L-by-L) upper triangular and
 // nonsingular, by QR factorizations with column pivoting (xGEQP3) with
 // the rank thresholds TOLA and TOLB. IWORK has N elements, TAU N, RWORK
-// 2*N (complex T only), WORK LWORK >= max(1, N, M, P) (LWORK = -1:
+// 2*N (complex T only), WORK LWORK >= Ggsvp3MinWork (LWORK = -1:
 // workspace query).
 template <typename T>
 blasint Ggsvp3(char jobu, char jobv, char jobq, blasint m, blasint p, blasint n,
@@ -667,7 +683,7 @@ blasint Ggsvp3(char jobu, char jobv, char jobq, blasint m, blasint p, blasint n,
     info = -18;
   } else if (ldq < 1 || (wantq && ldq < n)) {
     info = -20;
-  } else if (lwork < 1 && !lquery) {
+  } else if (lwork < Ggsvp3MinWork<T>(wantv, m, p, n) && !lquery) {
     info = -24;
   }
   // Compute workspace
@@ -881,7 +897,11 @@ blasint Ggsvd3(char jobu, char jobv, char jobq, blasint m, blasint n, blasint p,
     info = -18;
   } else if (ldq < 1 || (wantq && ldq < n)) {
     info = -20;
-  } else if (lwork < 1 && !lquery) {
+  } else if (!lquery &&
+             lwork < Max<blasint>(1, Max<blasint>(
+                                         2 * n, n + Ggsvp3MinWork<T>(wantv, m,
+                                                                     p, n)))) {
+    // N for TAU, and the workspace of xGGSVP3 and of xTGSJA (2*N).
     info = -24;
   }
   // Compute workspace
