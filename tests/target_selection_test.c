@@ -5,6 +5,7 @@
  *
  *   target_selection_test <name>   that target is the only one
  *   target_selection_test all      no target is selected
+ *   target_selection_test any      the same where there may be only one
  *
  * Copyright (c) 2026, Roman Hiestand. BSD 3-Clause License.
  */
@@ -38,7 +39,9 @@ int main(int argc, char** argv) {
   const char* automatic;
   if (argc != 2) return 2;
   automatic = hwyblas_target_name();
-  if (strcmp(argv[1], "all") != 0) {
+  if (strcmp(argv[1], "any") == 0) {
+    check(targets != 0, "targets are available");
+  } else if (strcmp(argv[1], "all") != 0) {
     check(one, "one target is available");
     check(same_name(automatic, argv[1]), "the named target is selected");
   } else {

@@ -53,8 +53,12 @@ const Check kWorkspaceChecks[] = {
 };
 #undef HWY
 
-// Calls fn with n pointer arguments.
+// Calls fn with n pointer arguments. The pointer types are not the routine's
+// own, which Clang's UBSan checks.
 template <size_t... Is>
+#if defined(__clang__)
+__attribute__((no_sanitize("function")))
+#endif
 void CallWith(void* fn, void** a, std::index_sequence<Is...>) {
   reinterpret_cast<void (*)(
       decltype((void)Is, static_cast<void*>(nullptr))...)>(fn)(a[Is]...);
