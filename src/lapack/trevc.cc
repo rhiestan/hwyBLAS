@@ -91,8 +91,10 @@ blasint Trevc3(char side, char howmny, blasint* select, blasint n, const R* t,
     // Set M to the number of columns required to store the selected
     // eigenvectors, standardize the array SELECT if necessary, and
     // test MM.
+    // Counted in a local: MSVC 19.51 and 19.52 compare MM with the
+    // initial zero if *m is the counter.
+    blasint count = 0;
     if (somev) {
-      *m = 0;
       pair = false;
       for (j = 1; j <= n; ++j) {
         if (pair) {
@@ -101,23 +103,24 @@ blasint Trevc3(char side, char howmny, blasint* select, blasint n, const R* t,
         } else {
           if (j < n) {
             if (Tm(j + 1, j) == zero) {
-              if (SELECT(j)) *m = *m + 1;
+              if (SELECT(j)) count += 1;
             } else {
               pair = true;
               if (SELECT(j) || SELECT(j + 1)) {
                 SELECT(j) = 1;
-                *m = *m + 2;
+                count += 2;
               }
             }
           } else {
-            if (SELECT(n)) *m = *m + 1;
+            if (SELECT(n)) count += 1;
           }
         }
       }
     } else {
-      *m = n;
+      count = n;
     }
-    if (mm < *m) {
+    *m = count;
+    if (mm < count) {
       info = -11;
     }
   }

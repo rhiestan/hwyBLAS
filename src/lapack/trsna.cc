@@ -514,8 +514,10 @@ blasint Trsna(char job, char howmny, const blasint* select, blasint n,
   } else {
     // Set M to the number of eigenpairs for which condition numbers
     // are required, and test MM.
+    // Counted in a local: MSVC 19.51 and 19.52 compare MM with the
+    // initial zero if *m is the counter.
+    blasint count = 0;
     if (somcon) {
-      *m = 0;
       pair = false;
       for (k = 1; k <= n; ++k) {
         if (pair) {
@@ -523,20 +525,21 @@ blasint Trsna(char job, char howmny, const blasint* select, blasint n,
         } else {
           if (k < n) {
             if (Tm(k + 1, k) == zero) {
-              if (SELECT(k)) *m = *m + 1;
+              if (SELECT(k)) count += 1;
             } else {
               pair = true;
-              if (SELECT(k) || SELECT(k + 1)) *m = *m + 2;
+              if (SELECT(k) || SELECT(k + 1)) count += 2;
             }
           } else {
-            if (SELECT(n)) *m = *m + 1;
+            if (SELECT(n)) count += 1;
           }
         }
       }
     } else {
-      *m = n;
+      count = n;
     }
-    if (mm < *m) {
+    *m = count;
+    if (mm < count) {
       info = -13;
     } else if (ldwork < 1 || (wantsp && ldwork < n)) {
       info = -16;
