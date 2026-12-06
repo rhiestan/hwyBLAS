@@ -433,3 +433,8 @@ tridiagonal routines, which use no BLAS, are compared tightly. The same file
 checks, without reference values, `?lasyf` against the unblocked `?sytf2`
 (pivots), `?sytri`, the blocked `?unmrq`, the scaling of `?tgsyl` in later row
 blocks, `?laqtr`, `?laln2` and `?gesvx` with N = 0.
+
+The same table holds the workspace of `?gees` and `?gges` (all four types),
+which the generated tables of `argument_validation_test.cc` leave out because
+the routines take a callback: the optimal size of a query (with and without
+sorting), the smallest LWORK the routine accepts, and INFO for one less.

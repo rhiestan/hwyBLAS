@@ -33,6 +33,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <functional>
 #include <limits>
 #include <string>
 #include <type_traits>
@@ -565,10 +566,117 @@ Values TgsenCase(I n, I ijob, uint64_t seed) {
 }
 
 // ---------------------------------------------------------------------------
+// xGEES and xGGES: the workspace. The routines take a callback, so the table
+// of argument_validation_test.cc leaves them out. A case records the optimal
+// workspace of a query (with and without sorting), the smallest LWORK that
+// the routine accepts and the INFO for one less.
+
+// Calls the single or double precision complex routine of R.
+#define RV_CALLC(R, NAME, ...)                \
+  do {                                        \
+    if constexpr (std::is_same_v<R, float>) { \
+      Invoke(c##NAME##_, __VA_ARGS__);        \
+    } else {                                  \
+      Invoke(z##NAME##_, __VA_ARGS__);        \
+    }                                         \
+  } while (0)
+
+// Runs call(lwork, work, info) for the query and the sizes up to the
+// optimal one, and records what the routine does.
+template <typename R, typename Call>
+Values WorkspaceValues(Call call) {
+#ifndef HWYBLAS_RECORD_REFERENCE
+  // The sizes below the minimum are rejected, which xerbla_ would report.
+  struct Quiet {
+    Quiet() : previous(hwyblas_set_error_handler(+[](const char*, I) {})) {}
+    ~Quiet() { hwyblas_set_error_handler(previous); }
+    hwyblas_error_handler previous;
+  } quiet;
+#endif
+  I info = 0, lwork = -1;
+  R query[2] = {0, 0};
+  call('N', lwork, query, &info);
+  Values out;
+  out.AddInt(info);
+  out.AddInt(static_cast<I>(query[0]));
+  R query_sorted[2] = {0, 0};
+  call('S', lwork, query_sorted, &info);
+  out.AddInt(static_cast<I>(query_sorted[0]));
+  const I optimal = static_cast<I>(query[0]);
+  std::vector<R> work(2 * static_cast<size_t>(optimal) + 16);
+  I smallest = 0, below = 0;
+  for (I lw = 0; lw <= optimal; ++lw) {
+    call('N', lw, work.data(), &info);
+    if (info >= 0) {
+      smallest = lw;
+      break;
+    }
+    below = info;
+  }
+  out.AddInt(smallest);
+  out.AddInt(below);
+  return out;
+}
+
+template <typename R, bool Cplx>
+Values GeesWorkspaceCase(I n, char jobvs) {
+  const I ld = std::max<I>(n, 1);
+  const size_t kc = Cplx ? 2 : 1, nn = static_cast<size_t>(ld) * ld * kc;
+  Lcg g(static_cast<uint64_t>(n) * 7 + 3);
+  std::vector<R> a0(nn), vs(nn), w(2 * static_cast<size_t>(ld)), wi(ld),
+      rwork(ld);
+  for (R& x : a0) x = static_cast<R>(g.Next());
+  std::vector<I> bwork(ld);
+  const char jv[2] = {jobvs, 0};
+  auto call = [&](char sort, I lwork, R* work, I* info) {
+    std::vector<R> a = a0;
+    I sdim = 0;
+    const char so[2] = {sort, 0};
+    if constexpr (Cplx) {
+      RV_CALLC(R, gees, jv, so, nullptr, &n, a.data(), &ld, &sdim, w.data(),
+               vs.data(), &ld, work, &lwork, rwork.data(), bwork.data(), info);
+    } else {
+      RV_CALL(R, gees, jv, so, nullptr, &n, a.data(), &ld, &sdim, w.data(),
+              wi.data(), vs.data(), &ld, work, &lwork, bwork.data(), info);
+    }
+  };
+  return WorkspaceValues<R>(call);
+}
+
+template <typename R, bool Cplx>
+Values GgesWorkspaceCase(I n, char jobvsl, char jobvsr) {
+  const I ld = std::max<I>(n, 1);
+  const size_t kc = Cplx ? 2 : 1, nn = static_cast<size_t>(ld) * ld * kc;
+  Lcg g(static_cast<uint64_t>(n) * 11 + 5);
+  std::vector<R> a0(nn), b0(nn), vsl(nn), vsr(nn);
+  std::vector<R> alpha(2 * static_cast<size_t>(ld)), alphai(ld),
+      beta(2 * static_cast<size_t>(ld)), rwork(8 * static_cast<size_t>(ld));
+  for (R& x : a0) x = static_cast<R>(g.Next());
+  for (R& x : b0) x = static_cast<R>(g.Next());
+  std::vector<I> bwork(ld);
+  const char jl[2] = {jobvsl, 0}, jr[2] = {jobvsr, 0};
+  auto call = [&](char sort, I lwork, R* work, I* info) {
+    std::vector<R> a = a0, b = b0;
+    I sdim = 0;
+    const char so[2] = {sort, 0};
+    if constexpr (Cplx) {
+      RV_CALLC(R, gges, jl, jr, so, nullptr, &n, a.data(), &ld, b.data(), &ld,
+               &sdim, alpha.data(), beta.data(), vsl.data(), &ld, vsr.data(),
+               &ld, work, &lwork, rwork.data(), bwork.data(), info);
+    } else {
+      RV_CALL(R, gges, jl, jr, so, nullptr, &n, a.data(), &ld, b.data(), &ld,
+              &sdim, alpha.data(), alphai.data(), beta.data(), vsl.data(), &ld,
+              vsr.data(), &ld, work, &lwork, bwork.data(), info);
+    }
+  };
+  return WorkspaceValues<R>(call);
+}
+
+// ---------------------------------------------------------------------------
 
 struct Case {
-  const char* name;
-  Values (*run)();
+  std::string name;
+  std::function<Values()> run;
 };
 
 #define RV_CASE(NAME, EXPR)                \
@@ -638,6 +746,35 @@ std::vector<Case> Cases() {
   c.push_back(RV_CASE("tgsen_d_8_4", TgsenCase<double>(8, 4, 10)));
   c.push_back(RV_CASE("tgsen_d_8_5", TgsenCase<double>(8, 5, 11)));
   c.push_back(RV_CASE("tgsen_d_10_2", TgsenCase<double>(10, 2, 12)));
+  // The workspace of xGEES and xGGES (complex: one array of 2 reals each).
+  for (I n : {0, 1, 2, 5, 12, 40}) {
+    for (char j : {'N', 'V'}) {
+      const std::string t = "_" + std::to_string(n) + "_" + j;
+      c.push_back({"gees_ws_d" + t,
+                   [=] { return GeesWorkspaceCase<double, false>(n, j); }});
+      c.push_back({"gees_ws_z" + t,
+                   [=] { return GeesWorkspaceCase<double, true>(n, j); }});
+      if (n == 2 || n == 12) {
+        c.push_back({"gees_ws_s" + t,
+                     [=] { return GeesWorkspaceCase<float, false>(n, j); }});
+        c.push_back({"gees_ws_c" + t,
+                     [=] { return GeesWorkspaceCase<float, true>(n, j); }});
+      }
+      const char k = j == 'V' ? 'N' : 'V';
+      c.push_back({"gges_ws_d" + t,
+                   [=] { return GgesWorkspaceCase<double, false>(n, j, j); }});
+      c.push_back({"gges_ws_z" + t,
+                   [=] { return GgesWorkspaceCase<double, true>(n, j, j); }});
+      c.push_back({"gges_ws_dm" + t,
+                   [=] { return GgesWorkspaceCase<double, false>(n, j, k); }});
+      if (n == 2 || n == 12) {
+        c.push_back({"gges_ws_s" + t,
+                     [=] { return GgesWorkspaceCase<float, false>(n, j, j); }});
+        c.push_back({"gges_ws_c" + t,
+                     [=] { return GgesWorkspaceCase<float, true>(n, j, j); }});
+      }
+    }
+  }
   return c;
 }
 
@@ -646,15 +783,19 @@ std::vector<Case> Cases() {
 
 #ifdef HWYBLAS_RECORD_REFERENCE
 
-int main() {
+int main(int argc, char** argv) {
+  // The reference prints its error messages to stdout, so the table goes to
+  // the file named by the argument.
+  std::FILE* f = argc > 1 ? std::fopen(argv[1], "w") : stdout;
   for (const auto& c : hwyblas_test::Cases()) {
     const auto v = c.run();
-    std::printf("{\"%s\", {", c.name);
+    std::fprintf(f, "{\"%s\", {", c.name.c_str());
     for (size_t i = 0; i < v.v.size(); ++i) {
-      std::printf("%s%.17g", i ? ", " : "", v.v[i]);
+      std::fprintf(f, "%s%.17g", i ? ", " : "", v.v[i]);
     }
-    std::printf("}},\n");
+    std::fprintf(f, "}},\n");
   }
+  if (f != stdout) std::fclose(f);
   return 0;
 }
 
