@@ -22,6 +22,8 @@
 
 #include <stddef.h>
 
+#include <type_traits>
+
 #include "common.h"
 #include "hwy/highway.h"
 #include "src/gemv-inl.h"
@@ -30,6 +32,20 @@ HWY_BEFORE_NAMESPACE();
 namespace hwyblas {
 namespace HWY_NAMESPACE {
 namespace hn = hwy::HWY_NAMESPACE;
+
+// Scalar product. For complex types this is written out instead of using
+// std::complex's operator*: that is compiled for the baseline target, and
+// clang does not inline it into code compiled for another target (because of
+// its call to __mul?c3), which costs a function call per product.
+template <typename T>
+HWY_INLINE T MulScalar(T a, T b) {
+  if constexpr (IsComplex<T>::value) {
+    return T(a.real() * b.real() - a.imag() * b.imag(),
+             a.real() * b.imag() + a.imag() * b.real());
+  } else {
+    return a * b;
+  }
+}
 
 // Columns per strip. The strip kernels keep 2 vectors per column in
 // registers: a broadcast and an accumulator for real types, 2 accumulators
@@ -199,11 +215,39 @@ HWY_INLINE void SymvStrip(size_t row0, size_t m, size_t j, T alpha,
   if (m == 0) return;
   T t[kCols];
   T dots[kCols];
-  for (size_t c = 0; c < kCols; ++c) t[c] = alpha * x[j + c];
+  for (size_t c = 0; c < kCols; ++c) t[c] = MulScalar(alpha, x[j + c]);
   const T* cols[kCols];
   for (size_t c = 0; c < kCols; ++c) cols[c] = a + row0 + (j + c) * lda;
   AxpyDotCols<kCols, kHermitian>(m, cols, t, x + row0, y + row0, dots);
-  for (size_t c = 0; c < kCols; ++c) y[j + c] += alpha * dots[c];
+  for (size_t c = 0; c < kCols; ++c) y[j + c] += MulScalar(alpha, dots[c]);
+}
+
+// The diagonal block [j, j + cols)^2, element by element from the stored
+// triangle (mirrored and conjugated as needed). For full strips, `lower` and
+// `cols` are passed as compile-time constants, so that the loops unroll into
+// straight-line code.
+template <bool kHermitian, typename Lower, typename Cols, typename T>
+HWY_INLINE void SymvDiagonal(Lower lower, size_t j, Cols cols, T alpha,
+                             const T* HWY_RESTRICT a, size_t lda,
+                             const T* HWY_RESTRICT x, T* HWY_RESTRICT y) {
+  HWY_UNROLL(4)
+  for (size_t jc = 0; jc < cols; ++jc) {
+    const size_t jj = j + jc;
+    HWY_UNROLL(4)
+    for (size_t ic = 0; ic < cols; ++ic) {
+      const size_t ii = j + ic;
+      const bool stored = lower ? (ic >= jc) : (ic <= jc);
+      T v = stored ? a[ii + jj * lda] : a[jj + ii * lda];
+      if (kHermitian) {
+        if (ic == jc) {
+          v = T(std::real(v));
+        } else if (!stored) {
+          v = Conj(v);
+        }
+      }
+      y[ii] += MulScalar(MulScalar(alpha, v), x[jj]);
+    }
+  }
 }
 
 template <bool kHermitian, typename T>
@@ -217,21 +261,16 @@ void SymvContiguous(bool lower, size_t n, T alpha, const T* HWY_RESTRICT a,
   for (size_t j = 0; j < n; j += kCols) {
     const size_t cols = HWY_MIN(kCols, n - j);
 
-    // Diagonal block [j, j + cols)^2, element by element from the stored
-    // triangle (mirrored and conjugated as needed).
-    for (size_t jj = j; jj < j + cols; ++jj) {
-      for (size_t ii = j; ii < j + cols; ++ii) {
-        const bool stored = lower ? (ii >= jj) : (ii <= jj);
-        T v = stored ? a[ii + jj * lda] : a[jj + ii * lda];
-        if (kHermitian) {
-          if (ii == jj) {
-            v = T(std::real(v));
-          } else if (!stored) {
-            v = Conj(v);
-          }
-        }
-        y[ii] += alpha * v * x[jj];
-      }
+    if (cols != kCols) {
+      SymvDiagonal<kHermitian>(lower, j, cols, alpha, a, lda, x, y);
+    } else if (lower) {
+      SymvDiagonal<kHermitian>(std::true_type(), j,
+                               std::integral_constant<size_t, kCols>(), alpha,
+                               a, lda, x, y);
+    } else {
+      SymvDiagonal<kHermitian>(std::false_type(), j,
+                               std::integral_constant<size_t, kCols>(), alpha,
+                               a, lda, x, y);
     }
 
     // The rectangle of stored elements below (lower) or above (upper).
