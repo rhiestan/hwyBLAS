@@ -56,7 +56,9 @@ inline T Conj(T x) {
 
 // At the start of a block of scalar code: no such spurious exceptions. The
 // block is then not inlined into other code.
-#if defined(__clang__) && (defined(__x86_64__) || defined(__i386__))
+// The pragma needs clang 12 (Apple clang 13).
+#if defined(__clang__) && (defined(__x86_64__) || defined(__i386__)) && \
+    __clang_major__ >= (defined(__apple_build_version__) ? 13 : 12)
 #define HWYBLAS_NO_SPURIOUS_EXCEPTIONS _Pragma("clang fp exceptions(maytrap)")
 #else
 #define HWYBLAS_NO_SPURIOUS_EXCEPTIONS
