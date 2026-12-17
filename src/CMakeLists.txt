@@ -82,6 +82,15 @@ if(HWYBLAS_LAPACK)
   )
 endif()
 
+# GCC -O3 if-converts loops with std::complex products, which makes the call
+# to the NaN fallback (__mulsc3) unconditional: about 10x slower loops.
+if(HWYBLAS_LAPACK AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  get_target_property(_srcs hwyblas SOURCES)
+  list(FILTER _srcs INCLUDE REGEX "^lapack/")
+  set_source_files_properties(${_srcs}
+    PROPERTIES COMPILE_OPTIONS -fno-tree-loop-if-convert)
+endif()
+
 target_include_directories(hwyblas
   PUBLIC  $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
           $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
