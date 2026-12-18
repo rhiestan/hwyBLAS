@@ -42,7 +42,7 @@ The same per routine: [data/summary.md](data/summary.md).
 - **Small SYMM and TRMM are weak spots:** up to n = 64, both other libraries are about 1.4–2.1× faster, depending on the compiler. Small SYMV is level with OpenBLAS but about 1.5× behind MKL.
 - **GETRF loses about 20% to both libraries at large sizes,** while it is about 1.4–1.5× faster than both at small sizes. GEQRF at medium and large sizes is about 20–30% behind MKL and close to OpenBLAS.
 - **SYEV is up to about 1.3× slower than MKL at n = 128 to 512,** level with it at small sizes. GESVD is about 15–20% ahead of MKL.
-- **SCAL on data that is only 16-byte aligned runs at half speed** (see [Caveats](#caveats)). MKL aligns the data before its loop and does not lose it.
+- **hwyBLAS (and OpenBLAS) are slower on data that is not 32-byte aligned,** which is what `malloc` often returns. On the i7, SCAL at n = 4096 runs at half speed. MKL does not lose anything. Details and a second machine: [Data alignment](#data-alignment).
 
 ## Before and after the compiler fixes
 
@@ -60,7 +60,7 @@ An earlier run (hwyBLAS 0.1.3, commit `a75929f`, OpenBLAS 0.3.20) showed two slo
 
 The earlier run also showed BLAS 1 results that moved between the two builds without a code change (SCAL and DOT about 20% slower, AXPY and ASUM about 25% faster). **These were an artifact of the benchmark, not of the library:** its buffers come from `std::vector`, which guarantees only 16-byte alignment, and where the buffers fall depends on the heap layout, which changes with the build and with the libraries loaded in the process.
 Calling `sscal_` directly on buffers with controlled alignment gave the same result for the old and the new library, with both compilers: about 38 GFLOP/s at n = 4096 with 32-byte-aligned data, and 18.6–19 GFLOP/s at 16 bytes off. OpenBLAS behaves the same way.
-The buffer addresses inside `blas_bench` were not printed, so this explanation rests on that controlled test and on OpenBLAS tracking hwyBLAS.
+The buffer addresses inside `blas_bench` were not printed, so this explanation rests on that controlled test and on OpenBLAS tracking hwyBLAS. The effect is described in [Data alignment](#data-alignment).
 The large GEQP3 gain with clang in the earlier comparison did not reproduce when the old commit was rebuilt (0.997); with gcc, the new build is 1.04× faster, as the if-conversion flag would suggest.
 
 ## gcc 11.4 against clang 14.0
@@ -107,6 +107,43 @@ More: [GEQP3](charts/geqp3.png)
 
 More: [GESVD](charts/gesvd.png) · [GEES](charts/gees.png)
 
+## Data alignment
+
+**hwyBLAS' vector loops are slower when the data is not 32-byte aligned.** The loops use 32-byte AVX accesses, and at an address that is not a multiple of 32, half of them cross a 64-byte cache line. `malloc` and `std::vector` guarantee only 16 bytes, so whether a caller's data is affected depends on where its allocator happens to put it. OpenBLAS loses speed in the same way, in fewer routines. MKL aligns the data before its loop and loses nothing.
+
+On the i7, SCAL at n = 4096 runs at 38 GFLOP/s on aligned data and at 19 GFLOP/s at 16 bytes off (measured by calling the old and the new library directly, with both compilers). The benchmark's own buffers come from `std::vector`, so some of the BLAS 1 results at n = 4096 on this page are the slow case, for hwyBLAS and for OpenBLAS (see [Caveats](#caveats)).
+
+A second measurement on a different machine (Ryzen 9 5950X, Windows 11, hwyBLAS built with clang-cl 22, OpenBLAS 0.3.34, MKL 2025.3 sequential, one pinned core) repeats the BLAS 1 and BLAS 2 benchmark with the buffers 64-byte aligned, and with every buffer 16 bytes past a 64-byte boundary. Rate with the data 16 bytes off ÷ rate with it aligned (geometric mean over all precisions and sizes; **below 1 is slower**):
+
+| | hwyBLAS | OpenBLAS | MKL |
+|---|---:|---:|---:|
+| BLAS 1 | 0.89 | 0.94 | 1.00 |
+| BLAS 2 | 0.94 | 0.98 | 1.00 |
+
+The routines of hwyBLAS that lose the most, with the same ratio for the other libraries:
+
+| | hwyBLAS | OpenBLAS | MKL |
+|---|---:|---:|---:|
+| GER | 0.73 | 0.85 | 1.00 |
+| SYR | 0.80 | 0.99 | 0.98 |
+| SCAL | 0.79 | 0.80 | 1.01 |
+| AXPY | 0.80 | 0.85 | 1.01 |
+| SYR2 | 0.86 | 1.00 | 1.00 |
+| ROT | 0.86 | 0.99 | 1.02 |
+| GEMV | 0.92 | 0.93 | 1.02 |
+| DOT | 0.92 | 0.93 | 1.01 |
+| ASUM | 0.93 | 1.01 | 1.00 |
+| IAMAX | 0.93 | 0.99 | 1.00 |
+
+- Single cells lose up to 45% (`zgeru` at 512 × 512: 0.54; `zher` at n = 1024: 0.58). The rank updates GER, SYR, SYR2 and their complex versions are hit hardest, and OpenBLAS is hit far less there.
+- The penalty is largest for short vectors (BLAS 1: 0.86 at n = 256 and 4096, 0.93 at n = 1048576) and does not depend on the matrix size in BLAS 2 (0.94–0.96 from n = 128).
+- NRM2 and the packed and banded routines lose 3% or less on average (single cells of TBMV and SBMV up to 30%).
+- With the benchmark's default allocation, this machine's results were close to the aligned ones (hwyBLAS BLAS 1 is 3% faster aligned; AXPY 12%, ROT 5%).
+- Level 3 BLAS and LAPACK were not measured with aligned buffers.
+- MKL's complex DOT was not measured: it crashes with the benchmark's calling convention for complex return values.
+
+All measurements: [data/alignment-ryzen-5950x.csv](data/alignment-ryzen-5950x.csv). They were made with `blas_bench --align=64` and `--align=64 --misalign=16`; without these options, the buffers are those of `std::vector`.
+
 ## Setup and method
 
 | | |
@@ -128,7 +165,7 @@ More: [GESVD](charts/gesvd.png) · [GEES](charts/gees.png)
 ## Caveats
 
 - **One machine, one run per compiler.** MKL and OpenBLAS agree closely between the two runs for most cells, but a few routines moved by 10–35% in all libraries.
-- **BLAS 1 results depend on the alignment of the benchmark's buffers.** They are 16-byte aligned, and SCAL (and possibly DOT, AXPY and ASUM; only SCAL was tested directly) runs at half speed on them in hwyBLAS and OpenBLAS, while MKL does not. Some of the n = 4096 results of SCAL, DOT and AXPY are affected for both of these libraries. A fair measurement of this would need aligned buffers, and the finding is a possible improvement for real callers, whose `malloc` memory is only 16-byte aligned.
+- **BLAS 1 results depend on the alignment of the benchmark's buffers** (see [Data alignment](#data-alignment)). They are 16-byte aligned, and on the i7 some of the n = 4096 results of SCAL, DOT and AXPY are the slow case for hwyBLAS and OpenBLAS. The i7 run was made before `blas_bench` could align its buffers, so none of it was repeated with aligned data.
 - **OpenBLAS uses its bundled C LAPACK,** so the LAPACK rows are not directly comparable to a build with Fortran LAPACK. Against OpenBLAS, the eigenvalue and SVD ratios are higher than in the earlier run with 0.3.20 (1.60 and 1.73 then); this was not investigated.
 - **Performance core only.** The results say nothing about the efficiency cores of this CPU. The memory configuration was not recorded.
 - **Best-of times in tight loops** have warm caches and leave out interference; applications often see less.
