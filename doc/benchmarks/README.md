@@ -8,6 +8,8 @@ Nothing here says how the libraries rank on AVX-512 or on other CPUs.
 
 Rates are GFLOP/s per second of wall time, higher is better. Results are for `float` and `double`; complex types are not measured yet.
 
+Measurements on an Intel CPU (i7-14700, gcc and clang, against OpenBLAS and MKL, with hwyBLAS' own benchmark) are on [a separate page](i7-14700/README.md).
+
 ## Summary
 
 ![Speed of every library relative to hwyBLAS](overview.png)
