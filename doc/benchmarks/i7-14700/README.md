@@ -6,6 +6,7 @@ Single-thread measurements of hwyBLAS against OpenBLAS and Intel MKL on an Intel
 hwyBLAS was measured at commit `a1cfcb1`, which includes two fixes for compiler-specific slowdowns that an earlier run (hwyBLAS 0.1.3, OpenBLAS 0.3.20) had found ([before and after](#before-and-after-the-compiler-fixes)). All three libraries were measured together in the run shown here.
 
 The measurements on a Ryzen 9 5950X with Eigen's benchmark harness are on [a separate page](../README.md). The two pages use different harnesses, so their numbers should not be compared with each other.
+The Eigen harness on this i7 (gcc and clang, against OpenBLAS and MKL) is on [a third page](../i7-14700-eigen/README.md).
 
 ## Summary
 
