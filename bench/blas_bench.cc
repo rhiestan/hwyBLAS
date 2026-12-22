@@ -27,6 +27,12 @@
 //   --min-time=0.5      seconds per library and shape
 //   --rounds=3          libraries take turns this many times
 //   --pin=N             pin the benchmark thread to logical CPU N
+//   --align=N           allocate all data buffers at multiples of N bytes (a
+//                       power of two, e.g. 64; default: the allocator's own
+//                       alignment, which is only 16 bytes for std::vector and
+//                       malloc. Some kernels are slower on such data.)
+//   --misalign=K        with --align: every buffer starts K bytes after such a
+//                       boundary (to measure the cost of misaligned data)
 //   --band=K            banded routines: K off-diagonals (gbmv: kl = ku = K;
 //                       default: n - 1, i.e. a full band)
 //
@@ -40,6 +46,7 @@
 #include <complex>
 #include <functional>
 #include <memory>
+#include <new>
 #include <random>
 #include <string>
 #include <vector>
@@ -48,6 +55,54 @@
 
 namespace hwyblas_bench {
 namespace {
+
+// Alignment of the data buffers in bytes; 0: the standard allocator's.
+// Set once from --align before any buffer is allocated.
+size_t g_align = 0;
+size_t g_misalign = 0;  // bytes past a multiple of g_align
+
+template <typename T>
+struct BenchAllocator {
+  using value_type = T;
+  BenchAllocator() = default;
+  template <typename U>
+  BenchAllocator(const BenchAllocator<U>&) {}
+  T* allocate(size_t n) {
+    if (g_align == 0) return std::allocator<T>().allocate(n);
+    const size_t bytes = std::max<size_t>(n * sizeof(T), 1) + g_misalign;
+    const size_t rounded = (bytes + g_align - 1) / g_align * g_align;
+#if defined(_WIN32)
+    void* p = _aligned_malloc(rounded, g_align);
+#else
+    void* p = aligned_alloc(g_align, rounded);
+#endif
+    if (!p) throw std::bad_alloc();
+    return reinterpret_cast<T*>(static_cast<char*>(p) + g_misalign);
+  }
+  void deallocate(T* p, size_t n) {
+    if (g_align == 0) {
+      std::allocator<T>().deallocate(p, n);
+    } else {
+#if defined(_WIN32)
+      _aligned_free(reinterpret_cast<char*>(p) - g_misalign);
+#else
+      free(reinterpret_cast<char*>(p) - g_misalign);
+#endif
+    }
+  }
+};
+template <typename T, typename U>
+bool operator==(const BenchAllocator<T>&, const BenchAllocator<U>&) {
+  return true;
+}
+template <typename T, typename U>
+bool operator!=(const BenchAllocator<T>&, const BenchAllocator<U>&) {
+  return false;
+}
+
+// The vectors that hold the benchmark's data.
+template <typename T>
+using Vec = std::vector<T, BenchAllocator<T>>;
 
 struct Shape {
   int m, n, k;
@@ -63,6 +118,8 @@ struct Options {
   int rounds = 3;
   int pin_cpu = -1;  // -1: no pinning
   int band = -1;     // -1: n - 1
+  size_t align = 0;  // see g_align
+  size_t misalign = 0;
 };
 
 using Libraries = std::vector<std::unique_ptr<BlasLibrary>>;
@@ -92,9 +149,9 @@ std::string Symbol(const char* routine) {
 }
 
 template <typename T>
-std::vector<T> RandomVector(size_t n, std::mt19937& rng) {
+Vec<T> RandomVector(size_t n, std::mt19937& rng) {
   std::uniform_real_distribution<double> dist(-1.0, 1.0);
-  std::vector<T> v(n);
+  Vec<T> v(n);
   for (T& x : v) {
     if constexpr (kIsComplex<T>) {
       using R = typename T::value_type;
@@ -133,7 +190,7 @@ double BestTime(const Func& func, double min_time) {
 }
 
 template <typename T>
-double MaxRelDiff(const std::vector<T>& x, const std::vector<T>& ref) {
+double MaxRelDiff(const Vec<T>& x, const Vec<T>& ref) {
   double max_diff = 0, max_ref = 0;
   for (size_t i = 0; i < x.size(); ++i) {
     max_diff = std::max(max_diff, static_cast<double>(std::abs(x[i] - ref[i])));
@@ -148,7 +205,7 @@ template <typename T>
 struct Case {
   std::string label;
   double flops;
-  std::vector<T> initial_out;
+  Vec<T> initial_out;
   std::function<void(void* fn, T* out)> call;
 };
 
@@ -160,12 +217,12 @@ void RunCase(const Options& opt, const Libraries& libs,
   printf("%-20s", c.label.c_str());
 
   // Cross-library correctness check: one clean call each.
-  std::vector<T> reference;
+  Vec<T> reference;
   double max_diff = 0;
   for (const auto& lib : libs) {
     void* fn = lib->Find(symbol.c_str());
     if (!fn) continue;
-    std::vector<T> out = c.initial_out;
+    Vec<T> out = c.initial_out;
     c.call(fn, out.data());
     if (reference.empty()) {
       reference = out;
@@ -178,7 +235,7 @@ void RunCase(const Options& opt, const Libraries& libs,
   // best time, so slow drifts (clock boost, background load) affect all of
   // them alike. Calls keep accumulating into `out`; fine for timing.
   std::vector<double> best(libs.size(), 1e30);
-  std::vector<T> out = c.initial_out;
+  Vec<T> out = c.initial_out;
   for (int round = 0; round < opt.rounds; ++round) {
     for (size_t i = 0; i < libs.size(); ++i) {
       void* fn = libs[i]->Find(symbol.c_str());
@@ -230,9 +287,9 @@ void BenchGemm(const Options& opt, const Libraries& libs) {
     const int lda = std::max(1, ta == 'N' ? s.m : s.k);
     const int ldb = std::max(1, tb == 'N' ? s.k : s.n);
     const int ldc = std::max(1, s.m);
-    const auto a = std::make_shared<std::vector<T>>(RandomVector<T>(
+    const auto a = std::make_shared<Vec<T>>(RandomVector<T>(
         static_cast<size_t>(lda) * (ta == 'N' ? s.k : s.m), rng));
-    const auto b = std::make_shared<std::vector<T>>(RandomVector<T>(
+    const auto b = std::make_shared<Vec<T>>(RandomVector<T>(
         static_cast<size_t>(ldb) * (tb == 'N' ? s.n : s.k), rng));
 
     Case<T> c;
@@ -259,9 +316,9 @@ void BenchGemv(const Options& opt, const Libraries& libs) {
   std::mt19937 rng(42);
   for (const Shape& s : opt.shapes) {
     const int lda = std::max(1, s.m), inc = 1;
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(lda) * s.n, rng));
-    const auto x = std::make_shared<std::vector<T>>(
+    const auto x = std::make_shared<Vec<T>>(
         RandomVector<T>(trans == 'N' ? s.n : s.m, rng));
 
     Case<T> c;
@@ -280,8 +337,8 @@ void BenchGemv(const Options& opt, const Libraries& libs) {
 // Random n x n matrix with a dominant diagonal (|diag| ~ n), so that
 // triangular solves stay well conditioned. Both triangles are filled.
 template <typename T>
-std::shared_ptr<std::vector<T>> DominantMatrix(int n, std::mt19937& rng) {
-  auto a = std::make_shared<std::vector<T>>(
+std::shared_ptr<Vec<T>> DominantMatrix(int n, std::mt19937& rng) {
+  auto a = std::make_shared<Vec<T>>(
       RandomVector<T>(static_cast<size_t>(n) * n, rng));
   for (int i = 0; i < n; ++i)
     (*a)[i + static_cast<size_t>(i) * n] +=
@@ -302,7 +359,7 @@ void BenchSymm(const Options& opt, const Libraries& libs) {
   for (const Shape& s : opt.shapes) {
     const int ka = (opt.side == 'L') ? s.m : s.n;
     const auto a = DominantMatrix<T>(ka, rng);
-    const auto b = std::make_shared<std::vector<T>>(
+    const auto b = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(s.m) * s.n, rng));
     Case<T> c;
     c.label = Label(s.m, s.n);
@@ -332,7 +389,7 @@ void BenchSyrk(const Options& opt, const Libraries& libs) {
     // C is n x n; A is n x k (trans = N) or k x n.
     const int n = s.m, k = s.k;
     const int lda = (trans == 'N') ? n : k;
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(n) * k, rng));
     Case<T> c;
     c.label = Label(n, k);
@@ -369,9 +426,9 @@ void BenchTriangleUpdate(const Options& opt, const Libraries& libs) {
     const int n = s.m, k = s.k;
     const int lda = (ta == 'N') ? n : k;
     const int ldb = gemmt ? ((tb == 'N') ? k : n) : lda;
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(n) * k, rng));
-    const auto b = std::make_shared<std::vector<T>>(
+    const auto b = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(n) * k, rng));
     Case<T> c;
     c.label = Label(n, k);
@@ -418,7 +475,7 @@ void BenchTriangular3(const Options& opt, const Libraries& libs,
   for (const Shape& s : opt.shapes) {
     const int ka = (opt.side == 'L') ? s.m : s.n;
     const auto a = DominantMatrix<T>(ka, rng);
-    const auto b0 = std::make_shared<std::vector<T>>(
+    const auto b0 = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(s.m) * s.n, rng));
     Case<T> c;
     c.label = Label(s.m, s.n);
@@ -446,7 +503,7 @@ void BenchSymv(const Options& opt, const Libraries& libs) {
   for (const Shape& s : opt.shapes) {
     const int n = s.m, inc = 1;
     const auto a = DominantMatrix<T>(n, rng);
-    const auto x = std::make_shared<std::vector<T>>(RandomVector<T>(n, rng));
+    const auto x = std::make_shared<Vec<T>>(RandomVector<T>(n, rng));
     Case<T> c;
     c.label = std::to_string(n);
     c.flops = (kIsComplex<T> ? 8.0 : 2.0) * n * n;
@@ -477,7 +534,7 @@ void BenchTrmv(const Options& opt, const Libraries& libs, const char* name) {
   for (const Shape& s : opt.shapes) {
     const int n = s.m, inc = 1;
     const auto a = DominantMatrix<T>(n, rng);
-    const auto x0 = std::make_shared<std::vector<T>>(RandomVector<T>(n, rng));
+    const auto x0 = std::make_shared<Vec<T>>(RandomVector<T>(n, rng));
     Case<T> c;
     c.label = std::to_string(n);
     c.flops = (kIsComplex<T> ? 4.0 : 1.0) * n * n;
@@ -514,8 +571,8 @@ void BenchRankUpdate(const Options& opt, const Libraries& libs) {
   std::mt19937 rng(42);
   for (const Shape& s : opt.shapes) {
     const int m = s.m, n = (routine == "ger") ? s.n : s.m, inc = 1;
-    const auto x = std::make_shared<std::vector<T>>(RandomVector<T>(m, rng));
-    const auto y = std::make_shared<std::vector<T>>(RandomVector<T>(n, rng));
+    const auto x = std::make_shared<Vec<T>>(RandomVector<T>(m, rng));
+    const auto y = std::make_shared<Vec<T>>(RandomVector<T>(n, rng));
     Case<T> c;
     c.label = (routine == "ger") ? std::to_string(m) + "x" + std::to_string(n)
                                  : std::to_string(n);
@@ -590,7 +647,7 @@ void BenchBandPacked(const Options& opt, const Libraries& libs) {
     const int lda = kl + ku + 1;
     const size_t size = packed ? static_cast<size_t>(n) * (n + 1) / 2
                                : static_cast<size_t>(lda) * n;
-    auto a = std::make_shared<std::vector<T>>(RandomVector<T>(size, rng));
+    auto a = std::make_shared<Vec<T>>(RandomVector<T>(size, rng));
     // Scale the off-diagonals and make the diagonal dominant. Counts the
     // elements that are part of the matrix.
     double elements = 0;
@@ -614,8 +671,8 @@ void BenchBandPacked(const Options& opt, const Libraries& libs) {
         v = (i == j) ? T(R(2)) + v * R(0.5) : v * scale;
       }
     }
-    const auto x = std::make_shared<std::vector<T>>(RandomVector<T>(n, rng));
-    const auto y = std::make_shared<std::vector<T>>(RandomVector<T>(n, rng));
+    const auto x = std::make_shared<Vec<T>>(RandomVector<T>(n, rng));
+    const auto y = std::make_shared<Vec<T>>(RandomVector<T>(n, rng));
 
     Case<T> c;
     c.label = (routine == "gbmv") ? std::to_string(m) + "x" + std::to_string(n)
@@ -631,12 +688,12 @@ void BenchBandPacked(const Options& opt, const Libraries& libs) {
       c.initial_out =
           RandomVector<T>(routine == "gbmv" && trans == 'N' ? m : n, rng);
     }
-    const auto x0 = std::make_shared<std::vector<T>>(c.initial_out);
+    const auto x0 = std::make_shared<Vec<T>>(c.initial_out);
     const T alpha = T(R(1e-3)), beta = T(R(0.5));
     if (routine == "gbmv") {
       const int len_x = (trans == 'N') ? n : m;
       const auto xg =
-          std::make_shared<std::vector<T>>(RandomVector<T>(len_x, rng));
+          std::make_shared<Vec<T>>(RandomVector<T>(len_x, rng));
       c.call = [=](void* fn, T* out) {
         reinterpret_cast<void (*)(
             const char*, const int*, const int*, const int*, const int*,
@@ -706,10 +763,10 @@ void BenchGetrf(const Options& opt, const Libraries& libs) {
   std::mt19937 rng(42);
   for (const Shape& s : opt.shapes) {
     const int lda = std::max(1, s.m);
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(lda) * s.n, rng));
     const auto ipiv =
-        std::make_shared<std::vector<int>>(std::max(1, std::min(s.m, s.n)));
+        std::make_shared<Vec<int>>(std::max(1, std::min(s.m, s.n)));
 
     Case<T> c;
     c.label = std::to_string(s.m) + " x " + std::to_string(s.n);
@@ -745,7 +802,7 @@ void BenchPotrf(const Options& opt, const Libraries& libs) {
     const int n = s.n, lda = std::max(1, n);
     // Random, with a dominant real diagonal: the Hermitian matrix of either
     // triangle is positive definite.
-    auto a = std::make_shared<std::vector<T>>(
+    auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(lda) * n, rng));
     for (int j = 0; j < n; ++j) {
       (*a)[j + static_cast<size_t>(j) * lda] =
@@ -782,12 +839,12 @@ void BenchGeqrf(const Options& opt, const Libraries& libs) {
   std::mt19937 rng(42);
   for (const Shape& s : opt.shapes) {
     const int lda = std::max(1, s.m);
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(lda) * s.n, rng));
     const int lwork = 256 * std::max(1, s.n);
     const auto tau =
-        std::make_shared<std::vector<T>>(std::max(1, std::min(s.m, s.n)));
-    const auto work = std::make_shared<std::vector<T>>(lwork);
+        std::make_shared<Vec<T>>(std::max(1, std::min(s.m, s.n)));
+    const auto work = std::make_shared<Vec<T>>(lwork);
 
     Case<T> c;
     c.label = std::to_string(s.m) + " x " + std::to_string(s.n);
@@ -827,15 +884,15 @@ void BenchGeqp3(const Options& opt, const Libraries& libs) {
   std::mt19937 rng(42);
   for (const Shape& s : opt.shapes) {
     const int lda = std::max(1, s.m);
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(lda) * s.n, rng));
     const int lwork = 256 * (std::max(1, s.n) + 1) + 2 * s.n;
     const auto tau =
-        std::make_shared<std::vector<T>>(std::max(1, std::min(s.m, s.n)));
-    const auto jpvt = std::make_shared<std::vector<int>>(std::max(1, s.n));
-    const auto work = std::make_shared<std::vector<T>>(lwork);
+        std::make_shared<Vec<T>>(std::max(1, std::min(s.m, s.n)));
+    const auto jpvt = std::make_shared<Vec<int>>(std::max(1, s.n));
+    const auto work = std::make_shared<Vec<T>>(lwork);
     const auto rwork =
-        std::make_shared<std::vector<typename RealType<T>::type>>(
+        std::make_shared<Vec<typename RealType<T>::type>>(
             2 * std::max(1, s.n));
 
     Case<T> c;
@@ -885,7 +942,7 @@ void BenchSyev(const Options& opt, const Libraries& libs) {
   std::mt19937 rng(42);
   for (const Shape& s : opt.shapes) {
     const int n = s.n, lda = std::max(1, n);
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(lda) * n, rng));
     for (int j = 0; j < n; ++j) {
       // Real diagonal; the other triangle is not referenced.
@@ -893,9 +950,9 @@ void BenchSyev(const Options& opt, const Libraries& libs) {
           T(static_cast<R>(std::real((*a)[j + static_cast<size_t>(j) * lda])));
     }
     const int lwork = 256 * std::max(1, n) + 3 * n;
-    const auto w = std::make_shared<std::vector<R>>(std::max(1, n));
-    const auto work = std::make_shared<std::vector<T>>(lwork);
-    const auto rwork = std::make_shared<std::vector<R>>(std::max(1, 3 * n));
+    const auto w = std::make_shared<Vec<R>>(std::max(1, n));
+    const auto work = std::make_shared<Vec<T>>(lwork);
+    const auto rwork = std::make_shared<Vec<R>>(std::max(1, 3 * n));
 
     Case<T> c;
     c.label = std::to_string(n);
@@ -946,16 +1003,16 @@ void BenchGesvd(const Options& opt, const Libraries& libs) {
   for (const Shape& s : opt.shapes) {
     const int m = s.m, n = s.n, lda = std::max(1, m);
     const int mn = std::max(1, std::min(m, n));
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(lda) * n, rng));
     const int lwork = 256 * (m + n) + 5 * mn + std::max(m, n) + 2 * mn * mn;
-    const auto sv = std::make_shared<std::vector<R>>(mn);
+    const auto sv = std::make_shared<Vec<R>>(mn);
     const auto u =
-        std::make_shared<std::vector<T>>(static_cast<size_t>(lda) * mn);
+        std::make_shared<Vec<T>>(static_cast<size_t>(lda) * mn);
     const auto vt =
-        std::make_shared<std::vector<T>>(static_cast<size_t>(mn) * n);
-    const auto work = std::make_shared<std::vector<T>>(lwork);
-    const auto rwork = std::make_shared<std::vector<R>>(5 * mn);
+        std::make_shared<Vec<T>>(static_cast<size_t>(mn) * n);
+    const auto work = std::make_shared<Vec<T>>(lwork);
+    const auto rwork = std::make_shared<Vec<R>>(5 * mn);
 
     Case<T> c;
     c.label = std::to_string(m) + " x " + std::to_string(n);
@@ -1007,19 +1064,19 @@ void BenchGesdd(const Options& opt, const Libraries& libs) {
   for (const Shape& s : opt.shapes) {
     const int m = s.m, n = s.n, lda = std::max(1, m);
     const int mn = std::max(1, std::min(m, n)), mx = std::max(m, n);
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(lda) * n, rng));
     // More than the optimal workspace of all paths.
     const int lwork = 4 * mn * mn + 7 * mn + 256 * (m + n) + mx * mn;
-    const auto sv = std::make_shared<std::vector<R>>(mn);
+    const auto sv = std::make_shared<Vec<R>>(mn);
     const auto u =
-        std::make_shared<std::vector<T>>(static_cast<size_t>(lda) * mn);
+        std::make_shared<Vec<T>>(static_cast<size_t>(lda) * mn);
     const auto vt =
-        std::make_shared<std::vector<T>>(static_cast<size_t>(mn) * n);
-    const auto work = std::make_shared<std::vector<T>>(lwork);
-    const auto rwork = std::make_shared<std::vector<R>>(
+        std::make_shared<Vec<T>>(static_cast<size_t>(mn) * n);
+    const auto work = std::make_shared<Vec<T>>(lwork);
+    const auto rwork = std::make_shared<Vec<R>>(
         std::max(5 * mn * mn + 5 * mn, 2 * mx * mn + 2 * mn * mn + mn));
-    const auto iwork = std::make_shared<std::vector<int>>(8 * mn);
+    const auto iwork = std::make_shared<Vec<int>>(8 * mn);
 
     Case<T> c;
     c.label = std::to_string(m) + " x " + std::to_string(n);
@@ -1068,16 +1125,16 @@ void BenchGees(const Options& opt, const Libraries& libs) {
   std::mt19937 rng(42);
   for (const Shape& s : opt.shapes) {
     const int n = s.n, lda = std::max(1, n);
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(lda) * n, rng));
     // More than the optimal workspace.
     const int lwork = 64 * n + 4096;
-    const auto w = std::make_shared<std::vector<T>>(2 * lda);
+    const auto w = std::make_shared<Vec<T>>(2 * lda);
     const auto vs =
-        std::make_shared<std::vector<T>>(static_cast<size_t>(lda) * n);
-    const auto work = std::make_shared<std::vector<T>>(lwork);
-    const auto rwork = std::make_shared<std::vector<R>>(lda);
-    const auto bwork = std::make_shared<std::vector<int>>(lda);
+        std::make_shared<Vec<T>>(static_cast<size_t>(lda) * n);
+    const auto work = std::make_shared<Vec<T>>(lwork);
+    const auto rwork = std::make_shared<Vec<R>>(lda);
+    const auto bwork = std::make_shared<Vec<int>>(lda);
 
     Case<T> c;
     c.label = std::to_string(n);
@@ -1114,12 +1171,12 @@ void BenchOmatcopy(const Options& opt, const Libraries& libs) {
   for (const Shape& s : opt.shapes) {
     const int m = s.m, n = s.n;
     const int ldb = (trans == 'N' || trans == 'R') ? m : n;
-    const auto a = std::make_shared<std::vector<T>>(
+    const auto a = std::make_shared<Vec<T>>(
         RandomVector<T>(static_cast<size_t>(m) * n, rng));
     Case<T> c;
     c.label = std::to_string(m) + "x" + std::to_string(n);
     c.flops = static_cast<double>(m) * n;
-    c.initial_out = std::vector<T>(static_cast<size_t>(m) * n);
+    c.initial_out = Vec<T>(static_cast<size_t>(m) * n);
     c.call = [=](void* fn, T* out) {
       const char order = 'C';
       const T alpha = T(2);
@@ -1178,7 +1235,7 @@ void BenchLevel1(const Options& opt, const Libraries& libs) {
   std::mt19937 rng(42);
   for (const Shape& s : opt.shapes) {
     const int n = s.m, inc = 1;
-    const auto x = std::make_shared<std::vector<T>>(RandomVector<T>(n, rng));
+    const auto x = std::make_shared<Vec<T>>(RandomVector<T>(n, rng));
     Case<T> c;
     c.label = std::to_string(n);
     c.flops = flops_per_element * n;
@@ -1209,13 +1266,13 @@ void BenchLevel1(const Options& opt, const Libraries& libs) {
       c.call = [=](void* fn, T* out) {
         // y is rotated in place too; start from the same y in every call.
         const R cs = R(0.6), sn = R(0.8);
-        std::vector<T> y = *x;
+        Vec<T> y = *x;
         reinterpret_cast<void (*)(const int*, T*, const int*, T*, const int*,
                                   const R*, const R*)>(fn)(
             &n, out, &inc, y.data(), &inc, &cs, &sn);
       };
     } else if (routine == "dot") {
-      const auto y = std::make_shared<std::vector<T>>(RandomVector<T>(n, rng));
+      const auto y = std::make_shared<Vec<T>>(RandomVector<T>(n, rng));
       c.call = [=](void* fn, T* out) {
         if constexpr (kIsComplex<T>) {
           const Complex r = reinterpret_cast<Complex (*)(
@@ -1356,6 +1413,15 @@ int Main(int argc, char** argv) {
       opt.rounds = std::max(1, atoi(arg + 9));
     } else if (strncmp(arg, "--pin=", 6) == 0) {
       opt.pin_cpu = atoi(arg + 6);
+    } else if (strncmp(arg, "--align=", 8) == 0) {
+      const long a = atol(arg + 8);
+      if (a < 0 || (a != 0 && ((a & (a - 1)) != 0 || a < long(sizeof(void*))))) {
+        fprintf(stderr, "Bad alignment (a power of two is needed): %s\n", arg);
+        return 1;
+      }
+      opt.align = static_cast<size_t>(a);
+    } else if (strncmp(arg, "--misalign=", 11) == 0) {
+      opt.misalign = static_cast<size_t>(std::max(0, atoi(arg + 11)));
     } else if (strncmp(arg, "--band=", 7) == 0) {
       opt.band = atoi(arg + 7);
     } else if (const char* eq = strchr(arg, '=')) {
@@ -1365,6 +1431,12 @@ int Main(int argc, char** argv) {
       return 1;
     }
   }
+  if (opt.misalign != 0 && (opt.align == 0 || opt.misalign >= opt.align)) {
+    fprintf(stderr, "--misalign needs --align, and must be smaller than it\n");
+    return 1;
+  }
+  g_align = opt.align;  // before the first buffer is allocated
+  g_misalign = opt.misalign;
   if (opt.shapes.empty()) {
     for (int n : {16, 32, 64, 128, 256, 512, 1024, 2048}) {
       opt.shapes.push_back({n, n, n});

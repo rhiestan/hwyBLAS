@@ -1,0 +1,2057 @@
+compiler,group,routine,function,size,hwyBLAS,MKL,OpenBLAS,max_rel_diff
+gcc,BLAS 1,axpy,saxpy_,256,42.56,34.06,42.36,0.00e+00
+gcc,BLAS 1,axpy,saxpy_,4096,50.23,48.82,53.98,0.00e+00
+gcc,BLAS 1,axpy,saxpy_,65536,28.33,27.88,28.38,0.00e+00
+gcc,BLAS 1,axpy,saxpy_,1048576,12.96,13.14,13.01,0.00e+00
+gcc,BLAS 1,axpy,daxpy_,256,23.15,22.16,22.33,0.00e+00
+gcc,BLAS 1,axpy,daxpy_,4096,14.27,14.47,16.4,0.00e+00
+gcc,BLAS 1,axpy,daxpy_,65536,14.17,14.12,14.15,0.00e+00
+gcc,BLAS 1,axpy,daxpy_,1048576,6.25,6.26,6.27,0.00e+00
+gcc,BLAS 1,axpy,caxpy_,256,43.6,60.41,63.2,0.00e+00
+gcc,BLAS 1,axpy,caxpy_,4096,45.83,57.97,55.88,0.00e+00
+gcc,BLAS 1,axpy,caxpy_,65536,44.15,54.93,55.03,0.00e+00
+gcc,BLAS 1,axpy,caxpy_,1048576,24.32,25.01,25.42,0.00e+00
+gcc,BLAS 1,axpy,zaxpy_,256,24.53,33.91,35.28,0.00e+00
+gcc,BLAS 1,axpy,zaxpy_,4096,21.95,27.16,27.25,0.00e+00
+gcc,BLAS 1,axpy,zaxpy_,65536,18.02,19.24,19.81,0.00e+00
+gcc,BLAS 1,axpy,zaxpy_,1048576,8.37,9.67,9.23,0.00e+00
+gcc,BLAS 1,scal,sscal_,256,18.58,19.27,17.93,0.00e+00
+gcc,BLAS 1,scal,sscal_,4096,18.95,38.47,18.9,0.00e+00
+gcc,BLAS 1,scal,sscal_,65536,14.87,16.34,14.76,0.00e+00
+gcc,BLAS 1,scal,sscal_,1048576,9.94,10.05,10.14,0.00e+00
+gcc,BLAS 1,scal,dscal_,256,8.17,14.65,8.11,0.00e+00
+gcc,BLAS 1,scal,dscal_,4096,9.51,19.8,9.51,0.00e+00
+gcc,BLAS 1,scal,dscal_,65536,7.43,8.18,7.44,0.00e+00
+gcc,BLAS 1,scal,dscal_,1048576,4.95,4.96,4.99,0.00e+00
+gcc,BLAS 1,scal,cscal_,256,11.13,19.26,13.94,0.00e+00
+gcc,BLAS 1,scal,cscal_,4096,15.71,23.94,15.89,0.00e+00
+gcc,BLAS 1,scal,cscal_,65536,12.08,16.4,12.02,0.00e+00
+gcc,BLAS 1,scal,cscal_,1048576,9.84,9.92,9.8,0.00e+00
+gcc,BLAS 1,scal,zscal_,256,7.75,10.84,7.62,0.00e+00
+gcc,BLAS 1,scal,zscal_,4096,6.0,8.11,5.98,0.00e+00
+gcc,BLAS 1,scal,zscal_,65536,6.05,8.2,6.01,0.00e+00
+gcc,BLAS 1,scal,zscal_,1048576,4.8,4.88,4.64,0.00e+00
+gcc,BLAS 1,dot,sdot_,256,43.2,37.81,39.6,1.82e-07
+gcc,BLAS 1,dot,sdot_,4096,47.87,48.36,47.54,3.04e-07
+gcc,BLAS 1,dot,sdot_,65536,24.93,28.1,25.21,0.00e+00
+gcc,BLAS 1,dot,sdot_,1048576,18.44,20.36,18.35,0.00e+00
+gcc,BLAS 1,dot,ddot_,256,19.49,17.23,18.27,1.13e-16
+gcc,BLAS 1,dot,ddot_,4096,12.6,13.7,12.52,5.66e-16
+gcc,BLAS 1,dot,ddot_,65536,12.63,14.08,12.61,0.00e+00
+gcc,BLAS 1,dot,ddot_,1048576,8.72,9.7,8.81,2.18e-16
+gcc,BLAS 1,dot,cdotu_,256,41.62,56.67,56.17,9.38e-08
+gcc,BLAS 1,dot,cdotu_,4096,47.12,60.33,42.11,2.95e-07
+gcc,BLAS 1,dot,cdotu_,65536,48.36,59.63,42.57,1.42e-06
+gcc,BLAS 1,dot,cdotu_,1048576,34.44,36.78,33.27,3.02e-06
+gcc,BLAS 1,dot,zdotu_,256,23.75,29.48,30.96,4.46e-16
+gcc,BLAS 1,dot,zdotu_,4096,22.68,28.22,28.3,3.30e-16
+gcc,BLAS 1,dot,zdotu_,65536,21.91,25.84,25.78,9.63e-16
+gcc,BLAS 1,dot,zdotu_,1048576,10.56,11.76,11.74,1.51e-14
+gcc,BLAS 1,nrm2,snrm2_,256,23.46,25.15,10.6,0.00e+00
+gcc,BLAS 1,nrm2,snrm2_,4096,16.89,30.89,10.94,0.00e+00
+gcc,BLAS 1,nrm2,snrm2_,65536,15.99,30.4,11.0,0.00e+00
+gcc,BLAS 1,nrm2,snrm2_,1048576,15.96,29.89,11.05,0.00e+00
+gcc,BLAS 1,nrm2,dnrm2_,256,38.73,6.77,6.85,0.00e+00
+gcc,BLAS 1,nrm2,dnrm2_,4096,32.73,7.86,7.91,0.00e+00
+gcc,BLAS 1,nrm2,dnrm2_,65536,31.88,7.97,7.97,1.92e-16
+gcc,BLAS 1,nrm2,dnrm2_,1048576,15.48,7.98,7.94,5.77e-16
+gcc,BLAS 1,nrm2,scnrm2_,256,20.92,26.21,10.78,0.00e+00
+gcc,BLAS 1,nrm2,scnrm2_,4096,16.4,31.4,11.0,0.00e+00
+gcc,BLAS 1,nrm2,scnrm2_,65536,15.97,30.44,11.02,0.00e+00
+gcc,BLAS 1,nrm2,scnrm2_,1048576,15.96,29.49,11.03,0.00e+00
+gcc,BLAS 1,nrm2,dznrm2_,256,40.26,7.33,7.36,1.37e-16
+gcc,BLAS 1,nrm2,dznrm2_,4096,31.79,7.9,7.91,0.00e+00
+gcc,BLAS 1,nrm2,dznrm2_,65536,31.9,7.98,7.98,4.08e-16
+gcc,BLAS 1,nrm2,dznrm2_,1048576,14.59,7.69,7.59,1.36e-16
+gcc,BLAS 1,asum,sasum_,256,19.36,15.3,17.37,0.00e+00
+gcc,BLAS 1,asum,sasum_,4096,38.02,39.39,37.96,0.00e+00
+gcc,BLAS 1,asum,sasum_,65536,19.11,21.3,29.17,1.19e-07
+gcc,BLAS 1,asum,sasum_,1048576,14.85,16.9,17.56,5.96e-08
+gcc,BLAS 1,asum,dasum_,256,16.75,16.4,17.14,0.00e+00
+gcc,BLAS 1,asum,dasum_,4096,20.13,20.39,19.61,0.00e+00
+gcc,BLAS 1,asum,dasum_,65536,14.93,15.11,14.55,0.00e+00
+gcc,BLAS 1,asum,dasum_,1048576,7.42,8.24,8.55,1.11e-16
+gcc,BLAS 1,asum,scasum_,256,33.5,32.95,22.02,6.05e-08
+gcc,BLAS 1,asum,scasum_,4096,40.17,40.35,23.63,1.19e-07
+gcc,BLAS 1,asum,scasum_,65536,29.84,30.21,22.84,2.38e-07
+gcc,BLAS 1,asum,scasum_,1048576,17.07,18.51,15.32,5.96e-07
+gcc,BLAS 1,asum,dzasum_,256,18.51,17.96,11.74,1.13e-16
+gcc,BLAS 1,asum,dzasum_,4096,14.7,14.78,11.23,4.45e-16
+gcc,BLAS 1,asum,dzasum_,65536,14.88,15.11,11.43,1.44e-15
+gcc,BLAS 1,asum,dzasum_,1048576,6.86,7.48,6.71,2.22e-16
+gcc,BLAS 1,iamax,isamax_,256,8.09,1.98,8.01,0.00e+00
+gcc,BLAS 1,iamax,isamax_,4096,8.92,4.43,7.75,0.00e+00
+gcc,BLAS 1,iamax,isamax_,65536,11.41,4.83,13.66,0.00e+00
+gcc,BLAS 1,iamax,isamax_,1048576,11.28,4.84,12.95,0.00e+00
+gcc,BLAS 1,iamax,idamax_,256,4.33,1.67,4.61,0.00e+00
+gcc,BLAS 1,iamax,idamax_,4096,4.46,2.93,4.08,0.00e+00
+gcc,BLAS 1,iamax,idamax_,65536,5.93,3.08,6.9,0.00e+00
+gcc,BLAS 1,iamax,idamax_,1048576,5.57,3.08,6.61,0.00e+00
+gcc,BLAS 1,iamax,icamax_,256,7.29,6.45,4.94,0.00e+00
+gcc,BLAS 1,iamax,icamax_,4096,7.78,8.5,4.36,0.00e+00
+gcc,BLAS 1,iamax,icamax_,65536,7.75,8.67,4.32,0.00e+00
+gcc,BLAS 1,iamax,icamax_,1048576,9.73,8.63,5.78,0.00e+00
+gcc,BLAS 1,iamax,izamax_,256,3.93,5.02,4.28,0.00e+00
+gcc,BLAS 1,iamax,izamax_,4096,3.79,5.56,3.85,0.00e+00
+gcc,BLAS 1,iamax,izamax_,65536,3.88,5.64,3.85,0.00e+00
+gcc,BLAS 1,iamax,izamax_,1048576,4.57,5.13,5.28,0.00e+00
+gcc,BLAS 1,rot,srot_,256,31.93,35.33,32.36,8.76e-08
+gcc,BLAS 1,rot,srot_,4096,56.31,53.15,62.11,8.63e-08
+gcc,BLAS 1,rot,srot_,65536,28.31,28.23,30.18,8.56e-08
+gcc,BLAS 1,rot,srot_,1048576,14.97,14.8,14.85,8.53e-08
+gcc,BLAS 1,rot,drot_,256,22.2,21.87,25.11,1.63e-16
+gcc,BLAS 1,rot,drot_,4096,13.94,14.01,15.19,1.61e-16
+gcc,BLAS 1,rot,drot_,65536,14.55,14.58,14.6,1.59e-16
+gcc,BLAS 1,rot,drot_,1048576,7.05,7.09,7.16,1.59e-16
+gcc,BLAS 1,rot,csrot_,256,22.0,21.38,18.37,6.75e-08
+gcc,BLAS 1,rot,csrot_,4096,18.93,18.81,17.15,7.33e-08
+gcc,BLAS 1,rot,csrot_,65536,18.09,18.07,17.19,9.07e-08
+gcc,BLAS 1,rot,csrot_,1048576,12.54,12.78,12.58,8.73e-08
+gcc,BLAS 1,rot,zdrot_,256,16.94,16.63,12.94,1.36e-16
+gcc,BLAS 1,rot,zdrot_,4096,12.75,12.84,11.69,1.73e-16
+gcc,BLAS 1,rot,zdrot_,65536,10.29,10.6,10.23,1.69e-16
+gcc,BLAS 1,rot,zdrot_,1048576,5.28,5.43,5.22,1.63e-16
+gcc,BLAS 2,gemv,sgemv_,16 x 16,18.03,10.7,17.52,2.08e-07
+gcc,BLAS 2,gemv,sgemv_,32 x 32,33.96,26.53,36.32,1.17e-07
+gcc,BLAS 2,gemv,sgemv_,64 x 64,52.31,45.12,54.31,2.35e-07
+gcc,BLAS 2,gemv,sgemv_,128 x 128,57.96,56.75,59.93,2.65e-07
+gcc,BLAS 2,gemv,sgemv_,256 x 256,42.71,44.49,50.0,3.60e-07
+gcc,BLAS 2,gemv,sgemv_,512 x 512,39.97,43.82,48.07,9.10e-07
+gcc,BLAS 2,gemv,sgemv_,1024 x 1024,32.89,33.91,34.07,1.03e-06
+gcc,BLAS 2,gemv,sgemv_,2048 x 2048,31.88,34.56,34.6,1.83e-06
+gcc,BLAS 2,gemv,dgemv_,16 x 16,13.31,10.04,11.07,3.88e-16
+gcc,BLAS 2,gemv,dgemv_,32 x 32,21.7,19.49,19.11,4.36e-16
+gcc,BLAS 2,gemv,dgemv_,64 x 64,32.5,30.98,29.93,5.84e-16
+gcc,BLAS 2,gemv,dgemv_,128 x 128,29.76,28.39,25.81,8.24e-16
+gcc,BLAS 2,gemv,dgemv_,256 x 256,29.75,30.2,26.76,1.23e-15
+gcc,BLAS 2,gemv,dgemv_,512 x 512,24.78,24.89,22.95,1.55e-15
+gcc,BLAS 2,gemv,dgemv_,1024 x 1024,18.51,19.04,18.25,2.20e-15
+gcc,BLAS 2,gemv,dgemv_,2048 x 2048,10.71,11.47,10.0,3.28e-15
+gcc,BLAS 2,gemv,cgemv_,16 x 16,6.52,30.71,36.91,1.16e-07
+gcc,BLAS 2,gemv,cgemv_,32 x 32,11.95,47.38,61.45,1.42e-07
+gcc,BLAS 2,gemv,cgemv_,64 x 64,20.02,56.9,77.51,2.13e-07
+gcc,BLAS 2,gemv,cgemv_,128 x 128,29.09,58.76,76.96,3.16e-07
+gcc,BLAS 2,gemv,cgemv_,256 x 256,39.29,60.13,81.56,6.28e-07
+gcc,BLAS 2,gemv,cgemv_,512 x 512,44.94,56.0,79.23,8.12e-07
+gcc,BLAS 2,gemv,cgemv_,1024 x 1024,46.61,50.3,71.92,1.37e-06
+gcc,BLAS 2,gemv,cgemv_,2048 x 2048,38.18,33.51,42.98,1.35e-06
+gcc,BLAS 2,gemv,zgemv_,16 x 16,12.37,17.69,25.03,4.50e-16
+gcc,BLAS 2,gemv,zgemv_,32 x 32,18.34,22.08,35.03,3.41e-16
+gcc,BLAS 2,gemv,zgemv_,64 x 64,21.45,19.88,37.09,4.88e-16
+gcc,BLAS 2,gemv,zgemv_,128 x 128,25.5,21.17,40.57,5.64e-16
+gcc,BLAS 2,gemv,zgemv_,256 x 256,26.64,20.15,41.61,1.02e-15
+gcc,BLAS 2,gemv,zgemv_,512 x 512,24.63,18.91,35.99,1.07e-15
+gcc,BLAS 2,gemv,zgemv_,1024 x 1024,24.12,18.53,31.17,2.04e-15
+gcc,BLAS 2,gemv,zgemv_,2048 x 2048,16.29,11.89,16.74,2.75e-15
+gcc,BLAS 2,symv,ssymv_,16,11.69,13.11,7.6,1.37e-07
+gcc,BLAS 2,symv,ssymv_,32,21.63,32.49,16.83,1.70e-07
+gcc,BLAS 2,symv,ssymv_,64,33.56,54.87,29.44,2.33e-07
+gcc,BLAS 2,symv,ssymv_,128,42.78,68.31,41.52,2.36e-07
+gcc,BLAS 2,symv,ssymv_,256,47.93,57.33,49.82,2.35e-07
+gcc,BLAS 2,symv,ssymv_,512,53.28,62.13,55.01,3.52e-07
+gcc,BLAS 2,symv,ssymv_,1024,52.18,57.8,51.09,5.28e-07
+gcc,BLAS 2,symv,ssymv_,2048,51.2,56.67,51.23,7.08e-07
+gcc,BLAS 2,symv,dsymv_,16,10.97,11.46,7.38,2.55e-16
+gcc,BLAS 2,symv,dsymv_,32,16.98,22.03,14.57,2.11e-16
+gcc,BLAS 2,symv,dsymv_,64,22.73,31.26,23.69,3.25e-16
+gcc,BLAS 2,symv,dsymv_,128,22.91,30.22,26.63,4.40e-16
+gcc,BLAS 2,symv,dsymv_,256,24.96,33.26,31.15,5.47e-16
+gcc,BLAS 2,symv,dsymv_,512,25.29,33.87,33.62,8.75e-16
+gcc,BLAS 2,symv,dsymv_,1024,24.2,29.96,30.55,1.53e-15
+gcc,BLAS 2,symv,dsymv_,2048,21.88,24.82,25.91,1.10e-15
+gcc,BLAS 2,symv,chemv_,16,7.07,24.13,14.15,1.17e-07
+gcc,BLAS 2,symv,chemv_,32,13.11,37.04,23.33,1.75e-07
+gcc,BLAS 2,symv,chemv_,64,23.08,49.62,35.81,9.47e-08
+gcc,BLAS 2,symv,chemv_,128,36.09,54.59,46.05,1.26e-07
+gcc,BLAS 2,symv,chemv_,256,52.47,59.95,58.15,1.39e-07
+gcc,BLAS 2,symv,chemv_,512,66.35,61.95,65.08,1.36e-07
+gcc,BLAS 2,symv,chemv_,1024,74.61,62.02,63.09,1.90e-07
+gcc,BLAS 2,symv,chemv_,2048,76.73,61.85,56.13,1.55e-07
+gcc,BLAS 2,symv,zhemv_,16,10.0,18.67,16.65,1.54e-16
+gcc,BLAS 2,symv,zhemv_,32,16.75,23.72,20.28,5.18e-16
+gcc,BLAS 2,symv,zhemv_,64,24.15,25.95,21.52,6.79e-16
+gcc,BLAS 2,symv,zhemv_,128,31.18,27.39,21.99,9.70e-16
+gcc,BLAS 2,symv,zhemv_,256,35.25,27.23,21.55,1.43e-15
+gcc,BLAS 2,symv,zhemv_,512,39.65,27.93,21.5,1.77e-15
+gcc,BLAS 2,symv,zhemv_,1024,40.6,27.72,21.33,3.37e-15
+gcc,BLAS 2,symv,zhemv_,2048,32.85,25.21,18.55,5.51e-15
+gcc,BLAS 2,trmv,strmv_,16,2.09,4.96,2.83,1.33e-07
+gcc,BLAS 2,trmv,strmv_,32,4.45,11.45,4.04,1.22e-07
+gcc,BLAS 2,trmv,strmv_,64,9.07,19.73,7.05,2.97e-07
+gcc,BLAS 2,trmv,strmv_,128,18.29,23.59,11.39,4.82e-07
+gcc,BLAS 2,trmv,strmv_,256,30.08,31.93,18.68,7.81e-07
+gcc,BLAS 2,trmv,strmv_,512,37.66,37.58,26.91,8.29e-07
+gcc,BLAS 2,trmv,strmv_,1024,33.61,31.67,27.06,1.48e-06
+gcc,BLAS 2,trmv,strmv_,2048,32.33,30.37,29.04,2.43e-06
+gcc,BLAS 2,trmv,dtrmv_,16,2.46,4.68,2.83,1.24e-16
+gcc,BLAS 2,trmv,dtrmv_,32,5.36,11.92,4.52,3.42e-16
+gcc,BLAS 2,trmv,dtrmv_,64,10.01,19.84,6.53,6.64e-16
+gcc,BLAS 2,trmv,dtrmv_,128,15.23,18.84,9.24,7.85e-16
+gcc,BLAS 2,trmv,dtrmv_,256,17.63,19.69,12.03,1.01e-15
+gcc,BLAS 2,trmv,dtrmv_,512,18.35,20.51,14.32,2.54e-15
+gcc,BLAS 2,trmv,dtrmv_,1024,15.84,15.16,13.66,3.76e-15
+gcc,BLAS 2,trmv,dtrmv_,2048,14.41,14.23,12.8,4.42e-15
+gcc,BLAS 2,trmv,ctrmv_,16,6.96,16.49,7.56,8.60e-08
+gcc,BLAS 2,trmv,ctrmv_,32,14.66,32.76,9.3,1.74e-07
+gcc,BLAS 2,trmv,ctrmv_,64,26.69,47.38,13.57,2.21e-07
+gcc,BLAS 2,trmv,ctrmv_,128,41.02,50.37,23.07,2.82e-07
+gcc,BLAS 2,trmv,ctrmv_,256,53.17,54.23,36.28,5.28e-07
+gcc,BLAS 2,trmv,ctrmv_,512,58.61,61.54,51.19,8.35e-07
+gcc,BLAS 2,trmv,ctrmv_,1024,57.97,50.73,48.14,1.40e-06
+gcc,BLAS 2,trmv,ctrmv_,2048,48.69,41.65,47.3,1.42e-06
+gcc,BLAS 2,trmv,ztrmv_,16,6.75,13.75,7.45,2.40e-16
+gcc,BLAS 2,trmv,ztrmv_,32,12.98,23.42,9.44,4.48e-16
+gcc,BLAS 2,trmv,ztrmv_,64,20.17,23.15,13.21,6.47e-16
+gcc,BLAS 2,trmv,ztrmv_,128,25.4,23.36,19.71,8.44e-16
+gcc,BLAS 2,trmv,ztrmv_,256,29.25,26.01,27.53,1.19e-15
+gcc,BLAS 2,trmv,ztrmv_,512,30.55,23.99,29.66,1.34e-15
+gcc,BLAS 2,trmv,ztrmv_,1024,30.23,23.55,28.72,1.95e-15
+gcc,BLAS 2,trmv,ztrmv_,2048,18.46,13.0,18.09,3.95e-15
+gcc,BLAS 2,trsv,strsv_,16,2.05,2.26,2.14,9.47e-08
+gcc,BLAS 2,trsv,strsv_,32,3.96,4.59,3.6,6.16e-08
+gcc,BLAS 2,trsv,strsv_,64,7.8,8.6,6.94,5.93e-08
+gcc,BLAS 2,trsv,strsv_,128,15.18,15.39,12.6,2.07e-07
+gcc,BLAS 2,trsv,strsv_,256,24.72,21.74,19.03,7.22e-07
+gcc,BLAS 2,trsv,strsv_,512,33.25,28.83,27.11,9.51e-07
+gcc,BLAS 2,trsv,strsv_,1024,32.84,29.77,29.43,1.41e-06
+gcc,BLAS 2,trsv,strsv_,2048,31.62,30.98,30.83,2.60e-06
+gcc,BLAS 2,trsv,dtrsv_,16,1.95,2.06,1.87,1.18e-16
+gcc,BLAS 2,trsv,dtrsv_,32,3.7,4.18,3.77,1.15e-16
+gcc,BLAS 2,trsv,dtrsv_,64,7.21,7.45,7.01,1.10e-16
+gcc,BLAS 2,trsv,dtrsv_,128,11.94,11.11,10.04,6.62e-16
+gcc,BLAS 2,trsv,dtrsv_,256,15.19,14.55,12.79,1.35e-15
+gcc,BLAS 2,trsv,dtrsv_,512,15.44,16.85,14.06,1.77e-15
+gcc,BLAS 2,trsv,dtrsv_,1024,14.9,15.58,13.85,3.29e-15
+gcc,BLAS 2,trsv,dtrsv_,2048,13.94,14.41,12.81,4.41e-15
+gcc,BLAS 2,trsv,ctrsv_,16,4.08,4.4,4.82,1.45e-07
+gcc,BLAS 2,trsv,ctrsv_,32,7.8,8.87,6.22,3.19e-07
+gcc,BLAS 2,trsv,ctrsv_,64,14.12,15.62,11.28,4.70e-07
+gcc,BLAS 2,trsv,ctrsv_,128,22.41,23.63,19.01,3.95e-07
+gcc,BLAS 2,trsv,ctrsv_,256,32.46,33.8,30.47,5.43e-07
+gcc,BLAS 2,trsv,ctrsv_,512,39.48,40.56,43.45,8.89e-07
+gcc,BLAS 2,trsv,ctrsv_,1024,44.53,45.8,49.27,1.41e-06
+gcc,BLAS 2,trsv,ctrsv_,2048,45.92,41.46,48.05,2.37e-06
+gcc,BLAS 2,trsv,ztrsv_,16,5.03,4.12,4.51,3.93e-16
+gcc,BLAS 2,trsv,ztrsv_,32,9.08,8.07,7.7,3.96e-16
+gcc,BLAS 2,trsv,ztrsv_,64,14.06,12.01,12.21,8.74e-16
+gcc,BLAS 2,trsv,ztrsv_,128,18.49,14.79,17.79,5.75e-16
+gcc,BLAS 2,trsv,ztrsv_,256,22.83,17.45,24.52,1.11e-15
+gcc,BLAS 2,trsv,ztrsv_,512,22.77,17.41,28.43,2.10e-15
+gcc,BLAS 2,trsv,ztrsv_,1024,24.86,18.82,28.73,2.97e-15
+gcc,BLAS 2,trsv,ztrsv_,2048,17.94,12.76,18.37,3.32e-15
+gcc,BLAS 2,ger,sger_,16x16,15.68,7.46,3.89,5.97e-08
+gcc,BLAS 2,ger,sger_,32x32,29.42,14.76,15.39,0.00e+00
+gcc,BLAS 2,ger,sger_,64x64,32.54,10.03,24.75,0.00e+00
+gcc,BLAS 2,ger,sger_,128x128,32.83,31.12,33.53,0.00e+00
+gcc,BLAS 2,ger,sger_,256x256,32.39,32.4,33.46,0.00e+00
+gcc,BLAS 2,ger,sger_,512x512,25.92,32.22,26.98,0.00e+00
+gcc,BLAS 2,ger,sger_,1024x1024,19.06,19.78,19.79,0.00e+00
+gcc,BLAS 2,ger,sger_,2048x2048,18.99,19.44,19.3,0.00e+00
+gcc,BLAS 2,ger,dger_,16x16,13.95,7.63,7.65,0.00e+00
+gcc,BLAS 2,ger,dger_,32x32,22.94,14.76,12.4,0.00e+00
+gcc,BLAS 2,ger,dger_,64x64,18.04,18.54,14.93,0.00e+00
+gcc,BLAS 2,ger,dger_,128x128,14.04,16.54,12.22,0.00e+00
+gcc,BLAS 2,ger,dger_,256x256,12.6,16.59,12.51,0.00e+00
+gcc,BLAS 2,ger,dger_,512x512,11.34,14.15,11.61,0.00e+00
+gcc,BLAS 2,ger,dger_,1024x1024,9.33,9.87,9.95,0.00e+00
+gcc,BLAS 2,ger,dger_,2048x2048,7.72,7.05,6.64,0.00e+00
+gcc,BLAS 2,ger,cgeru_,16x16,12.22,25.22,9.29,6.26e-08
+gcc,BLAS 2,ger,cgeru_,32x32,19.95,16.64,18.16,0.00e+00
+gcc,BLAS 2,ger,cgeru_,64x64,36.68,51.47,36.41,0.00e+00
+gcc,BLAS 2,ger,cgeru_,128x128,42.82,52.66,48.53,0.00e+00
+gcc,BLAS 2,ger,cgeru_,256x256,48.71,56.85,55.06,0.00e+00
+gcc,BLAS 2,ger,cgeru_,512x512,48.09,52.95,51.99,0.00e+00
+gcc,BLAS 2,ger,cgeru_,1024x1024,35.67,39.51,38.88,0.00e+00
+gcc,BLAS 2,ger,cgeru_,2048x2048,29.1,26.78,27.48,0.00e+00
+gcc,BLAS 2,ger,zgeru_,16x16,18.11,19.51,10.72,0.00e+00
+gcc,BLAS 2,ger,zgeru_,32x32,22.25,15.17,15.2,0.00e+00
+gcc,BLAS 2,ger,zgeru_,64x64,27.95,26.78,24.65,0.00e+00
+gcc,BLAS 2,ger,zgeru_,128x128,28.36,28.88,27.81,0.00e+00
+gcc,BLAS 2,ger,zgeru_,256x256,31.13,29.23,28.97,0.00e+00
+gcc,BLAS 2,ger,zgeru_,512x512,18.2,19.87,19.43,0.00e+00
+gcc,BLAS 2,ger,zgeru_,1024x1024,17.02,18.71,18.47,0.00e+00
+gcc,BLAS 2,ger,zgeru_,2048x2048,13.14,10.65,10.48,0.00e+00
+gcc,BLAS 2,syr,ssyr_,16,2.67,5.21,2.92,0.00e+00
+gcc,BLAS 2,syr,ssyr_,32,5.41,10.87,4.14,5.96e-08
+gcc,BLAS 2,syr,ssyr_,64,10.36,19.64,7.55,0.00e+00
+gcc,BLAS 2,syr,ssyr_,128,17.1,23.08,12.65,1.86e-09
+gcc,BLAS 2,syr,ssyr_,256,22.7,23.94,16.73,2.98e-08
+gcc,BLAS 2,syr,ssyr_,512,25.88,24.98,21.08,5.96e-08
+gcc,BLAS 2,syr,ssyr_,1024,19.03,19.46,19.08,5.96e-08
+gcc,BLAS 2,syr,ssyr_,2048,17.24,17.21,17.12,5.96e-08
+gcc,BLAS 2,syr,dsyr_,16,2.52,4.19,3.04,0.00e+00
+gcc,BLAS 2,syr,dsyr_,32,4.95,7.32,5.4,0.00e+00
+gcc,BLAS 2,syr,dsyr_,64,8.85,10.32,9.19,0.00e+00
+gcc,BLAS 2,syr,dsyr_,128,12.46,12.52,10.18,3.47e-18
+gcc,BLAS 2,syr,dsyr_,256,13.79,15.61,12.16,5.55e-17
+gcc,BLAS 2,syr,dsyr_,512,13.85,14.9,12.69,5.55e-17
+gcc,BLAS 2,syr,dsyr_,1024,8.93,8.99,8.88,1.11e-16
+gcc,BLAS 2,syr,dsyr_,2048,8.13,8.82,8.56,1.11e-16
+gcc,BLAS 2,syr,cher_,16,10.25,7.22,7.58,6.27e-08
+gcc,BLAS 2,syr,cher_,32,20.12,14.59,9.86,6.02e-08
+gcc,BLAS 2,syr,cher_,64,32.83,24.45,15.36,5.97e-08
+gcc,BLAS 2,syr,cher_,128,38.5,37.13,21.51,8.46e-08
+gcc,BLAS 2,syr,cher_,256,39.89,44.33,29.51,5.96e-08
+gcc,BLAS 2,syr,cher_,512,42.39,49.5,35.34,8.44e-08
+gcc,BLAS 2,syr,cher_,1024,34.8,34.37,32.56,5.96e-08
+gcc,BLAS 2,syr,cher_,2048,31.88,32.83,30.38,9.43e-08
+gcc,BLAS 2,syr,zher_,16,8.41,8.69,7.91,1.17e-16
+gcc,BLAS 2,syr,zher_,32,15.24,15.47,10.75,1.12e-16
+gcc,BLAS 2,syr,zher_,64,19.46,21.58,14.85,1.11e-16
+gcc,BLAS 2,syr,zher_,128,17.85,24.42,17.58,1.11e-16
+gcc,BLAS 2,syr,zher_,256,20.06,26.91,21.05,1.11e-16
+gcc,BLAS 2,syr,zher_,512,20.79,22.35,19.82,1.11e-16
+gcc,BLAS 2,syr,zher_,1024,17.3,18.13,17.64,1.11e-16
+gcc,BLAS 2,syr,zher_,2048,13.45,12.07,11.19,1.57e-16
+gcc,BLAS 2,syr2,ssyr2_,16,5.7,9.78,3.16,5.97e-08
+gcc,BLAS 2,syr2,ssyr2_,32,12.05,19.59,4.34,5.96e-08
+gcc,BLAS 2,syr2,ssyr2_,64,23.5,31.72,7.81,5.96e-08
+gcc,BLAS 2,syr2,ssyr2_,128,38.25,38.14,13.62,1.19e-07
+gcc,BLAS 2,syr2,ssyr2_,256,45.3,40.86,19.41,1.19e-07
+gcc,BLAS 2,syr2,ssyr2_,512,50.55,42.68,23.46,1.19e-07
+gcc,BLAS 2,syr2,ssyr2_,1024,38.58,40.79,23.21,1.19e-07
+gcc,BLAS 2,syr2,ssyr2_,2048,34.4,34.81,23.23,1.19e-07
+gcc,BLAS 2,syr2,dsyr2_,16,5.36,9.7,3.3,1.11e-16
+gcc,BLAS 2,syr2,dsyr2_,32,11.32,16.74,5.74,1.11e-16
+gcc,BLAS 2,syr2,dsyr2_,64,20.3,22.36,9.43,1.11e-16
+gcc,BLAS 2,syr2,dsyr2_,128,18.94,19.0,11.47,2.22e-16
+gcc,BLAS 2,syr2,dsyr2_,256,23.18,26.08,13.8,2.22e-16
+gcc,BLAS 2,syr2,dsyr2_,512,24.0,28.22,14.7,2.22e-16
+gcc,BLAS 2,syr2,dsyr2_,1024,17.41,17.9,12.68,2.22e-16
+gcc,BLAS 2,syr2,dsyr2_,2048,16.29,16.66,11.18,2.22e-16
+gcc,BLAS 2,syr2,cher2_,16,5.16,21.0,7.73,8.86e-08
+gcc,BLAS 2,syr2,cher2_,32,9.82,34.53,9.74,9.52e-08
+gcc,BLAS 2,syr2,cher2_,64,18.08,50.72,15.22,9.45e-08
+gcc,BLAS 2,syr2,cher2_,128,28.28,55.95,22.35,1.20e-07
+gcc,BLAS 2,syr2,cher2_,256,41.48,61.24,31.04,1.19e-07
+gcc,BLAS 2,syr2,cher2_,512,50.49,64.66,37.82,1.74e-07
+gcc,BLAS 2,syr2,cher2_,1024,52.15,62.29,39.48,1.74e-07
+gcc,BLAS 2,syr2,cher2_,2048,54.32,56.65,36.66,1.74e-07
+gcc,BLAS 2,syr2,zher2_,16,8.28,15.89,7.8,1.70e-16
+gcc,BLAS 2,syr2,zher2_,32,14.67,23.02,10.83,1.77e-16
+gcc,BLAS 2,syr2,zher2_,64,21.2,26.19,14.93,1.76e-16
+gcc,BLAS 2,syr2,zher2_,128,27.14,25.95,19.57,2.23e-16
+gcc,BLAS 2,syr2,zher2_,256,29.13,27.14,22.67,2.22e-16
+gcc,BLAS 2,syr2,zher2_,512,29.84,27.35,23.15,2.22e-16
+gcc,BLAS 2,syr2,zher2_,1024,29.05,27.65,22.27,3.24e-16
+gcc,BLAS 2,syr2,zher2_,2048,24.95,16.38,14.71,3.24e-16
+gcc,BLAS 2,gbmv,sgbmv_,16x16,7.85,11.34,3.35,0.00e+00
+gcc,BLAS 2,gbmv,sgbmv_,32x32,15.1,24.89,12.98,0.00e+00
+gcc,BLAS 2,gbmv,sgbmv_,64x64,22.76,37.83,23.41,0.00e+00
+gcc,BLAS 2,gbmv,sgbmv_,128x128,23.36,28.33,16.24,0.00e+00
+gcc,BLAS 2,gbmv,sgbmv_,256x256,29.24,37.52,27.56,0.00e+00
+gcc,BLAS 2,gbmv,sgbmv_,512x512,31.54,35.72,23.34,0.00e+00
+gcc,BLAS 2,gbmv,sgbmv_,1024x1024,28.99,29.55,22.16,0.00e+00
+gcc,BLAS 2,gbmv,sgbmv_,2048x2048,27.57,26.63,19.41,0.00e+00
+gcc,BLAS 2,gbmv,dgbmv_,16x16,6.49,3.47,2.06,0.00e+00
+gcc,BLAS 2,gbmv,dgbmv_,32x32,11.33,15.12,10.74,0.00e+00
+gcc,BLAS 2,gbmv,dgbmv_,64x64,13.24,19.21,15.42,0.00e+00
+gcc,BLAS 2,gbmv,dgbmv_,128x128,14.33,16.21,9.34,0.00e+00
+gcc,BLAS 2,gbmv,dgbmv_,256x256,16.13,16.97,12.6,0.00e+00
+gcc,BLAS 2,gbmv,dgbmv_,512x512,16.23,15.55,12.17,0.00e+00
+gcc,BLAS 2,gbmv,dgbmv_,1024x1024,15.62,15.76,11.87,0.00e+00
+gcc,BLAS 2,gbmv,dgbmv_,2048x2048,9.66,8.83,6.97,0.00e+00
+gcc,BLAS 2,gbmv,cgbmv_,16x16,5.92,28.88,8.59,1.07e-07
+gcc,BLAS 2,gbmv,cgbmv_,32x32,11.68,43.43,20.03,2.59e-07
+gcc,BLAS 2,gbmv,cgbmv_,64x64,19.05,49.16,22.6,4.23e-07
+gcc,BLAS 2,gbmv,cgbmv_,128x128,28.71,51.75,43.37,7.11e-07
+gcc,BLAS 2,gbmv,cgbmv_,256x256,37.4,49.88,39.76,8.65e-07
+gcc,BLAS 2,gbmv,cgbmv_,512x512,44.65,51.0,41.8,1.54e-06
+gcc,BLAS 2,gbmv,cgbmv_,1024x1024,49.19,52.06,43.08,2.20e-06
+gcc,BLAS 2,gbmv,cgbmv_,2048x2048,35.53,30.33,25.94,2.87e-06
+gcc,BLAS 2,gbmv,zgbmv_,16x16,10.1,15.12,8.51,2.72e-16
+gcc,BLAS 2,gbmv,zgbmv_,32x32,14.76,20.68,16.65,4.00e-16
+gcc,BLAS 2,gbmv,zgbmv_,64x64,17.71,22.3,15.78,8.30e-16
+gcc,BLAS 2,gbmv,zgbmv_,128x128,21.78,25.99,19.78,1.14e-15
+gcc,BLAS 2,gbmv,zgbmv_,256x256,26.07,22.32,24.99,1.46e-15
+gcc,BLAS 2,gbmv,zgbmv_,512x512,26.32,21.85,22.61,2.74e-15
+gcc,BLAS 2,gbmv,zgbmv_,1024x1024,24.9,23.93,18.75,4.39e-15
+gcc,BLAS 2,gbmv,zgbmv_,2048x2048,15.93,12.88,10.86,6.01e-15
+gcc,BLAS 2,sbmv,ssbmv_,16,5.0,6.42,2.94,6.38e-08
+gcc,BLAS 2,sbmv,ssbmv_,32,9.57,11.14,4.14,6.12e-08
+gcc,BLAS 2,sbmv,ssbmv_,64,15.69,17.18,7.27,5.96e-08
+gcc,BLAS 2,sbmv,ssbmv_,128,21.47,24.06,12.69,6.07e-08
+gcc,BLAS 2,sbmv,ssbmv_,256,31.59,32.75,19.04,6.05e-08
+gcc,BLAS 2,sbmv,ssbmv_,512,39.06,29.65,22.37,5.97e-08
+gcc,BLAS 2,sbmv,ssbmv_,1024,41.96,38.22,24.12,1.19e-07
+gcc,BLAS 2,sbmv,ssbmv_,2048,45.15,40.64,25.81,5.96e-08
+gcc,BLAS 2,sbmv,dsbmv_,16,4.84,5.33,3.5,1.19e-16
+gcc,BLAS 2,sbmv,dsbmv_,32,8.05,10.27,5.81,1.14e-16
+gcc,BLAS 2,sbmv,dsbmv_,64,12.07,18.89,9.49,1.11e-16
+gcc,BLAS 2,sbmv,dsbmv_,128,13.62,21.24,12.21,1.13e-16
+gcc,BLAS 2,sbmv,dsbmv_,256,19.31,22.54,13.37,2.25e-16
+gcc,BLAS 2,sbmv,dsbmv_,512,21.96,24.32,14.93,1.11e-16
+gcc,BLAS 2,sbmv,dsbmv_,1024,22.79,23.35,14.14,2.22e-16
+gcc,BLAS 2,sbmv,dsbmv_,2048,21.65,19.24,12.87,2.22e-16
+gcc,BLAS 2,sbmv,chbmv_,16,7.97,19.92,6.59,5.50e-08
+gcc,BLAS 2,sbmv,chbmv_,32,14.53,32.51,10.06,4.47e-08
+gcc,BLAS 2,sbmv,chbmv_,64,23.93,39.48,16.0,2.74e-07
+gcc,BLAS 2,sbmv,chbmv_,128,33.39,43.4,24.3,5.40e-07
+gcc,BLAS 2,sbmv,chbmv_,256,35.03,52.34,32.0,8.02e-07
+gcc,BLAS 2,sbmv,chbmv_,512,51.13,55.39,40.58,1.22e-06
+gcc,BLAS 2,sbmv,chbmv_,1024,63.81,57.21,44.78,1.72e-06
+gcc,BLAS 2,sbmv,chbmv_,2048,70.49,48.78,41.57,2.18e-06
+gcc,BLAS 2,sbmv,zhbmv_,16,11.69,16.74,8.97,1.02e-16
+gcc,BLAS 2,sbmv,zhbmv_,32,18.66,21.46,13.3,3.43e-16
+gcc,BLAS 2,sbmv,zhbmv_,64,23.15,23.03,18.42,6.77e-16
+gcc,BLAS 2,sbmv,zhbmv_,128,23.82,23.09,21.89,1.18e-15
+gcc,BLAS 2,sbmv,zhbmv_,256,31.56,25.2,26.76,1.84e-15
+gcc,BLAS 2,sbmv,zhbmv_,512,35.85,25.49,27.97,2.69e-15
+gcc,BLAS 2,sbmv,zhbmv_,1024,39.77,26.61,27.81,3.14e-15
+gcc,BLAS 2,sbmv,zhbmv_,2048,32.45,15.44,16.9,5.92e-15
+gcc,BLAS 2,spmv,sspmv_,16,4.93,9.53,3.05,6.79e-08
+gcc,BLAS 2,spmv,sspmv_,32,9.7,16.78,4.17,6.09e-08
+gcc,BLAS 2,spmv,sspmv_,64,15.98,27.57,7.26,6.00e-08
+gcc,BLAS 2,spmv,sspmv_,128,23.63,40.11,12.75,6.05e-08
+gcc,BLAS 2,spmv,sspmv_,256,32.48,44.2,19.3,1.20e-07
+gcc,BLAS 2,spmv,sspmv_,512,40.42,48.36,25.15,1.19e-07
+gcc,BLAS 2,spmv,sspmv_,1024,44.88,48.25,27.72,1.19e-07
+gcc,BLAS 2,spmv,sspmv_,2048,47.33,49.27,28.8,1.19e-07
+gcc,BLAS 2,spmv,dspmv_,16,4.99,8.31,3.52,1.26e-16
+gcc,BLAS 2,spmv,dspmv_,32,8.32,14.82,5.81,1.13e-16
+gcc,BLAS 2,spmv,dspmv_,64,12.49,21.03,9.52,1.12e-16
+gcc,BLAS 2,spmv,dspmv_,128,13.88,23.78,12.09,1.13e-16
+gcc,BLAS 2,spmv,dspmv_,256,21.49,25.97,14.96,1.12e-16
+gcc,BLAS 2,spmv,dspmv_,512,24.96,26.48,16.54,2.23e-16
+gcc,BLAS 2,spmv,dspmv_,1024,24.72,26.02,15.94,2.22e-16
+gcc,BLAS 2,spmv,dspmv_,2048,25.64,24.23,14.94,2.22e-16
+gcc,BLAS 2,spmv,chpmv_,16,8.17,25.37,6.16,5.13e-08
+gcc,BLAS 2,spmv,chpmv_,32,14.84,37.73,9.67,7.41e-08
+gcc,BLAS 2,spmv,chpmv_,64,24.52,48.18,15.61,2.92e-07
+gcc,BLAS 2,spmv,chpmv_,128,34.81,57.32,23.98,5.69e-07
+gcc,BLAS 2,spmv,chpmv_,256,37.15,64.01,32.29,7.54e-07
+gcc,BLAS 2,spmv,chpmv_,512,54.65,68.68,39.74,1.17e-06
+gcc,BLAS 2,spmv,chpmv_,1024,67.91,67.87,44.44,1.97e-06
+gcc,BLAS 2,spmv,chpmv_,2048,78.19,68.48,45.85,2.51e-06
+gcc,BLAS 2,spmv,zhpmv_,16,11.88,20.7,8.9,9.56e-17
+gcc,BLAS 2,spmv,zhpmv_,32,18.26,25.42,13.17,2.97e-16
+gcc,BLAS 2,spmv,zhpmv_,64,23.97,28.39,17.62,8.45e-16
+gcc,BLAS 2,spmv,zhpmv_,128,26.65,29.82,21.69,1.14e-15
+gcc,BLAS 2,spmv,zhpmv_,256,34.57,31.0,24.83,1.44e-15
+gcc,BLAS 2,spmv,zhpmv_,512,39.73,31.08,26.85,2.19e-15
+gcc,BLAS 2,spmv,zhpmv_,1024,41.87,30.86,26.61,3.81e-15
+gcc,BLAS 2,spmv,zhpmv_,2048,35.35,28.09,17.7,4.61e-15
+gcc,BLAS 2,tbmv,stbmv_,16,2.29,3.24,3.0,5.31e-08
+gcc,BLAS 2,tbmv,stbmv_,32,4.68,5.28,4.16,1.28e-07
+gcc,BLAS 2,tbmv,stbmv_,64,8.59,8.73,7.17,4.18e-07
+gcc,BLAS 2,tbmv,stbmv_,128,13.25,12.79,11.06,2.99e-07
+gcc,BLAS 2,tbmv,stbmv_,256,20.78,17.38,15.37,9.09e-07
+gcc,BLAS 2,tbmv,stbmv_,512,27.5,21.11,19.57,1.08e-06
+gcc,BLAS 2,tbmv,stbmv_,1024,27.79,20.04,19.87,1.74e-06
+gcc,BLAS 2,tbmv,stbmv_,2048,30.29,20.02,19.96,2.52e-06
+gcc,BLAS 2,tbmv,dtbmv_,16,2.25,2.67,2.99,3.95e-16
+gcc,BLAS 2,tbmv,dtbmv_,32,4.27,4.57,4.66,2.38e-16
+gcc,BLAS 2,tbmv,dtbmv_,64,7.08,7.81,6.57,5.85e-16
+gcc,BLAS 2,tbmv,dtbmv_,128,9.32,11.23,8.84,5.57e-16
+gcc,BLAS 2,tbmv,dtbmv_,256,13.47,12.99,10.86,1.13e-15
+gcc,BLAS 2,tbmv,dtbmv_,512,16.1,13.27,11.75,2.02e-15
+gcc,BLAS 2,tbmv,dtbmv_,1024,15.16,11.49,10.57,3.61e-15
+gcc,BLAS 2,tbmv,dtbmv_,2048,13.93,10.2,9.73,5.15e-15
+gcc,BLAS 2,tbmv,ctbmv_,16,8.96,8.34,8.11,1.64e-07
+gcc,BLAS 2,tbmv,ctbmv_,32,16.58,15.66,9.57,1.54e-07
+gcc,BLAS 2,tbmv,ctbmv_,64,25.66,26.7,14.88,4.27e-07
+gcc,BLAS 2,tbmv,ctbmv_,128,28.7,33.57,20.64,4.27e-07
+gcc,BLAS 2,tbmv,ctbmv_,256,38.82,41.9,28.39,6.72e-07
+gcc,BLAS 2,tbmv,ctbmv_,512,46.68,44.71,33.71,1.18e-06
+gcc,BLAS 2,tbmv,ctbmv_,1024,50.49,41.82,35.76,2.37e-06
+gcc,BLAS 2,tbmv,ctbmv_,2048,46.52,35.18,31.13,3.40e-06
+gcc,BLAS 2,tbmv,ztbmv_,16,8.81,8.17,8.06,1.80e-16
+gcc,BLAS 2,tbmv,ztbmv_,32,14.56,13.3,10.63,2.19e-16
+gcc,BLAS 2,tbmv,ztbmv_,64,17.11,17.94,13.4,1.27e-15
+gcc,BLAS 2,tbmv,ztbmv_,128,19.54,21.61,17.84,1.11e-15
+gcc,BLAS 2,tbmv,ztbmv_,256,24.76,23.88,21.32,1.37e-15
+gcc,BLAS 2,tbmv,ztbmv_,512,26.81,23.22,22.01,2.59e-15
+gcc,BLAS 2,tbmv,ztbmv_,1024,28.12,22.72,22.22,3.98e-15
+gcc,BLAS 2,tbmv,ztbmv_,2048,18.13,12.67,12.27,4.54e-15
+gcc,BLAS 2,tbsv,stbsv_,16,2.02,3.46,2.28,8.68e-09
+gcc,BLAS 2,tbsv,stbsv_,32,4.35,6.8,3.69,6.29e-09
+gcc,BLAS 2,tbsv,stbsv_,64,8.93,13.28,7.0,1.16e-09
+gcc,BLAS 2,tbsv,stbsv_,128,14.41,22.94,12.06,9.42e-08
+gcc,BLAS 2,tbsv,stbsv_,256,20.94,30.4,16.52,2.46e-08
+gcc,BLAS 2,tbsv,stbsv_,512,28.01,33.77,19.69,2.26e-08
+gcc,BLAS 2,tbsv,stbsv_,1024,28.14,28.7,19.68,2.32e-08
+gcc,BLAS 2,tbsv,stbsv_,2048,30.35,30.21,20.87,2.28e-08
+gcc,BLAS 2,tbsv,dtbsv_,16,2.12,2.93,2.14,1.29e-16
+gcc,BLAS 2,tbsv,dtbsv_,32,4.36,5.88,3.93,2.34e-17
+gcc,BLAS 2,tbsv,dtbsv_,64,7.67,11.16,7.09,0.00e+00
+gcc,BLAS 2,tbsv,dtbsv_,128,10.33,15.15,9.72,4.39e-17
+gcc,BLAS 2,tbsv,dtbsv_,256,14.22,17.65,10.74,2.24e-20
+gcc,BLAS 2,tbsv,dtbsv_,512,16.72,19.82,12.02,0.00e+00
+gcc,BLAS 2,tbsv,dtbsv_,1024,15.41,15.78,10.94,8.65e-17
+gcc,BLAS 2,tbsv,dtbsv_,2048,13.73,13.61,9.92,0.00e+00
+gcc,BLAS 2,tbsv,ctbsv_,16,4.89,4.91,5.05,1.90e-07
+gcc,BLAS 2,tbsv,ctbsv_,32,9.5,9.43,6.44,2.41e-07
+gcc,BLAS 2,tbsv,ctbsv_,64,17.32,18.06,11.55,3.43e-07
+gcc,BLAS 2,tbsv,ctbsv_,128,25.19,29.2,19.05,6.01e-07
+gcc,BLAS 2,tbsv,ctbsv_,256,31.41,38.62,26.42,6.03e-07
+gcc,BLAS 2,tbsv,ctbsv_,512,40.85,45.41,33.43,1.21e-06
+gcc,BLAS 2,tbsv,ctbsv_,1024,46.44,42.57,36.26,1.72e-06
+gcc,BLAS 2,tbsv,ctbsv_,2048,45.58,36.52,32.88,2.57e-06
+gcc,BLAS 2,tbsv,ztbsv_,16,6.04,4.18,4.85,2.21e-16
+gcc,BLAS 2,tbsv,ztbsv_,32,10.43,8.06,7.99,3.23e-16
+gcc,BLAS 2,tbsv,ztbsv_,64,14.5,14.35,12.27,9.24e-16
+gcc,BLAS 2,tbsv,ztbsv_,128,16.14,20.55,16.47,9.41e-16
+gcc,BLAS 2,tbsv,ztbsv_,256,23.38,25.01,19.94,1.22e-15
+gcc,BLAS 2,tbsv,ztbsv_,512,26.02,24.11,20.41,1.57e-15
+gcc,BLAS 2,tbsv,ztbsv_,1024,27.85,24.6,21.15,2.64e-15
+gcc,BLAS 2,tbsv,ztbsv_,2048,17.86,12.97,12.55,4.01e-15
+gcc,BLAS 2,tpmv,stpmv_,16,2.31,6.47,3.1,1.13e-07
+gcc,BLAS 2,tpmv,stpmv_,32,4.72,15.18,4.22,1.64e-07
+gcc,BLAS 2,tpmv,stpmv_,64,8.78,27.48,7.21,2.98e-07
+gcc,BLAS 2,tpmv,stpmv_,128,14.08,40.45,11.44,4.23e-07
+gcc,BLAS 2,tpmv,stpmv_,256,21.49,35.1,14.99,4.82e-07
+gcc,BLAS 2,tpmv,stpmv_,512,28.19,37.8,19.81,1.45e-06
+gcc,BLAS 2,tpmv,stpmv_,1024,31.69,36.28,21.24,1.46e-06
+gcc,BLAS 2,tpmv,stpmv_,2048,32.72,33.55,21.0,3.57e-06
+gcc,BLAS 2,tpmv,dtpmv_,16,2.27,5.98,3.08,4.22e-16
+gcc,BLAS 2,tpmv,dtpmv_,32,4.32,13.6,4.68,3.06e-16
+gcc,BLAS 2,tpmv,dtpmv_,64,7.15,21.27,6.64,3.70e-16
+gcc,BLAS 2,tpmv,dtpmv_,128,9.78,19.47,7.65,9.85e-16
+gcc,BLAS 2,tpmv,dtpmv_,256,14.43,21.14,10.24,1.44e-15
+gcc,BLAS 2,tpmv,dtpmv_,512,17.71,21.05,12.01,2.16e-15
+gcc,BLAS 2,tpmv,dtpmv_,1024,16.89,17.58,11.34,2.71e-15
+gcc,BLAS 2,tpmv,dtpmv_,2048,15.88,16.01,10.87,5.38e-15
+gcc,BLAS 2,tpmv,ctpmv_,16,8.91,19.88,8.22,4.32e-08
+gcc,BLAS 2,tpmv,ctpmv_,32,16.65,35.18,9.68,1.47e-07
+gcc,BLAS 2,tpmv,ctpmv_,64,26.23,49.99,14.97,2.87e-07
+gcc,BLAS 2,tpmv,ctpmv_,128,29.05,53.5,20.44,4.59e-07
+gcc,BLAS 2,tpmv,ctpmv_,256,41.93,60.47,27.93,9.50e-07
+gcc,BLAS 2,tpmv,ctpmv_,512,49.85,62.65,34.99,2.02e-06
+gcc,BLAS 2,tpmv,ctpmv_,1024,53.0,61.95,37.05,1.94e-06
+gcc,BLAS 2,tpmv,ctpmv_,2048,53.92,58.58,37.46,2.93e-06
+gcc,BLAS 2,tpmv,ztpmv_,16,8.59,18.01,8.17,2.16e-16
+gcc,BLAS 2,tpmv,ztpmv_,32,13.91,24.98,10.71,3.48e-16
+gcc,BLAS 2,tpmv,ztpmv_,64,18.0,28.59,13.43,6.50e-16
+gcc,BLAS 2,tpmv,ztpmv_,128,18.08,27.08,17.08,9.43e-16
+gcc,BLAS 2,tpmv,ztpmv_,256,26.16,27.67,20.41,1.62e-15
+gcc,BLAS 2,tpmv,ztpmv_,512,29.18,29.02,22.4,2.36e-15
+gcc,BLAS 2,tpmv,ztpmv_,1024,29.87,27.38,22.14,4.84e-15
+gcc,BLAS 2,tpmv,ztpmv_,2048,20.16,19.42,13.48,6.49e-15
+gcc,BLAS 2,tpsv,stpsv_,16,2.03,3.49,2.29,3.49e-08
+gcc,BLAS 2,tpsv,stpsv_,32,4.37,6.52,3.7,6.30e-08
+gcc,BLAS 2,tpsv,stpsv_,64,9.01,12.81,7.01,1.34e-08
+gcc,BLAS 2,tpsv,stpsv_,128,15.37,24.92,12.48,2.59e-08
+gcc,BLAS 2,tpsv,stpsv_,256,21.61,33.43,16.98,4.82e-08
+gcc,BLAS 2,tpsv,stpsv_,512,28.86,38.99,21.4,2.32e-08
+gcc,BLAS 2,tpsv,stpsv_,1024,31.55,37.66,22.55,2.27e-08
+gcc,BLAS 2,tpsv,stpsv_,2048,32.94,35.54,23.35,9.04e-08
+gcc,BLAS 2,tpsv,dtpsv_,16,2.13,2.89,2.14,4.06e-18
+gcc,BLAS 2,tpsv,dtpsv_,32,4.36,5.63,3.92,0.00e+00
+gcc,BLAS 2,tpsv,dtpsv_,64,7.79,10.96,7.13,2.50e-17
+gcc,BLAS 2,tpsv,dtpsv_,128,9.74,17.34,9.07,2.41e-17
+gcc,BLAS 2,tpsv,dtpsv_,256,14.42,20.14,12.05,1.12e-17
+gcc,BLAS 2,tpsv,dtpsv_,512,17.26,22.04,12.73,1.08e-17
+gcc,BLAS 2,tpsv,dtpsv_,1024,16.91,18.65,12.4,8.45e-17
+gcc,BLAS 2,tpsv,dtpsv_,2048,16.16,16.86,11.82,4.21e-17
+gcc,BLAS 2,tpsv,ctpsv_,16,4.95,5.43,5.2,9.07e-08
+gcc,BLAS 2,tpsv,ctpsv_,32,9.56,10.5,6.43,1.14e-07
+gcc,BLAS 2,tpsv,ctpsv_,64,17.5,19.99,11.55,2.91e-07
+gcc,BLAS 2,tpsv,ctpsv_,128,25.88,32.09,19.48,3.92e-07
+gcc,BLAS 2,tpsv,ctpsv_,256,31.87,43.89,28.92,8.48e-07
+gcc,BLAS 2,tpsv,ctpsv_,512,41.07,53.9,35.76,1.15e-06
+gcc,BLAS 2,tpsv,ctpsv_,1024,48.28,61.47,40.78,1.57e-06
+gcc,BLAS 2,tpsv,ctpsv_,2048,51.64,61.48,41.91,2.83e-06
+gcc,BLAS 2,tpsv,ztpsv_,16,6.11,4.63,4.84,1.83e-16
+gcc,BLAS 2,tpsv,ztpsv_,32,10.73,8.57,7.95,4.26e-16
+gcc,BLAS 2,tpsv,ztpsv_,64,15.02,13.79,12.53,6.17e-16
+gcc,BLAS 2,tpsv,ztpsv_,128,17.93,18.58,17.29,9.63e-16
+gcc,BLAS 2,tpsv,ztpsv_,256,23.31,22.49,20.8,1.61e-15
+gcc,BLAS 2,tpsv,ztpsv_,512,27.59,26.4,23.16,1.76e-15
+gcc,BLAS 2,tpsv,ztpsv_,1024,29.27,28.03,23.78,3.16e-15
+gcc,BLAS 2,tpsv,ztpsv_,2048,20.04,19.99,15.07,5.19e-15
+gcc,BLAS 2,spr,sspr_,16,2.13,5.46,3.13,3.78e-10
+gcc,BLAS 2,spr,sspr_,32,4.38,10.81,4.29,7.46e-10
+gcc,BLAS 2,spr,sspr_,64,8.45,18.85,7.65,3.74e-10
+gcc,BLAS 2,spr,sspr_,128,15.03,25.64,13.51,1.86e-10
+gcc,BLAS 2,spr,sspr_,256,18.39,23.97,18.23,1.86e-10
+gcc,BLAS 2,spr,sspr_,512,22.26,25.04,21.81,9.31e-11
+gcc,BLAS 2,spr,sspr_,1024,22.67,22.38,21.81,4.66e-11
+gcc,BLAS 2,spr,sspr_,2048,18.81,19.35,19.48,4.66e-11
+gcc,BLAS 2,spr,dspr_,16,2.37,5.87,3.27,7.05e-19
+gcc,BLAS 2,spr,dspr_,32,4.65,9.37,5.57,1.39e-18
+gcc,BLAS 2,spr,dspr_,64,8.24,12.19,9.24,6.96e-19
+gcc,BLAS 2,spr,dspr_,128,10.26,13.09,11.12,3.47e-19
+gcc,BLAS 2,spr,dspr_,256,12.14,12.83,12.65,3.47e-19
+gcc,BLAS 2,spr,dspr_,512,13.36,13.34,13.28,1.74e-19
+gcc,BLAS 2,spr,dspr_,1024,9.58,9.63,9.92,8.67e-20
+gcc,BLAS 2,spr,dspr_,2048,9.21,9.28,9.56,8.67e-20
+gcc,BLAS 2,spr,chpr_,16,8.37,5.68,8.16,2.14e-09
+gcc,BLAS 2,spr,chpr_,32,15.43,10.92,10.12,1.53e-09
+gcc,BLAS 2,spr,chpr_,64,26.51,19.57,15.3,9.54e-08
+gcc,BLAS 2,spr,chpr_,128,34.11,32.0,22.43,9.54e-08
+gcc,BLAS 2,spr,chpr_,256,41.7,42.81,30.45,9.58e-08
+gcc,BLAS 2,spr,chpr_,512,46.35,50.29,36.9,9.54e-08
+gcc,BLAS 2,spr,chpr_,1024,37.26,39.29,36.53,9.54e-08
+gcc,BLAS 2,spr,chpr_,2048,37.01,37.29,36.65,9.53e-08
+gcc,BLAS 2,spr,zhpr_,16,7.81,7.19,8.39,3.98e-18
+gcc,BLAS 2,spr,zhpr_,32,13.44,13.56,10.96,1.82e-16
+gcc,BLAS 2,spr,zhpr_,64,20.28,21.18,15.38,1.78e-16
+gcc,BLAS 2,spr,zhpr_,128,22.37,25.2,18.63,1.78e-16
+gcc,BLAS 2,spr,zhpr_,256,25.21,27.44,21.61,1.79e-16
+gcc,BLAS 2,spr,zhpr_,512,24.03,25.67,21.72,1.78e-16
+gcc,BLAS 2,spr,zhpr_,1024,18.9,19.56,19.22,1.78e-16
+gcc,BLAS 2,spr,zhpr_,2048,15.26,13.65,13.23,1.78e-16
+gcc,BLAS 2,spr2,sspr2_,16,3.66,8.65,3.37,9.68e-08
+gcc,BLAS 2,spr2,sspr2_,32,7.43,18.06,4.49,9.55e-08
+gcc,BLAS 2,spr2,sspr2_,64,14.21,29.49,7.98,9.57e-08
+gcc,BLAS 2,spr2,sspr2_,128,23.7,38.86,13.75,9.55e-08
+gcc,BLAS 2,spr2,sspr2_,256,31.98,39.5,19.57,9.55e-08
+gcc,BLAS 2,spr2,sspr2_,512,39.83,42.78,23.76,9.54e-08
+gcc,BLAS 2,spr2,sspr2_,1024,43.33,42.01,25.2,9.54e-08
+gcc,BLAS 2,spr2,sspr2_,2048,36.55,36.54,25.06,9.54e-08
+gcc,BLAS 2,spr2,dspr2_,16,3.76,8.45,3.53,1.80e-16
+gcc,BLAS 2,spr2,dspr2_,32,7.09,15.36,5.94,1.78e-16
+gcc,BLAS 2,spr2,dspr2_,64,12.06,20.2,9.59,1.78e-16
+gcc,BLAS 2,spr2,dspr2_,128,16.28,19.99,12.05,1.78e-16
+gcc,BLAS 2,spr2,dspr2_,256,20.27,21.28,13.89,1.78e-16
+gcc,BLAS 2,spr2,dspr2_,512,23.24,22.15,14.64,1.78e-16
+gcc,BLAS 2,spr2,dspr2_,1024,18.4,19.02,13.45,1.78e-16
+gcc,BLAS 2,spr2,dspr2_,2048,18.29,18.5,12.39,1.78e-16
+gcc,BLAS 2,spr2,chpr2_,16,5.05,22.55,8.23,9.67e-08
+gcc,BLAS 2,spr2,chpr2_,32,9.4,35.04,10.02,9.76e-08
+gcc,BLAS 2,spr2,chpr2_,64,16.92,48.15,15.46,1.91e-07
+gcc,BLAS 2,spr2,chpr2_,128,28.09,54.15,23.2,1.91e-07
+gcc,BLAS 2,spr2,chpr2_,256,42.35,59.05,31.85,1.92e-07
+gcc,BLAS 2,spr2,chpr2_,512,57.41,61.86,39.26,1.91e-07
+gcc,BLAS 2,spr2,chpr2_,1024,61.49,62.38,41.84,1.91e-07
+gcc,BLAS 2,spr2,chpr2_,2048,64.82,61.07,41.61,1.91e-07
+gcc,BLAS 2,spr2,zhpr2_,16,8.07,16.81,8.25,1.80e-16
+gcc,BLAS 2,spr2,zhpr2_,32,13.87,21.95,10.7,3.64e-16
+gcc,BLAS 2,spr2,zhpr2_,64,21.71,25.79,15.36,1.78e-16
+gcc,BLAS 2,spr2,zhpr2_,128,29.21,26.9,19.63,3.55e-16
+gcc,BLAS 2,spr2,zhpr2_,256,36.01,27.79,23.03,3.57e-16
+gcc,BLAS 2,spr2,zhpr2_,512,39.09,28.49,24.59,3.55e-16
+gcc,BLAS 2,spr2,zhpr2_,1024,35.42,28.76,23.06,3.55e-16
+gcc,BLAS 2,spr2,zhpr2_,2048,29.66,18.92,16.78,3.55e-16
+gcc,BLAS 3,gemm,sgemm_,16 x 16 x 16,69.41,64.62,31.66,1.22e-07
+gcc,BLAS 3,gemm,sgemm_,32 x 32 x 32,96.63,103.62,57.28,2.46e-07
+gcc,BLAS 3,gemm,sgemm_,64 x 64 x 64,111.57,119.14,79.6,2.02e-07
+gcc,BLAS 3,gemm,sgemm_,128 x 128 x 128,114.06,110.93,94.17,3.02e-07
+gcc,BLAS 3,gemm,sgemm_,256 x 256 x 256,121.46,117.7,109.2,3.90e-07
+gcc,BLAS 3,gemm,sgemm_,512 x 512 x 512,119.07,119.7,116.36,6.93e-07
+gcc,BLAS 3,gemm,sgemm_,1024 x 1024 x 1024,121.51,121.26,120.85,5.88e-07
+gcc,BLAS 3,gemm,sgemm_,2048 x 2048 x 2048,120.54,121.77,121.93,6.09e-07
+gcc,BLAS 3,gemm,dgemm_,16 x 16 x 16,38.89,41.16,26.52,0.00e+00
+gcc,BLAS 3,gemm,dgemm_,32 x 32 x 32,49.23,54.5,38.7,1.53e-16
+gcc,BLAS 3,gemm,dgemm_,64 x 64 x 64,54.04,58.71,42.63,0.00e+00
+gcc,BLAS 3,gemm,dgemm_,128 x 128 x 128,57.92,56.19,50.92,0.00e+00
+gcc,BLAS 3,gemm,dgemm_,256 x 256 x 256,60.77,58.61,55.89,7.26e-16
+gcc,BLAS 3,gemm,dgemm_,512 x 512 x 512,59.64,59.26,58.27,8.94e-16
+gcc,BLAS 3,gemm,dgemm_,1024 x 1024 x 1024,60.0,60.33,58.58,7.74e-16
+gcc,BLAS 3,gemm,dgemm_,2048 x 2048 x 2048,58.48,60.51,58.65,7.31e-16
+gcc,BLAS 3,gemm,cgemm_,16 x 16 x 16,82.04,67.44,49.24,1.95e-07
+gcc,BLAS 3,gemm,cgemm_,32 x 32 x 32,105.3,101.15,75.38,2.64e-07
+gcc,BLAS 3,gemm,cgemm_,64 x 64 x 64,110.97,109.6,90.55,3.95e-07
+gcc,BLAS 3,gemm,cgemm_,128 x 128 x 128,119.05,118.31,106.43,6.00e-07
+gcc,BLAS 3,gemm,cgemm_,256 x 256 x 256,122.02,120.77,115.21,1.04e-06
+gcc,BLAS 3,gemm,cgemm_,512 x 512 x 512,121.86,121.64,119.83,6.73e-07
+gcc,BLAS 3,gemm,cgemm_,1024 x 1024 x 1024,123.05,123.88,121.99,6.77e-07
+gcc,BLAS 3,gemm,cgemm_,2048 x 2048 x 2048,120.66,123.8,122.43,6.65e-07
+gcc,BLAS 3,gemm,zgemm_,16 x 16 x 16,42.09,39.8,32.98,3.38e-16
+gcc,BLAS 3,gemm,zgemm_,32 x 32 x 32,50.75,48.31,43.46,4.16e-16
+gcc,BLAS 3,gemm,zgemm_,64 x 64 x 64,54.72,54.8,49.77,1.19e-15
+gcc,BLAS 3,gemm,zgemm_,128 x 128 x 128,58.97,58.82,56.14,1.22e-15
+gcc,BLAS 3,gemm,zgemm_,256 x 256 x 256,60.11,59.76,58.48,9.29e-16
+gcc,BLAS 3,gemm,zgemm_,512 x 512 x 512,60.82,61.13,60.46,1.13e-15
+gcc,BLAS 3,gemm,zgemm_,1024 x 1024 x 1024,60.97,61.82,61.25,1.13e-15
+gcc,BLAS 3,gemm,zgemm_,2048 x 2048 x 2048,59.81,61.83,61.35,1.03e-15
+gcc,BLAS 3,symm,ssymm_,16 x 16,14.17,26.19,35.96,1.11e-07
+gcc,BLAS 3,symm,ssymm_,32 x 32,25.6,59.74,62.06,2.14e-07
+gcc,BLAS 3,symm,ssymm_,64 x 64,43.33,88.94,85.02,5.92e-07
+gcc,BLAS 3,symm,ssymm_,128 x 128,64.54,107.02,100.48,5.60e-07
+gcc,BLAS 3,symm,ssymm_,256 x 256,86.03,116.39,112.86,6.65e-07
+gcc,BLAS 3,symm,ssymm_,512 x 512,105.83,119.44,118.4,1.48e-06
+gcc,BLAS 3,symm,ssymm_,1024 x 1024,116.88,120.4,121.05,1.73e-06
+gcc,BLAS 3,symm,ssymm_,2048 x 2048,120.0,122.33,122.69,1.97e-06
+gcc,BLAS 3,symm,dsymm_,16 x 16,11.81,19.41,25.37,1.03e-16
+gcc,BLAS 3,symm,dsymm_,32 x 32,20.34,38.86,36.39,0.00e+00
+gcc,BLAS 3,symm,dsymm_,64 x 64,31.55,47.56,44.22,2.01e-16
+gcc,BLAS 3,symm,dsymm_,128 x 128,42.16,55.21,52.0,0.00e+00
+gcc,BLAS 3,symm,dsymm_,256 x 256,50.71,58.35,56.36,2.06e-16
+gcc,BLAS 3,symm,dsymm_,512 x 512,56.75,58.96,57.64,2.55e-15
+gcc,BLAS 3,symm,dsymm_,1024 x 1024,59.43,60.28,58.98,2.58e-15
+gcc,BLAS 3,symm,dsymm_,2048 x 2048,58.3,60.47,58.62,2.91e-15
+gcc,BLAS 3,symm,chemm_,16 x 16,18.64,54.29,50.86,2.21e-07
+gcc,BLAS 3,symm,chemm_,32 x 32,33.05,92.19,76.8,3.25e-07
+gcc,BLAS 3,symm,chemm_,64 x 64,51.39,106.09,94.84,5.56e-07
+gcc,BLAS 3,symm,chemm_,128 x 128,73.74,115.67,109.07,7.97e-07
+gcc,BLAS 3,symm,chemm_,256 x 256,93.04,120.65,116.86,1.18e-06
+gcc,BLAS 3,symm,chemm_,512 x 512,112.73,121.47,120.54,1.85e-06
+gcc,BLAS 3,symm,chemm_,1024 x 1024,120.0,123.0,122.32,1.48e-06
+gcc,BLAS 3,symm,chemm_,2048 x 2048,119.27,123.75,122.85,1.66e-06
+gcc,BLAS 3,symm,zhemm_,16 x 16,26.17,35.52,34.46,4.25e-16
+gcc,BLAS 3,symm,zhemm_,32 x 32,39.45,47.07,45.73,6.96e-16
+gcc,BLAS 3,symm,zhemm_,64 x 64,49.26,54.21,52.27,1.19e-15
+gcc,BLAS 3,symm,zhemm_,128 x 128,56.07,58.63,57.62,1.76e-15
+gcc,BLAS 3,symm,zhemm_,256 x 256,59.11,60.04,59.22,2.35e-15
+gcc,BLAS 3,symm,zhemm_,512 x 512,60.43,61.08,60.85,2.18e-15
+gcc,BLAS 3,symm,zhemm_,1024 x 1024,61.08,61.9,61.33,2.66e-15
+gcc,BLAS 3,symm,zhemm_,2048 x 2048,59.53,61.83,61.3,2.62e-15
+gcc,BLAS 3,syrk,ssyrk_,16 x 16,12.45,14.34,13.54,0.00e+00
+gcc,BLAS 3,syrk,ssyrk_,32 x 32,30.38,35.46,31.02,1.38e-07
+gcc,BLAS 3,syrk,ssyrk_,64 x 64,57.89,62.91,50.84,0.00e+00
+gcc,BLAS 3,syrk,ssyrk_,128 x 128,82.25,82.77,71.95,3.13e-07
+gcc,BLAS 3,syrk,ssyrk_,256 x 256,101.89,100.32,90.22,0.00e+00
+gcc,BLAS 3,syrk,ssyrk_,512 x 512,110.64,110.16,101.51,5.59e-07
+gcc,BLAS 3,syrk,ssyrk_,1024 x 1024,115.96,114.78,110.93,5.73e-07
+gcc,BLAS 3,syrk,ssyrk_,2048 x 2048,117.86,118.76,116.72,5.00e-07
+gcc,BLAS 3,syrk,dsyrk_,16 x 16,13.11,11.09,11.88,2.32e-16
+gcc,BLAS 3,syrk,dsyrk_,32 x 32,26.34,26.7,22.7,0.00e+00
+gcc,BLAS 3,syrk,dsyrk_,64 x 64,36.9,36.31,28.79,5.44e-16
+gcc,BLAS 3,syrk,dsyrk_,128 x 128,46.74,45.92,37.07,0.00e+00
+gcc,BLAS 3,syrk,dsyrk_,256 x 256,54.32,53.03,44.19,1.01e-15
+gcc,BLAS 3,syrk,dsyrk_,512 x 512,55.97,55.39,47.91,8.92e-16
+gcc,BLAS 3,syrk,dsyrk_,1024 x 1024,58.69,58.7,53.48,7.63e-16
+gcc,BLAS 3,syrk,dsyrk_,2048 x 2048,57.79,59.15,56.19,7.76e-16
+gcc,BLAS 3,syrk,csyrk_,16 x 16,33.25,30.12,27.86,1.99e-07
+gcc,BLAS 3,syrk,csyrk_,32 x 32,63.79,62.41,52.83,3.71e-07
+gcc,BLAS 3,syrk,csyrk_,64 x 64,83.36,83.52,70.62,7.53e-07
+gcc,BLAS 3,syrk,csyrk_,128 x 128,101.05,98.95,86.18,1.24e-06
+gcc,BLAS 3,syrk,csyrk_,256 x 256,112.99,111.54,99.07,2.19e-06
+gcc,BLAS 3,syrk,csyrk_,512 x 512,116.78,116.29,110.03,2.67e-06
+gcc,BLAS 3,syrk,csyrk_,1024 x 1024,120.26,120.89,117.28,2.85e-06
+gcc,BLAS 3,syrk,csyrk_,2048 x 2048,118.89,121.83,120.17,2.71e-06
+gcc,BLAS 3,syrk,zsyrk_,16 x 16,24.49,23.26,22.31,4.07e-16
+gcc,BLAS 3,syrk,zsyrk_,32 x 32,35.76,37.35,30.09,9.04e-16
+gcc,BLAS 3,syrk,zsyrk_,64 x 64,45.66,46.42,38.24,1.23e-15
+gcc,BLAS 3,syrk,zsyrk_,128 x 128,53.68,54.03,44.0,2.40e-15
+gcc,BLAS 3,syrk,zsyrk_,256 x 256,57.03,56.46,51.55,4.93e-15
+gcc,BLAS 3,syrk,zsyrk_,512 x 512,59.17,59.52,55.99,4.67e-15
+gcc,BLAS 3,syrk,zsyrk_,1024 x 1024,60.18,60.88,59.08,4.90e-15
+gcc,BLAS 3,syrk,zsyrk_,2048 x 2048,58.71,60.82,60.29,5.66e-15
+gcc,BLAS 3,syr2k,ssyr2k_,16 x 16,12.5,39.59,18.74,1.11e-07
+gcc,BLAS 3,syr2k,ssyr2k_,32 x 32,30.23,76.52,38.78,8.86e-08
+gcc,BLAS 3,syr2k,ssyr2k_,64 x 64,56.15,100.52,56.35,6.84e-08
+gcc,BLAS 3,syr2k,ssyr2k_,128 x 128,80.93,105.11,74.01,2.29e-07
+gcc,BLAS 3,syr2k,ssyr2k_,256 x 256,101.57,101.09,89.72,5.43e-08
+gcc,BLAS 3,syr2k,ssyr2k_,512 x 512,109.17,108.96,100.88,5.51e-07
+gcc,BLAS 3,syr2k,ssyr2k_,1024 x 1024,115.0,114.59,110.97,4.72e-07
+gcc,BLAS 3,syr2k,ssyr2k_,2048 x 2048,117.86,118.89,117.49,5.01e-07
+gcc,BLAS 3,syr2k,dsyr2k_,16 x 16,12.99,28.96,16.11,2.07e-16
+gcc,BLAS 3,syr2k,dsyr2k_,32 x 32,25.98,45.61,27.68,1.65e-16
+gcc,BLAS 3,syr2k,dsyr2k_,64 x 64,36.6,54.09,32.33,1.27e-16
+gcc,BLAS 3,syr2k,dsyr2k_,128 x 128,46.96,55.2,39.48,1.70e-16
+gcc,BLAS 3,syr2k,dsyr2k_,256 x 256,54.0,52.96,45.54,7.08e-16
+gcc,BLAS 3,syr2k,dsyr2k_,512 x 512,55.86,55.43,48.86,9.16e-16
+gcc,BLAS 3,syr2k,dsyr2k_,1024 x 1024,58.44,58.78,53.84,7.03e-16
+gcc,BLAS 3,syr2k,dsyr2k_,2048 x 2048,57.0,58.43,56.29,7.93e-16
+gcc,BLAS 3,syr2k,cher2k_,16 x 16,31.28,56.64,40.22,9.62e-08
+gcc,BLAS 3,syr2k,cher2k_,32 x 32,59.54,88.85,66.99,2.00e-07
+gcc,BLAS 3,syr2k,cher2k_,64 x 64,81.02,106.5,79.77,4.79e-07
+gcc,BLAS 3,syr2k,cher2k_,128 x 128,99.21,114.19,91.47,5.77e-07
+gcc,BLAS 3,syr2k,cher2k_,256 x 256,110.54,111.02,101.99,6.55e-07
+gcc,BLAS 3,syr2k,cher2k_,512 x 512,115.7,116.1,111.91,6.56e-07
+gcc,BLAS 3,syr2k,cher2k_,1024 x 1024,119.43,120.68,117.79,5.79e-07
+gcc,BLAS 3,syr2k,cher2k_,2048 x 2048,118.35,121.33,120.48,5.09e-07
+gcc,BLAS 3,syr2k,zher2k_,16 x 16,23.68,37.49,28.13,2.62e-16
+gcc,BLAS 3,syr2k,zher2k_,32 x 32,34.55,47.63,34.01,3.91e-16
+gcc,BLAS 3,syr2k,zher2k_,64 x 64,45.2,54.63,41.15,7.09e-16
+gcc,BLAS 3,syr2k,zher2k_,128 x 128,53.52,58.58,45.65,1.02e-15
+gcc,BLAS 3,syr2k,zher2k_,256 x 256,56.47,56.23,52.5,1.09e-15
+gcc,BLAS 3,syr2k,zher2k_,512 x 512,59.0,59.56,56.46,1.03e-15
+gcc,BLAS 3,syr2k,zher2k_,1024 x 1024,59.16,60.08,58.97,1.24e-15
+gcc,BLAS 3,syr2k,zher2k_,2048 x 2048,58.43,60.82,60.42,8.55e-16
+gcc,BLAS 3,gemmt,sgemmt_,16 x 16,12.07,13.17,9.61,1.22e-07
+gcc,BLAS 3,gemmt,sgemmt_,32 x 32,29.66,33.72,21.54,2.46e-07
+gcc,BLAS 3,gemmt,sgemmt_,64 x 64,54.65,59.36,35.3,2.69e-07
+gcc,BLAS 3,gemmt,sgemmt_,128 x 128,81.49,84.45,33.39,4.03e-07
+gcc,BLAS 3,gemmt,sgemmt_,256 x 256,101.49,101.93,38.76,4.68e-07
+gcc,BLAS 3,gemmt,sgemmt_,512 x 512,109.7,110.48,42.63,7.16e-07
+gcc,BLAS 3,gemmt,sgemmt_,1024 x 1024,115.22,114.3,28.85,6.92e-07
+gcc,BLAS 3,gemmt,sgemmt_,2048 x 2048,118.12,118.74,30.43,1.52e-06
+gcc,BLAS 3,gemmt,dgemmt_,16 x 16,12.87,10.3,8.31,2.26e-16
+gcc,BLAS 3,gemmt,dgemmt_,32 x 32,25.91,25.32,15.43,3.06e-16
+gcc,BLAS 3,gemmt,dgemmt_,64 x 64,36.01,37.52,20.25,5.01e-16
+gcc,BLAS 3,gemmt,dgemmt_,128 x 128,47.11,47.96,16.93,6.98e-16
+gcc,BLAS 3,gemmt,dgemmt_,256 x 256,53.65,53.66,17.76,1.16e-15
+gcc,BLAS 3,gemmt,dgemmt_,512 x 512,55.81,55.72,16.16,1.13e-15
+gcc,BLAS 3,gemmt,dgemmt_,1024 x 1024,57.8,58.35,14.32,1.29e-15
+gcc,BLAS 3,gemmt,dgemmt_,2048 x 2048,57.36,58.98,10.82,2.08e-15
+gcc,BLAS 3,gemmt,cgemmt_,16 x 16,31.64,28.53,21.07,1.15e-07
+gcc,BLAS 3,gemmt,cgemmt_,32 x 32,60.91,60.99,38.28,2.15e-07
+gcc,BLAS 3,gemmt,cgemmt_,64 x 64,80.45,84.85,56.13,2.64e-07
+gcc,BLAS 3,gemmt,cgemmt_,128 x 128,100.11,101.81,61.37,3.35e-07
+gcc,BLAS 3,gemmt,cgemmt_,256 x 256,111.84,112.43,71.27,5.68e-07
+gcc,BLAS 3,gemmt,cgemmt_,512 x 512,116.69,116.36,70.24,6.34e-07
+gcc,BLAS 3,gemmt,cgemmt_,1024 x 1024,119.71,120.33,60.03,8.71e-07
+gcc,BLAS 3,gemmt,cgemmt_,2048 x 2048,118.47,121.74,45.0,1.24e-06
+gcc,BLAS 3,gemmt,zgemmt_,16 x 16,23.95,22.83,17.79,1.91e-16
+gcc,BLAS 3,gemmt,zgemmt_,32 x 32,33.9,36.63,27.96,3.97e-16
+gcc,BLAS 3,gemmt,zgemmt_,64 x 64,45.36,46.92,31.99,6.56e-16
+gcc,BLAS 3,gemmt,zgemmt_,128 x 128,53.41,54.46,37.21,6.24e-16
+gcc,BLAS 3,gemmt,zgemmt_,256 x 256,56.66,56.82,39.87,1.04e-15
+gcc,BLAS 3,gemmt,zgemmt_,512 x 512,58.92,59.53,33.55,1.25e-15
+gcc,BLAS 3,gemmt,zgemmt_,1024 x 1024,59.75,60.72,30.27,1.46e-15
+gcc,BLAS 3,gemmt,zgemmt_,2048 x 2048,58.59,60.96,16.94,2.74e-15
+gcc,BLAS 3,trmm,strmm_,16 x 16,7.8,14.47,22.68,0.00e+00
+gcc,BLAS 3,trmm,strmm_,32 x 32,15.23,32.29,44.84,5.46e-08
+gcc,BLAS 3,trmm,strmm_,64 x 64,27.49,54.19,63.64,0.00e+00
+gcc,BLAS 3,trmm,strmm_,128 x 128,44.38,75.07,80.65,1.14e-07
+gcc,BLAS 3,trmm,strmm_,256 x 256,66.22,93.92,99.66,0.00e+00
+gcc,BLAS 3,trmm,strmm_,512 x 512,88.69,105.19,108.58,1.15e-07
+gcc,BLAS 3,trmm,strmm_,1024 x 1024,106.19,111.03,115.82,2.32e-07
+gcc,BLAS 3,trmm,strmm_,2048 x 2048,112.33,116.12,118.94,3.50e-07
+gcc,BLAS 3,trmm,dtrmm_,16 x 16,6.85,14.13,16.44,1.11e-16
+gcc,BLAS 3,trmm,dtrmm_,32 x 32,12.93,31.45,29.39,0.00e+00
+gcc,BLAS 3,trmm,dtrmm_,64 x 64,21.09,39.6,32.62,2.04e-16
+gcc,BLAS 3,trmm,dtrmm_,128 x 128,31.59,47.88,40.33,0.00e+00
+gcc,BLAS 3,trmm,dtrmm_,256 x 256,41.91,53.92,45.2,1.05e-16
+gcc,BLAS 3,trmm,dtrmm_,512 x 512,48.72,54.9,49.83,4.27e-16
+gcc,BLAS 3,trmm,dtrmm_,1024 x 1024,53.95,58.2,54.65,4.31e-16
+gcc,BLAS 3,trmm,dtrmm_,2048 x 2048,55.29,59.08,56.61,6.51e-16
+gcc,BLAS 3,trmm,ctrmm_,16 x 16,9.75,26.77,34.66,7.88e-08
+gcc,BLAS 3,trmm,ctrmm_,32 x 32,18.56,52.45,55.62,0.00e+00
+gcc,BLAS 3,trmm,ctrmm_,64 x 64,31.59,74.28,69.58,8.34e-08
+gcc,BLAS 3,trmm,ctrmm_,128 x 128,50.24,93.32,84.41,0.00e+00
+gcc,BLAS 3,trmm,ctrmm_,256 x 256,71.37,106.39,94.26,9.17e-08
+gcc,BLAS 3,trmm,ctrmm_,512 x 512,98.07,111.79,105.15,1.70e-07
+gcc,BLAS 3,trmm,ctrmm_,1024 x 1024,112.38,118.23,114.01,1.71e-07
+gcc,BLAS 3,trmm,ctrmm_,2048 x 2048,114.82,120.78,118.34,2.63e-07
+gcc,BLAS 3,trmm,ztrmm_,16 x 16,15.25,25.48,23.38,0.00e+00
+gcc,BLAS 3,trmm,ztrmm_,32 x 32,26.26,36.06,30.63,1.52e-16
+gcc,BLAS 3,trmm,ztrmm_,64 x 64,36.8,44.74,37.68,0.00e+00
+gcc,BLAS 3,trmm,ztrmm_,128 x 128,47.0,52.13,44.43,1.08e-16
+gcc,BLAS 3,trmm,ztrmm_,256 x 256,52.31,55.09,49.73,3.08e-16
+gcc,BLAS 3,trmm,ztrmm_,512 x 512,55.58,58.14,54.41,3.16e-16
+gcc,BLAS 3,trmm,ztrmm_,1024 x 1024,57.04,59.58,57.41,3.46e-16
+gcc,BLAS 3,trmm,ztrmm_,2048 x 2048,57.86,60.91,59.6,6.20e-16
+gcc,BLAS 3,trsm,strsm_,16 x 16,26.85,24.39,17.61,1.06e-07
+gcc,BLAS 3,trsm,strsm_,32 x 32,50.45,60.36,36.26,2.20e-07
+gcc,BLAS 3,trsm,strsm_,64 x 64,66.75,80.55,58.6,4.38e-07
+gcc,BLAS 3,trsm,strsm_,128 x 128,79.17,88.95,77.35,5.58e-07
+gcc,BLAS 3,trsm,strsm_,256 x 256,84.02,91.11,95.39,5.73e-07
+gcc,BLAS 3,trsm,strsm_,512 x 512,97.4,104.31,107.19,4.58e-07
+gcc,BLAS 3,trsm,strsm_,1024 x 1024,103.66,112.43,114.34,6.90e-07
+gcc,BLAS 3,trsm,strsm_,2048 x 2048,109.22,117.04,118.61,5.82e-07
+gcc,BLAS 3,trsm,dtrsm_,16 x 16,16.42,19.32,8.59,2.96e-16
+gcc,BLAS 3,trsm,dtrsm_,32 x 32,25.9,38.44,15.86,4.10e-16
+gcc,BLAS 3,trsm,dtrsm_,64 x 64,25.81,40.16,22.11,6.11e-16
+gcc,BLAS 3,trsm,dtrsm_,128 x 128,34.06,50.18,31.96,8.32e-16
+gcc,BLAS 3,trsm,dtrsm_,256 x 256,42.51,54.78,39.13,8.53e-16
+gcc,BLAS 3,trsm,dtrsm_,512 x 512,46.83,56.2,45.26,8.53e-16
+gcc,BLAS 3,trsm,dtrsm_,1024 x 1024,51.81,59.05,51.56,1.07e-15
+gcc,BLAS 3,trsm,dtrsm_,2048 x 2048,54.27,59.82,55.08,1.08e-15
+gcc,BLAS 3,trsm,ctrsm_,16 x 16,31.26,49.82,12.54,2.16e-07
+gcc,BLAS 3,trsm,ctrsm_,32 x 32,52.31,83.7,22.5,4.04e-07
+gcc,BLAS 3,trsm,ctrsm_,64 x 64,63.85,88.5,35.97,6.48e-07
+gcc,BLAS 3,trsm,ctrsm_,128 x 128,85.73,100.08,52.62,8.27e-07
+gcc,BLAS 3,trsm,ctrsm_,256 x 256,100.45,97.82,68.86,3.40e-07
+gcc,BLAS 3,trsm,ctrsm_,512 x 512,106.49,107.78,86.7,4.21e-07
+gcc,BLAS 3,trsm,ctrsm_,1024 x 1024,113.15,116.46,102.52,4.45e-07
+gcc,BLAS 3,trsm,ctrsm_,2048 x 2048,115.51,119.77,111.97,5.28e-07
+gcc,BLAS 3,trsm,ztrsm_,16 x 16,20.86,33.55,12.75,4.99e-16
+gcc,BLAS 3,trsm,ztrsm_,32 x 32,28.26,44.92,19.29,5.99e-16
+gcc,BLAS 3,trsm,ztrsm_,64 x 64,28.83,48.84,25.82,9.81e-16
+gcc,BLAS 3,trsm,ztrsm_,128 x 128,43.63,51.81,30.42,4.86e-16
+gcc,BLAS 3,trsm,ztrsm_,256 x 256,49.83,55.39,40.86,4.67e-16
+gcc,BLAS 3,trsm,ztrsm_,512 x 512,53.97,58.54,48.71,6.57e-16
+gcc,BLAS 3,trsm,ztrsm_,1024 x 1024,56.7,60.37,54.54,6.88e-16
+gcc,BLAS 3,trsm,ztrsm_,2048 x 2048,57.33,61.22,57.85,9.36e-16
+gcc,LAPACK factorizations,getrf,sgetrf_,32 x 32,10.86,4.87,7.03,6.39e-07
+gcc,LAPACK factorizations,getrf,sgetrf_,64 x 64,25.58,13.78,17.29,1.22e-06
+gcc,LAPACK factorizations,getrf,sgetrf_,128 x 128,42.25,33.79,33.31,3.04e-06
+gcc,LAPACK factorizations,getrf,sgetrf_,256 x 256,59.32,59.95,52.67,6.59e-05
+gcc,LAPACK factorizations,getrf,sgetrf_,512 x 512,48.56,80.31,67.74,2.94e-05
+gcc,LAPACK factorizations,getrf,sgetrf_,1024 x 1024,58.64,89.09,81.56,8.68e-05
+gcc,LAPACK factorizations,getrf,sgetrf_,2048 x 2048,74.06,101.57,96.79,1.72e-04
+gcc,LAPACK factorizations,getrf,dgetrf_,32 x 32,9.29,4.41,4.75,3.57e-15
+gcc,LAPACK factorizations,getrf,dgetrf_,64 x 64,16.11,11.09,10.91,4.09e-15
+gcc,LAPACK factorizations,getrf,dgetrf_,128 x 128,24.43,23.22,20.45,8.91e-15
+gcc,LAPACK factorizations,getrf,dgetrf_,256 x 256,23.36,34.42,30.47,5.22e-14
+gcc,LAPACK factorizations,getrf,dgetrf_,512 x 512,28.32,40.39,36.6,1.91e-13
+gcc,LAPACK factorizations,getrf,dgetrf_,1024 x 1024,36.47,49.25,45.44,2.87e-13
+gcc,LAPACK factorizations,getrf,dgetrf_,2048 x 2048,40.64,52.71,50.15,3.08e-13
+gcc,LAPACK factorizations,getrf,cgetrf_,32 x 32,22.68,19.99,15.62,1.60e-06
+gcc,LAPACK factorizations,getrf,cgetrf_,64 x 64,42.25,40.61,28.47,4.09e-06
+gcc,LAPACK factorizations,getrf,cgetrf_,128 x 128,62.96,65.97,46.32,8.36e-06
+gcc,LAPACK factorizations,getrf,cgetrf_,256 x 256,63.87,87.12,65.67,2.33e-05
+gcc,LAPACK factorizations,getrf,cgetrf_,512 x 512,75.12,76.69,80.49,6.86e-05
+gcc,LAPACK factorizations,getrf,cgetrf_,1024 x 1024,89.8,92.85,97.12,2.39e-04
+gcc,LAPACK factorizations,getrf,cgetrf_,2048 x 2048,98.65,105.38,107.65,1.12e+00
+gcc,LAPACK factorizations,getrf,zgetrf_,32 x 32,17.94,16.2,13.75,4.21e-15
+gcc,LAPACK factorizations,getrf,zgetrf_,64 x 64,26.13,26.83,21.88,7.03e-15
+gcc,LAPACK factorizations,getrf,zgetrf_,128 x 128,29.25,38.94,31.21,1.77e-14
+gcc,LAPACK factorizations,getrf,zgetrf_,256 x 256,36.28,36.96,38.78,4.12e-14
+gcc,LAPACK factorizations,getrf,zgetrf_,512 x 512,42.98,43.99,45.51,1.23e-13
+gcc,LAPACK factorizations,getrf,zgetrf_,1024 x 1024,48.58,50.11,51.74,3.94e-13
+gcc,LAPACK factorizations,getrf,zgetrf_,2048 x 2048,49.67,54.87,55.51,1.55e-12
+gcc,LAPACK factorizations,potrf,spotrf_,32,10.8,12.49,8.68,1.19e-07
+gcc,LAPACK factorizations,potrf,spotrf_,64,22.39,13.75,22.72,1.69e-07
+gcc,LAPACK factorizations,potrf,spotrf_,128,41.1,20.29,39.63,2.38e-07
+gcc,LAPACK factorizations,potrf,spotrf_,256,63.32,74.1,64.87,8.43e-08
+gcc,LAPACK factorizations,potrf,spotrf_,512,79.46,87.64,83.08,1.79e-07
+gcc,LAPACK factorizations,potrf,spotrf_,1024,85.04,91.23,94.17,2.53e-07
+gcc,LAPACK factorizations,potrf,spotrf_,2048,94.52,108.98,107.32,2.38e-07
+gcc,LAPACK factorizations,potrf,dpotrf_,32,8.16,10.58,8.22,1.11e-16
+gcc,LAPACK factorizations,potrf,dpotrf_,64,15.47,12.35,15.53,3.14e-16
+gcc,LAPACK factorizations,potrf,dpotrf_,128,26.39,16.71,24.79,4.44e-16
+gcc,LAPACK factorizations,potrf,dpotrf_,256,32.22,39.55,34.31,3.14e-16
+gcc,LAPACK factorizations,potrf,dpotrf_,512,37.58,40.56,38.95,3.33e-16
+gcc,LAPACK factorizations,potrf,dpotrf_,1024,44.94,50.35,46.39,4.71e-16
+gcc,LAPACK factorizations,potrf,dpotrf_,2048,47.01,54.19,51.38,6.66e-16
+gcc,LAPACK factorizations,potrf,cpotrf_,32,26.71,20.71,18.01,1.79e-07
+gcc,LAPACK factorizations,potrf,cpotrf_,64,44.9,28.08,31.37,1.69e-07
+gcc,LAPACK factorizations,potrf,cpotrf_,128,59.65,29.63,50.65,1.19e-07
+gcc,LAPACK factorizations,potrf,cpotrf_,256,77.32,87.4,68.76,2.53e-07
+gcc,LAPACK factorizations,potrf,cpotrf_,512,86.41,97.23,83.7,2.38e-07
+gcc,LAPACK factorizations,potrf,cpotrf_,1024,98.86,106.59,96.87,2.53e-07
+gcc,LAPACK factorizations,potrf,cpotrf_,2048,103.84,115.3,108.18,2.38e-07
+gcc,LAPACK factorizations,potrf,zpotrf_,32,19.47,15.81,15.49,3.33e-16
+gcc,LAPACK factorizations,potrf,zpotrf_,64,24.34,16.69,21.42,3.14e-16
+gcc,LAPACK factorizations,potrf,zpotrf_,128,32.8,22.78,29.61,5.55e-16
+gcc,LAPACK factorizations,potrf,zpotrf_,256,38.76,46.04,36.33,3.14e-16
+gcc,LAPACK factorizations,potrf,zpotrf_,512,45.16,48.98,43.08,4.44e-16
+gcc,LAPACK factorizations,potrf,zpotrf_,1024,50.45,54.57,49.44,6.28e-16
+gcc,LAPACK factorizations,potrf,zpotrf_,2048,52.33,58.2,54.73,4.44e-16
+gcc,LAPACK factorizations,geqrf,sgeqrf_,32 x 32,10.25,6.77,5.84,3.44e-07
+gcc,LAPACK factorizations,geqrf,sgeqrf_,64 x 64,22.24,12.43,12.2,4.34e-07
+gcc,LAPACK factorizations,geqrf,sgeqrf_,128 x 128,26.53,21.3,19.53,5.42e-07
+gcc,LAPACK factorizations,geqrf,sgeqrf_,256 x 256,36.14,46.79,36.11,1.87e-06
+gcc,LAPACK factorizations,geqrf,sgeqrf_,512 x 512,53.86,70.99,53.71,1.61e-06
+gcc,LAPACK factorizations,geqrf,sgeqrf_,1024 x 1024,64.61,80.87,63.44,6.72e-07
+gcc,LAPACK factorizations,geqrf,sgeqrf_,2048 x 2048,74.93,93.26,72.28,1.50e-06
+gcc,LAPACK factorizations,geqrf,dgeqrf_,32 x 32,9.56,8.35,6.7,8.13e-16
+gcc,LAPACK factorizations,geqrf,dgeqrf_,64 x 64,16.43,15.74,12.33,5.31e-16
+gcc,LAPACK factorizations,geqrf,dgeqrf_,128 x 128,14.02,21.61,13.35,8.83e-16
+gcc,LAPACK factorizations,geqrf,dgeqrf_,256 x 256,22.95,33.22,24.79,4.81e-15
+gcc,LAPACK factorizations,geqrf,dgeqrf_,512 x 512,30.18,38.89,32.25,5.31e-15
+gcc,LAPACK factorizations,geqrf,dgeqrf_,1024 x 1024,37.41,45.34,38.63,1.60e-15
+gcc,LAPACK factorizations,geqrf,dgeqrf_,2048 x 2048,39.05,49.31,40.78,1.99e-15
+gcc,LAPACK factorizations,geqrf,cgeqrf_,32 x 32,14.37,17.08,11.95,3.80e-07
+gcc,LAPACK factorizations,geqrf,cgeqrf_,64 x 64,26.08,30.55,22.01,1.04e-06
+gcc,LAPACK factorizations,geqrf,cgeqrf_,128 x 128,32.84,50.44,31.55,8.31e-07
+gcc,LAPACK factorizations,geqrf,cgeqrf_,256 x 256,56.08,80.34,60.23,1.11e-06
+gcc,LAPACK factorizations,geqrf,cgeqrf_,512 x 512,73.05,91.05,79.64,9.51e-07
+gcc,LAPACK factorizations,geqrf,cgeqrf_,1024 x 1024,85.63,101.7,92.87,7.40e-07
+gcc,LAPACK factorizations,geqrf,cgeqrf_,2048 x 2048,92.07,109.29,99.81,6.68e-07
+gcc,LAPACK factorizations,geqrf,zgeqrf_,32 x 32,16.66,15.52,11.97,1.30e-15
+gcc,LAPACK factorizations,geqrf,zgeqrf_,64 x 64,22.43,21.61,18.59,1.18e-15
+gcc,LAPACK factorizations,geqrf,zgeqrf_,128 x 128,22.88,30.2,23.58,1.62e-15
+gcc,LAPACK factorizations,geqrf,zgeqrf_,256 x 256,34.15,42.95,35.38,1.27e-15
+gcc,LAPACK factorizations,geqrf,zgeqrf_,512 x 512,41.51,47.84,43.03,4.18e-15
+gcc,LAPACK factorizations,geqrf,zgeqrf_,1024 x 1024,45.91,52.59,47.96,1.06e-15
+gcc,LAPACK factorizations,geqrf,zgeqrf_,2048 x 2048,46.89,54.91,49.38,1.62e-15
+gcc,LAPACK factorizations,geqp3,sgeqp3_,32 x 32,6.46,4.36,4.4,1.82e-07
+gcc,LAPACK factorizations,geqp3,sgeqp3_,64 x 64,14.65,8.88,9.45,2.44e-07
+gcc,LAPACK factorizations,geqp3,sgeqp3_,128 x 128,21.01,15.32,15.95,3.75e-07
+gcc,LAPACK factorizations,geqp3,sgeqp3_,256 x 256,32.0,28.25,25.98,3.86e-07
+gcc,LAPACK factorizations,geqp3,sgeqp3_,512 x 512,42.21,39.39,37.34,6.70e-07
+gcc,LAPACK factorizations,geqp3,dgeqp3_,32 x 32,5.81,5.04,4.82,7.72e-16
+gcc,LAPACK factorizations,geqp3,dgeqp3_,64 x 64,10.75,9.72,8.91,3.68e-16
+gcc,LAPACK factorizations,geqp3,dgeqp3_,128 x 128,11.68,13.29,11.25,7.86e-16
+gcc,LAPACK factorizations,geqp3,dgeqp3_,256 x 256,18.06,18.66,16.85,8.66e-16
+gcc,LAPACK factorizations,geqp3,dgeqp3_,512 x 512,21.91,22.56,20.67,7.89e-16
+gcc,LAPACK factorizations,geqp3,cgeqp3_,32 x 32,11.01,11.19,5.93,2.12e-07
+gcc,LAPACK factorizations,geqp3,cgeqp3_,64 x 64,21.04,20.11,11.25,2.86e-07
+gcc,LAPACK factorizations,geqp3,cgeqp3_,128 x 128,30.63,24.34,19.12,3.05e-07
+gcc,LAPACK factorizations,geqp3,cgeqp3_,256 x 256,41.52,37.36,33.95,4.80e-07
+gcc,LAPACK factorizations,geqp3,cgeqp3_,512 x 512,54.02,48.63,50.55,1.10e-06
+gcc,LAPACK factorizations,geqp3,zgeqp3_,32 x 32,10.89,9.97,8.79,4.75e-16
+gcc,LAPACK factorizations,geqp3,zgeqp3_,64 x 64,16.72,15.99,14.67,5.20e-16
+gcc,LAPACK factorizations,geqp3,zgeqp3_,128 x 128,19.29,17.23,18.8,6.64e-16
+gcc,LAPACK factorizations,geqp3,zgeqp3_,256 x 256,24.07,23.41,27.07,8.00e-16
+gcc,LAPACK factorizations,geqp3,zgeqp3_,512 x 512,28.64,27.11,32.03,1.04e-15
+gcc,LAPACK eigen/SVD,syev,ssyev_,32,9.55,7.98,2.92,2.00e+00
+gcc,LAPACK eigen/SVD,syev,ssyev_,64,17.63,14.24,5.23,2.00e+00
+gcc,LAPACK eigen/SVD,syev,ssyev_,128,27.69,18.3,7.99,2.00e+00
+gcc,LAPACK eigen/SVD,syev,ssyev_,256,36.28,36.97,9.87,2.00e+00
+gcc,LAPACK eigen/SVD,syev,ssyev_,512,36.13,34.78,12.58,2.00e+00
+gcc,LAPACK eigen/SVD,syev,dsyev_,32,6.94,6.27,2.34,2.00e+00
+gcc,LAPACK eigen/SVD,syev,dsyev_,64,11.57,11.01,4.13,2.00e+00
+gcc,LAPACK eigen/SVD,syev,dsyev_,128,14.7,17.01,6.06,1.97e+00
+gcc,LAPACK eigen/SVD,syev,dsyev_,256,16.7,25.48,7.85,2.00e+00
+gcc,LAPACK eigen/SVD,syev,dsyev_,512,14.34,32.9,9.04,2.00e+00
+gcc,LAPACK eigen/SVD,syev,cheev_,32,20.27,24.9,8.25,2.00e+00
+gcc,LAPACK eigen/SVD,syev,cheev_,64,37.35,46.02,13.8,2.00e+00
+gcc,LAPACK eigen/SVD,syev,cheev_,128,55.09,60.87,18.02,1.86e+00
+gcc,LAPACK eigen/SVD,syev,cheev_,256,65.63,86.99,22.63,2.00e+00
+gcc,LAPACK eigen/SVD,syev,cheev_,512,81.53,108.87,23.89,2.00e+00
+gcc,LAPACK eigen/SVD,syev,zheev_,32,16.99,17.9,7.26,2.00e+00
+gcc,LAPACK eigen/SVD,syev,zheev_,64,23.34,28.97,11.27,2.00e+00
+gcc,LAPACK eigen/SVD,syev,zheev_,128,23.6,38.44,14.13,1.84e+00
+gcc,LAPACK eigen/SVD,syev,zheev_,256,33.78,50.71,16.09,1.81e+00
+gcc,LAPACK eigen/SVD,syev,zheev_,512,36.94,58.99,17.75,1.90e+00
+gcc,LAPACK eigen/SVD,gesvd,sgesvd_,32 x 32,13.04,9.21,4.91,3.31e-06
+gcc,LAPACK eigen/SVD,gesvd,sgesvd_,64 x 64,21.73,13.61,7.6,6.98e-05
+gcc,LAPACK eigen/SVD,gesvd,sgesvd_,128 x 128,30.37,22.9,7.78,1.03e-04
+gcc,LAPACK eigen/SVD,gesvd,sgesvd_,256 x 256,38.74,15.64,8.64,4.56e-05
+gcc,LAPACK eigen/SVD,gesvd,sgesvd_,512 x 512,44.44,17.92,8.73,3.50e-04
+gcc,LAPACK eigen/SVD,gesvd,dgesvd_,32 x 32,9.49,8.99,3.84,8.11e-15
+gcc,LAPACK eigen/SVD,gesvd,dgesvd_,64 x 64,15.01,11.57,6.5,1.03e-13
+gcc,LAPACK eigen/SVD,gesvd,dgesvd_,128 x 128,18.41,14.83,5.59,1.60e-13
+gcc,LAPACK eigen/SVD,gesvd,dgesvd_,256 x 256,24.02,33.94,6.35,1.58e-13
+gcc,LAPACK eigen/SVD,gesvd,dgesvd_,512 x 512,20.89,38.5,5.53,6.30e-13
+gcc,LAPACK eigen/SVD,gesvd,cgesvd_,32 x 32,26.83,25.56,13.02,1.12e-06
+gcc,LAPACK eigen/SVD,gesvd,cgesvd_,64 x 64,43.9,41.23,20.61,4.27e-06
+gcc,LAPACK eigen/SVD,gesvd,cgesvd_,128 x 128,58.27,39.31,20.53,7.34e-06
+gcc,LAPACK eigen/SVD,gesvd,cgesvd_,256 x 256,67.93,39.93,22.27,8.84e-06
+gcc,LAPACK eigen/SVD,gesvd,cgesvd_,512 x 512,76.56,43.56,20.35,2.42e-05
+gcc,LAPACK eigen/SVD,gesvd,zgesvd_,32 x 32,23.16,20.21,11.26,2.50e-15
+gcc,LAPACK eigen/SVD,gesvd,zgesvd_,64 x 64,30.46,25.85,13.38,7.08e-15
+gcc,LAPACK eigen/SVD,gesvd,zgesvd_,128 x 128,35.76,53.23,13.98,1.36e-14
+gcc,LAPACK eigen/SVD,gesvd,zgesvd_,256 x 256,39.3,67.52,13.72,2.21e-14
+gcc,LAPACK eigen/SVD,gesvd,zgesvd_,512 x 512,40.44,71.23,14.62,1.08e-13
+gcc,LAPACK eigen/SVD,gesdd,sgesdd_,32 x 32,13.72,10.8,6.69,3.31e-06
+gcc,LAPACK eigen/SVD,gesdd,sgesdd_,64 x 64,21.06,25.68,14.94,6.98e-05
+gcc,LAPACK eigen/SVD,gesdd,sgesdd_,128 x 128,43.77,50.64,32.19,1.03e-04
+gcc,LAPACK eigen/SVD,gesdd,sgesdd_,256 x 256,75.91,87.12,60.47,4.56e-05
+gcc,LAPACK eigen/SVD,gesdd,sgesdd_,512 x 512,114.48,128.67,97.16,3.50e-04
+gcc,LAPACK eigen/SVD,gesdd,dgesdd_,32 x 32,10.49,9.63,5.49,8.11e-15
+gcc,LAPACK eigen/SVD,gesdd,dgesdd_,64 x 64,15.67,18.56,11.8,1.03e-13
+gcc,LAPACK eigen/SVD,gesdd,dgesdd_,128 x 128,28.47,33.54,23.06,1.60e-13
+gcc,LAPACK eigen/SVD,gesdd,dgesdd_,256 x 256,47.82,53.97,40.91,1.58e-13
+gcc,LAPACK eigen/SVD,gesdd,dgesdd_,512 x 512,64.29,70.32,57.9,6.30e-13
+gcc,LAPACK eigen/SVD,gesdd,cgesdd_,32 x 32,28.47,31.86,18.45,1.12e-06
+gcc,LAPACK eigen/SVD,gesdd,cgesdd_,64 x 64,45.49,71.62,39.95,4.27e-06
+gcc,LAPACK eigen/SVD,gesdd,cgesdd_,128 x 128,86.66,121.08,75.54,7.34e-06
+gcc,LAPACK eigen/SVD,gesdd,cgesdd_,256 x 256,136.61,179.14,133.1,8.84e-06
+gcc,LAPACK eigen/SVD,gesdd,cgesdd_,512 x 512,182.23,217.7,188.2,2.42e-05
+gcc,LAPACK eigen/SVD,gesdd,zgesdd_,32 x 32,26.78,25.72,16.63,2.50e-15
+gcc,LAPACK eigen/SVD,gesdd,zgesdd_,64 x 64,35.41,46.46,29.99,7.08e-15
+gcc,LAPACK eigen/SVD,gesdd,zgesdd_,128 x 128,59.82,72.0,53.68,1.36e-14
+gcc,LAPACK eigen/SVD,gesdd,zgesdd_,256 x 256,83.78,97.44,84.15,2.21e-14
+gcc,LAPACK eigen/SVD,gesdd,zgesdd_,512 x 512,103.36,109.62,105.48,1.08e-13
+gcc,LAPACK eigen/SVD,gees,sgees_,32,9.24,8.14,6.54,1.01e+00
+gcc,LAPACK eigen/SVD,gees,sgees_,64,15.09,13.52,8.44,1.37e+00
+gcc,LAPACK eigen/SVD,gees,sgees_,128,13.36,16.56,10.91,1.88e+00
+gcc,LAPACK eigen/SVD,gees,sgees_,256,40.38,37.82,28.34,1.88e+00
+gcc,LAPACK eigen/SVD,gees,dgees_,32,6.77,6.44,5.61,7.65e-01
+gcc,LAPACK eigen/SVD,gees,dgees_,64,10.37,10.19,7.08,1.70e+00
+gcc,LAPACK eigen/SVD,gees,dgees_,128,8.61,7.88,7.53,2.00e+00
+gcc,LAPACK eigen/SVD,gees,dgees_,256,19.49,19.48,15.58,1.99e+00
+gcc,LAPACK eigen/SVD,gees,cgees_,32,8.72,14.42,8.33,7.98e-01
+gcc,LAPACK eigen/SVD,gees,cgees_,64,11.74,22.39,11.28,5.38e-01
+gcc,LAPACK eigen/SVD,gees,cgees_,128,15.57,34.43,15.76,1.83e+00
+gcc,LAPACK eigen/SVD,gees,cgees_,256,49.33,73.85,47.54,1.87e+00
+gcc,LAPACK eigen/SVD,gees,zgees_,32,7.55,8.54,6.19,7.88e-01
+gcc,LAPACK eigen/SVD,gees,zgees_,64,9.98,12.24,8.99,5.88e-01
+gcc,LAPACK eigen/SVD,gees,zgees_,128,11.08,16.12,10.85,5.06e-01
+gcc,LAPACK eigen/SVD,gees,zgees_,256,27.16,32.18,25.42,1.68e+00
+clang,BLAS 1,axpy,saxpy_,256,37.85,35.23,41.78,0.00e+00
+clang,BLAS 1,axpy,saxpy_,4096,47.78,48.92,54.27,0.00e+00
+clang,BLAS 1,axpy,saxpy_,65536,28.31,27.9,28.38,0.00e+00
+clang,BLAS 1,axpy,saxpy_,1048576,12.97,13.16,13.0,0.00e+00
+clang,BLAS 1,axpy,daxpy_,256,21.74,21.92,22.41,0.00e+00
+clang,BLAS 1,axpy,daxpy_,4096,15.87,17.75,16.89,0.00e+00
+clang,BLAS 1,axpy,daxpy_,65536,14.16,14.13,14.16,0.00e+00
+clang,BLAS 1,axpy,daxpy_,1048576,6.24,6.25,6.25,0.00e+00
+clang,BLAS 1,axpy,caxpy_,256,48.35,61.88,64.78,0.00e+00
+clang,BLAS 1,axpy,caxpy_,4096,45.28,58.16,56.41,0.00e+00
+clang,BLAS 1,axpy,caxpy_,65536,44.03,54.91,54.95,0.00e+00
+clang,BLAS 1,axpy,caxpy_,1048576,24.22,24.95,25.29,0.00e+00
+clang,BLAS 1,axpy,zaxpy_,256,23.22,34.22,35.31,0.00e+00
+clang,BLAS 1,axpy,zaxpy_,4096,21.87,27.23,27.25,0.00e+00
+clang,BLAS 1,axpy,zaxpy_,65536,18.13,19.99,21.11,0.00e+00
+clang,BLAS 1,axpy,zaxpy_,1048576,8.55,9.73,9.31,0.00e+00
+clang,BLAS 1,scal,sscal_,256,18.93,20.41,18.25,0.00e+00
+clang,BLAS 1,scal,sscal_,4096,18.97,38.69,18.93,0.00e+00
+clang,BLAS 1,scal,sscal_,65536,14.92,16.34,14.89,0.00e+00
+clang,BLAS 1,scal,sscal_,1048576,9.82,9.98,10.03,0.00e+00
+clang,BLAS 1,scal,dscal_,256,8.24,15.34,8.17,0.00e+00
+clang,BLAS 1,scal,dscal_,4096,9.52,20.15,9.51,0.00e+00
+clang,BLAS 1,scal,dscal_,65536,7.4,8.18,7.39,0.00e+00
+clang,BLAS 1,scal,dscal_,1048576,4.87,4.96,4.99,0.00e+00
+clang,BLAS 1,scal,cscal_,256,14.58,19.66,14.99,0.00e+00
+clang,BLAS 1,scal,cscal_,4096,16.09,24.0,15.89,0.00e+00
+clang,BLAS 1,scal,cscal_,65536,12.18,16.4,12.04,0.00e+00
+clang,BLAS 1,scal,cscal_,1048576,9.88,9.91,9.82,0.00e+00
+clang,BLAS 1,scal,zscal_,256,8.02,10.98,7.69,0.00e+00
+clang,BLAS 1,scal,zscal_,4096,6.06,8.12,5.98,0.00e+00
+clang,BLAS 1,scal,zscal_,65536,6.1,8.21,6.02,0.00e+00
+clang,BLAS 1,scal,zscal_,1048576,4.84,4.91,4.82,0.00e+00
+clang,BLAS 1,dot,sdot_,256,43.08,38.37,38.97,1.82e-07
+clang,BLAS 1,dot,sdot_,4096,46.55,48.3,47.59,3.04e-07
+clang,BLAS 1,dot,sdot_,65536,25.28,28.08,25.21,0.00e+00
+clang,BLAS 1,dot,sdot_,1048576,18.48,20.38,18.32,0.00e+00
+clang,BLAS 1,dot,ddot_,256,18.43,17.23,18.08,1.13e-16
+clang,BLAS 1,dot,ddot_,4096,12.67,13.76,12.6,5.66e-16
+clang,BLAS 1,dot,ddot_,65536,12.59,14.11,12.6,0.00e+00
+clang,BLAS 1,dot,ddot_,1048576,8.55,9.47,8.54,2.18e-16
+clang,BLAS 1,dot,cdotu_,256,59.2,56.69,56.27,9.38e-08
+clang,BLAS 1,dot,cdotu_,4096,42.79,56.33,42.36,2.95e-07
+clang,BLAS 1,dot,cdotu_,65536,42.7,57.63,42.55,1.42e-06
+clang,BLAS 1,dot,cdotu_,1048576,32.91,37.03,33.45,3.02e-06
+clang,BLAS 1,dot,zdotu_,256,31.74,30.39,31.32,4.46e-16
+clang,BLAS 1,dot,zdotu_,4096,21.39,28.24,28.38,3.30e-16
+clang,BLAS 1,dot,zdotu_,65536,20.12,25.94,25.91,9.63e-16
+clang,BLAS 1,dot,zdotu_,1048576,10.55,11.68,11.79,1.51e-14
+clang,BLAS 1,nrm2,snrm2_,256,22.18,25.4,10.62,0.00e+00
+clang,BLAS 1,nrm2,snrm2_,4096,16.63,30.89,10.99,0.00e+00
+clang,BLAS 1,nrm2,snrm2_,65536,15.98,30.38,11.0,0.00e+00
+clang,BLAS 1,nrm2,snrm2_,1048576,15.96,29.84,11.05,0.00e+00
+clang,BLAS 1,nrm2,dnrm2_,256,32.88,6.76,6.86,0.00e+00
+clang,BLAS 1,nrm2,dnrm2_,4096,32.36,7.86,7.9,0.00e+00
+clang,BLAS 1,nrm2,dnrm2_,65536,31.81,7.97,7.97,1.92e-16
+clang,BLAS 1,nrm2,dnrm2_,1048576,15.62,7.98,7.93,5.77e-16
+clang,BLAS 1,nrm2,scnrm2_,256,21.02,26.32,10.8,0.00e+00
+clang,BLAS 1,nrm2,scnrm2_,4096,16.28,31.4,11.0,0.00e+00
+clang,BLAS 1,nrm2,scnrm2_,65536,15.96,30.43,11.02,0.00e+00
+clang,BLAS 1,nrm2,scnrm2_,1048576,15.96,29.47,10.97,0.00e+00
+clang,BLAS 1,nrm2,dznrm2_,256,35.21,7.05,7.38,1.37e-16
+clang,BLAS 1,nrm2,dznrm2_,4096,31.37,7.89,7.91,0.00e+00
+clang,BLAS 1,nrm2,dznrm2_,65536,31.87,7.98,7.98,4.08e-16
+clang,BLAS 1,nrm2,dznrm2_,1048576,14.79,7.69,7.57,1.36e-16
+clang,BLAS 1,asum,sasum_,256,27.61,27.6,26.73,0.00e+00
+clang,BLAS 1,asum,sasum_,4096,38.79,39.56,38.0,0.00e+00
+clang,BLAS 1,asum,sasum_,65536,18.94,21.25,29.18,1.19e-07
+clang,BLAS 1,asum,sasum_,1048576,14.8,16.9,17.54,5.96e-08
+clang,BLAS 1,asum,dasum_,256,16.75,16.5,17.0,0.00e+00
+clang,BLAS 1,asum,dasum_,4096,19.3,20.43,19.63,0.00e+00
+clang,BLAS 1,asum,dasum_,65536,14.59,15.08,14.58,0.00e+00
+clang,BLAS 1,asum,dasum_,1048576,7.39,8.23,8.53,1.11e-16
+clang,BLAS 1,asum,scasum_,256,33.5,33.17,22.0,6.05e-08
+clang,BLAS 1,asum,scasum_,4096,39.77,40.29,23.64,1.19e-07
+clang,BLAS 1,asum,scasum_,65536,29.11,30.11,22.84,2.38e-07
+clang,BLAS 1,asum,scasum_,1048576,17.1,18.46,15.34,5.96e-07
+clang,BLAS 1,asum,dzasum_,256,18.2,18.09,11.75,1.13e-16
+clang,BLAS 1,asum,dzasum_,4096,14.29,14.72,11.23,4.45e-16
+clang,BLAS 1,asum,dzasum_,65536,14.57,15.05,11.43,1.44e-15
+clang,BLAS 1,asum,dzasum_,1048576,6.79,7.48,6.67,2.22e-16
+clang,BLAS 1,iamax,isamax_,256,12.26,1.97,8.01,0.00e+00
+clang,BLAS 1,iamax,isamax_,4096,15.18,4.43,7.76,0.00e+00
+clang,BLAS 1,iamax,isamax_,65536,16.84,4.83,13.66,0.00e+00
+clang,BLAS 1,iamax,isamax_,1048576,13.22,4.84,12.98,0.00e+00
+clang,BLAS 1,iamax,idamax_,256,7.16,1.67,4.61,0.00e+00
+clang,BLAS 1,iamax,idamax_,4096,7.58,2.93,4.08,0.00e+00
+clang,BLAS 1,iamax,idamax_,65536,12.79,3.08,6.9,0.00e+00
+clang,BLAS 1,iamax,idamax_,1048576,6.56,3.08,6.6,0.00e+00
+clang,BLAS 1,iamax,icamax_,256,11.3,6.43,4.94,0.00e+00
+clang,BLAS 1,iamax,icamax_,4096,12.22,8.5,4.35,0.00e+00
+clang,BLAS 1,iamax,icamax_,65536,12.41,8.67,4.33,0.00e+00
+clang,BLAS 1,iamax,icamax_,1048576,14.85,8.63,5.78,0.00e+00
+clang,BLAS 1,iamax,izamax_,256,6.31,5.03,4.28,0.00e+00
+clang,BLAS 1,iamax,izamax_,4096,6.18,5.56,3.87,0.00e+00
+clang,BLAS 1,iamax,izamax_,65536,6.22,5.64,3.85,0.00e+00
+clang,BLAS 1,iamax,izamax_,1048576,6.13,5.19,5.34,0.00e+00
+clang,BLAS 1,rot,srot_,256,33.01,34.02,32.01,8.76e-08
+clang,BLAS 1,rot,srot_,4096,59.32,57.75,63.25,8.63e-08
+clang,BLAS 1,rot,srot_,65536,28.25,28.24,30.08,8.56e-08
+clang,BLAS 1,rot,srot_,1048576,14.93,14.73,14.96,8.53e-08
+clang,BLAS 1,rot,drot_,256,22.63,21.57,24.95,1.63e-16
+clang,BLAS 1,rot,drot_,4096,14.16,14.06,15.08,1.61e-16
+clang,BLAS 1,rot,drot_,65536,15.06,15.01,15.04,1.59e-16
+clang,BLAS 1,rot,drot_,1048576,7.05,7.08,7.15,1.59e-16
+clang,BLAS 1,rot,csrot_,256,42.14,39.95,30.5,6.75e-08
+clang,BLAS 1,rot,csrot_,4096,28.04,27.83,24.58,7.33e-08
+clang,BLAS 1,rot,csrot_,65536,30.27,30.22,27.8,9.07e-08
+clang,BLAS 1,rot,csrot_,1048576,15.05,15.14,15.22,8.73e-08
+clang,BLAS 1,rot,zdrot_,256,18.92,19.13,14.42,1.36e-16
+clang,BLAS 1,rot,zdrot_,4096,14.74,14.67,13.36,1.73e-16
+clang,BLAS 1,rot,zdrot_,65536,10.48,10.8,10.48,1.69e-16
+clang,BLAS 1,rot,zdrot_,1048576,5.52,5.7,5.42,1.63e-16
+clang,BLAS 2,gemv,sgemv_,16 x 16,12.17,10.79,17.91,2.08e-07
+clang,BLAS 2,gemv,sgemv_,32 x 32,30.61,26.53,35.87,1.17e-07
+clang,BLAS 2,gemv,sgemv_,64 x 64,52.9,44.95,54.17,2.35e-07
+clang,BLAS 2,gemv,sgemv_,128 x 128,58.02,56.48,60.57,2.65e-07
+clang,BLAS 2,gemv,sgemv_,256 x 256,43.0,44.22,49.92,3.60e-07
+clang,BLAS 2,gemv,sgemv_,512 x 512,39.95,44.09,49.96,9.10e-07
+clang,BLAS 2,gemv,sgemv_,1024 x 1024,34.67,36.85,37.74,1.03e-06
+clang,BLAS 2,gemv,sgemv_,2048 x 2048,31.86,34.18,34.31,1.83e-06
+clang,BLAS 2,gemv,dgemv_,16 x 16,12.51,10.0,11.29,3.88e-16
+clang,BLAS 2,gemv,dgemv_,32 x 32,21.58,19.55,19.45,4.36e-16
+clang,BLAS 2,gemv,dgemv_,64 x 64,32.84,30.94,29.65,5.84e-16
+clang,BLAS 2,gemv,dgemv_,128 x 128,29.82,28.73,25.84,8.24e-16
+clang,BLAS 2,gemv,dgemv_,256 x 256,30.32,30.12,26.71,1.23e-15
+clang,BLAS 2,gemv,dgemv_,512 x 512,24.58,24.54,22.79,1.55e-15
+clang,BLAS 2,gemv,dgemv_,1024 x 1024,18.49,18.95,18.17,2.20e-15
+clang,BLAS 2,gemv,dgemv_,2048 x 2048,10.71,11.45,9.89,3.28e-15
+clang,BLAS 2,gemv,cgemv_,16 x 16,20.72,31.08,37.93,9.52e-08
+clang,BLAS 2,gemv,cgemv_,32 x 32,40.06,47.72,61.84,1.39e-07
+clang,BLAS 2,gemv,cgemv_,64 x 64,52.46,56.25,75.94,2.56e-07
+clang,BLAS 2,gemv,cgemv_,128 x 128,57.05,57.86,76.32,3.67e-07
+clang,BLAS 2,gemv,cgemv_,256 x 256,61.97,59.79,81.28,5.46e-07
+clang,BLAS 2,gemv,cgemv_,512 x 512,59.24,54.7,78.32,7.03e-07
+clang,BLAS 2,gemv,cgemv_,1024 x 1024,53.63,48.83,71.04,1.35e-06
+clang,BLAS 2,gemv,cgemv_,2048 x 2048,39.74,33.66,44.06,1.28e-06
+clang,BLAS 2,gemv,zgemv_,16 x 16,16.48,17.77,25.18,2.03e-16
+clang,BLAS 2,gemv,zgemv_,32 x 32,27.13,22.21,35.31,2.51e-16
+clang,BLAS 2,gemv,zgemv_,64 x 64,28.1,20.33,37.23,4.92e-16
+clang,BLAS 2,gemv,zgemv_,128 x 128,31.16,21.41,40.55,5.95e-16
+clang,BLAS 2,gemv,zgemv_,256 x 256,30.68,20.41,41.74,8.71e-16
+clang,BLAS 2,gemv,zgemv_,512 x 512,28.4,19.55,35.77,1.22e-15
+clang,BLAS 2,gemv,zgemv_,1024 x 1024,25.2,18.48,31.42,1.83e-15
+clang,BLAS 2,gemv,zgemv_,2048 x 2048,16.16,12.05,16.82,2.97e-15
+clang,BLAS 2,symv,ssymv_,16,8.05,13.36,7.63,1.37e-07
+clang,BLAS 2,symv,ssymv_,32,17.55,31.35,16.87,1.70e-07
+clang,BLAS 2,symv,ssymv_,64,32.46,54.51,29.54,2.33e-07
+clang,BLAS 2,symv,ssymv_,128,46.3,68.46,41.61,2.36e-07
+clang,BLAS 2,symv,ssymv_,256,55.21,57.23,49.89,2.35e-07
+clang,BLAS 2,symv,ssymv_,512,64.18,62.35,55.06,3.52e-07
+clang,BLAS 2,symv,ssymv_,1024,61.39,57.37,50.85,5.28e-07
+clang,BLAS 2,symv,ssymv_,2048,60.49,56.76,51.5,7.08e-07
+clang,BLAS 2,symv,dsymv_,16,8.68,11.44,7.19,2.55e-16
+clang,BLAS 2,symv,dsymv_,32,16.49,21.64,14.54,2.11e-16
+clang,BLAS 2,symv,dsymv_,64,24.96,30.91,23.45,3.25e-16
+clang,BLAS 2,symv,dsymv_,128,26.05,29.71,26.27,4.40e-16
+clang,BLAS 2,symv,dsymv_,256,30.92,33.06,31.13,5.47e-16
+clang,BLAS 2,symv,dsymv_,512,32.0,32.31,32.09,8.75e-16
+clang,BLAS 2,symv,dsymv_,1024,30.5,30.3,30.75,1.53e-15
+clang,BLAS 2,symv,dsymv_,2048,25.82,24.76,25.91,1.10e-15
+clang,BLAS 2,symv,chemv_,16,14.46,24.23,14.36,1.07e-07
+clang,BLAS 2,symv,chemv_,32,23.99,36.95,23.63,9.05e-08
+clang,BLAS 2,symv,chemv_,64,37.72,49.44,36.4,1.38e-07
+clang,BLAS 2,symv,chemv_,128,50.7,54.52,47.11,1.67e-07
+clang,BLAS 2,symv,chemv_,256,64.62,60.07,58.63,1.25e-07
+clang,BLAS 2,symv,chemv_,512,71.37,60.76,65.3,1.83e-07
+clang,BLAS 2,symv,chemv_,1024,75.7,62.31,63.25,1.54e-07
+clang,BLAS 2,symv,chemv_,2048,73.83,61.59,57.13,1.33e-07
+clang,BLAS 2,symv,zhemv_,16,11.45,19.07,16.69,1.84e-16
+clang,BLAS 2,symv,zhemv_,32,18.36,23.94,20.29,3.76e-16
+clang,BLAS 2,symv,zhemv_,64,26.1,26.12,21.5,7.38e-16
+clang,BLAS 2,symv,zhemv_,128,31.2,26.52,21.35,9.48e-16
+clang,BLAS 2,symv,zhemv_,256,37.8,28.35,22.18,1.66e-15
+clang,BLAS 2,symv,zhemv_,512,38.01,27.64,21.24,2.49e-15
+clang,BLAS 2,symv,zhemv_,1024,39.42,27.83,21.41,3.04e-15
+clang,BLAS 2,symv,zhemv_,2048,31.24,25.01,18.38,5.38e-15
+clang,BLAS 2,trmv,strmv_,16,2.99,4.96,2.85,1.33e-07
+clang,BLAS 2,trmv,strmv_,32,6.4,11.43,4.06,1.22e-07
+clang,BLAS 2,trmv,strmv_,64,12.85,19.73,7.04,2.97e-07
+clang,BLAS 2,trmv,strmv_,128,23.8,23.26,11.08,4.82e-07
+clang,BLAS 2,trmv,strmv_,256,32.23,31.94,18.57,7.81e-07
+clang,BLAS 2,trmv,strmv_,512,38.03,37.93,26.91,8.29e-07
+clang,BLAS 2,trmv,strmv_,1024,34.1,31.61,26.82,1.48e-06
+clang,BLAS 2,trmv,strmv_,2048,32.31,30.49,29.16,2.43e-06
+clang,BLAS 2,trmv,dtrmv_,16,2.99,4.7,2.83,1.24e-16
+clang,BLAS 2,trmv,dtrmv_,32,6.41,12.05,4.51,3.42e-16
+clang,BLAS 2,trmv,dtrmv_,64,12.32,19.55,6.51,6.64e-16
+clang,BLAS 2,trmv,dtrmv_,128,15.34,18.72,9.16,7.85e-16
+clang,BLAS 2,trmv,dtrmv_,256,17.36,19.23,12.01,1.01e-15
+clang,BLAS 2,trmv,dtrmv_,512,18.25,20.2,14.3,2.54e-15
+clang,BLAS 2,trmv,dtrmv_,1024,15.79,15.26,13.72,3.76e-15
+clang,BLAS 2,trmv,dtrmv_,2048,14.44,14.27,12.83,4.42e-15
+clang,BLAS 2,trmv,ctrmv_,16,7.23,16.54,7.57,1.12e-07
+clang,BLAS 2,trmv,ctrmv_,32,15.09,32.83,9.29,1.64e-07
+clang,BLAS 2,trmv,ctrmv_,64,28.75,45.2,13.69,4.50e-07
+clang,BLAS 2,trmv,ctrmv_,128,42.78,50.21,23.15,3.58e-07
+clang,BLAS 2,trmv,ctrmv_,256,57.57,54.22,36.26,6.15e-07
+clang,BLAS 2,trmv,ctrmv_,512,65.81,61.44,50.92,7.60e-07
+clang,BLAS 2,trmv,ctrmv_,1024,62.75,51.45,48.28,1.39e-06
+clang,BLAS 2,trmv,ctrmv_,2048,50.25,40.97,48.21,1.61e-06
+clang,BLAS 2,trmv,ztrmv_,16,6.98,13.77,7.15,2.80e-16
+clang,BLAS 2,trmv,ztrmv_,32,13.54,23.45,10.06,3.06e-16
+clang,BLAS 2,trmv,ztrmv_,64,22.46,23.41,13.16,9.86e-16
+clang,BLAS 2,trmv,ztrmv_,128,28.85,23.48,19.7,9.74e-16
+clang,BLAS 2,trmv,ztrmv_,256,33.57,26.0,27.43,1.26e-15
+clang,BLAS 2,trmv,ztrmv_,512,35.17,24.16,29.82,1.76e-15
+clang,BLAS 2,trmv,ztrmv_,1024,32.06,23.32,28.63,2.44e-15
+clang,BLAS 2,trmv,ztrmv_,2048,18.16,12.76,17.98,3.00e-15
+clang,BLAS 2,trsv,strsv_,16,2.26,2.29,2.14,9.47e-08
+clang,BLAS 2,trsv,strsv_,32,4.59,4.52,3.61,6.16e-08
+clang,BLAS 2,trsv,strsv_,64,9.61,8.63,6.95,5.93e-08
+clang,BLAS 2,trsv,strsv_,128,19.18,15.47,12.65,2.07e-07
+clang,BLAS 2,trsv,strsv_,256,29.98,21.59,18.88,7.22e-07
+clang,BLAS 2,trsv,strsv_,512,36.97,28.53,26.83,9.51e-07
+clang,BLAS 2,trsv,strsv_,1024,33.86,29.66,29.37,1.41e-06
+clang,BLAS 2,trsv,strsv_,2048,31.83,30.85,30.7,2.60e-06
+clang,BLAS 2,trsv,dtrsv_,16,2.07,2.04,2.0,1.18e-16
+clang,BLAS 2,trsv,dtrsv_,32,4.23,4.18,3.79,1.15e-16
+clang,BLAS 2,trsv,dtrsv_,64,8.61,7.48,7.02,1.10e-16
+clang,BLAS 2,trsv,dtrsv_,128,14.43,11.08,10.08,6.62e-16
+clang,BLAS 2,trsv,dtrsv_,256,16.74,14.45,12.8,1.35e-15
+clang,BLAS 2,trsv,dtrsv_,512,16.98,16.89,14.14,1.77e-15
+clang,BLAS 2,trsv,dtrsv_,1024,15.14,15.46,13.93,3.29e-15
+clang,BLAS 2,trsv,dtrsv_,2048,14.12,14.58,12.94,4.41e-15
+clang,BLAS 2,trsv,ctrsv_,16,3.48,4.41,4.82,9.76e-08
+clang,BLAS 2,trsv,ctrsv_,32,7.03,8.88,6.23,2.03e-07
+clang,BLAS 2,trsv,ctrsv_,64,13.72,15.61,11.38,3.18e-07
+clang,BLAS 2,trsv,ctrsv_,128,24.03,23.71,19.05,6.89e-07
+clang,BLAS 2,trsv,ctrsv_,256,36.09,33.6,30.19,5.19e-07
+clang,BLAS 2,trsv,ctrsv_,512,44.78,41.33,42.38,7.73e-07
+clang,BLAS 2,trsv,ctrsv_,1024,49.25,45.95,49.01,1.12e-06
+clang,BLAS 2,trsv,ctrsv_,2048,47.29,42.12,48.25,1.92e-06
+clang,BLAS 2,trsv,ztrsv_,16,4.16,4.12,4.51,1.82e-16
+clang,BLAS 2,trsv,ztrsv_,32,8.12,8.09,7.7,4.70e-16
+clang,BLAS 2,trsv,ztrsv_,64,13.89,12.01,12.25,5.92e-16
+clang,BLAS 2,trsv,ztrsv_,128,20.05,14.85,17.62,9.13e-16
+clang,BLAS 2,trsv,ztrsv_,256,24.3,17.34,24.36,9.18e-16
+clang,BLAS 2,trsv,ztrsv_,512,26.43,18.35,28.4,1.39e-15
+clang,BLAS 2,trsv,ztrsv_,1024,26.37,19.24,28.72,2.73e-15
+clang,BLAS 2,trsv,ztrsv_,2048,17.85,13.08,18.16,3.97e-15
+clang,BLAS 2,ger,sger_,16x16,20.15,7.19,3.88,5.97e-08
+clang,BLAS 2,ger,sger_,32x32,37.36,14.75,15.41,0.00e+00
+clang,BLAS 2,ger,sger_,64x64,33.17,9.64,24.75,0.00e+00
+clang,BLAS 2,ger,sger_,128x128,32.68,31.18,33.65,0.00e+00
+clang,BLAS 2,ger,sger_,256x256,32.68,32.5,33.67,0.00e+00
+clang,BLAS 2,ger,sger_,512x512,26.91,31.97,26.7,0.00e+00
+clang,BLAS 2,ger,sger_,1024x1024,19.27,19.92,19.94,0.00e+00
+clang,BLAS 2,ger,sger_,2048x2048,18.37,19.04,19.02,0.00e+00
+clang,BLAS 2,ger,dger_,16x16,14.72,7.63,7.68,0.00e+00
+clang,BLAS 2,ger,dger_,32x32,22.92,14.8,12.42,0.00e+00
+clang,BLAS 2,ger,dger_,64x64,17.5,18.56,14.91,0.00e+00
+clang,BLAS 2,ger,dger_,128x128,14.21,16.55,12.26,0.00e+00
+clang,BLAS 2,ger,dger_,256x256,13.09,16.55,12.57,0.00e+00
+clang,BLAS 2,ger,dger_,512x512,11.04,13.99,11.57,0.00e+00
+clang,BLAS 2,ger,dger_,1024x1024,9.44,9.84,9.95,0.00e+00
+clang,BLAS 2,ger,dger_,2048x2048,7.8,7.1,6.66,0.00e+00
+clang,BLAS 2,ger,cgeru_,16x16,38.65,25.35,9.32,6.26e-08
+clang,BLAS 2,ger,cgeru_,32x32,46.13,16.31,19.14,0.00e+00
+clang,BLAS 2,ger,cgeru_,64x64,78.44,51.59,38.5,0.00e+00
+clang,BLAS 2,ger,cgeru_,128x128,62.1,51.88,50.28,0.00e+00
+clang,BLAS 2,ger,cgeru_,256x256,61.8,56.95,56.0,0.00e+00
+clang,BLAS 2,ger,cgeru_,512x512,51.77,52.36,52.03,0.00e+00
+clang,BLAS 2,ger,cgeru_,1024x1024,37.05,39.63,38.95,0.00e+00
+clang,BLAS 2,ger,cgeru_,2048x2048,29.57,27.52,28.1,0.00e+00
+clang,BLAS 2,ger,zgeru_,16x16,28.05,19.66,10.74,0.00e+00
+clang,BLAS 2,ger,zgeru_,32x32,26.18,14.89,15.14,0.00e+00
+clang,BLAS 2,ger,zgeru_,64x64,31.51,26.69,24.77,0.00e+00
+clang,BLAS 2,ger,zgeru_,128x128,32.22,28.8,27.79,0.00e+00
+clang,BLAS 2,ger,zgeru_,256x256,29.8,29.07,28.85,0.00e+00
+clang,BLAS 2,ger,zgeru_,512x512,17.91,19.9,19.46,0.00e+00
+clang,BLAS 2,ger,zgeru_,1024x1024,18.02,19.35,19.08,0.00e+00
+clang,BLAS 2,ger,zgeru_,2048x2048,13.2,10.62,10.46,0.00e+00
+clang,BLAS 2,syr,ssyr_,16,3.26,5.28,2.94,0.00e+00
+clang,BLAS 2,syr,ssyr_,32,7.06,10.9,4.15,5.96e-08
+clang,BLAS 2,syr,ssyr_,64,14.29,19.77,7.49,0.00e+00
+clang,BLAS 2,syr,ssyr_,128,22.59,22.76,12.86,1.86e-09
+clang,BLAS 2,syr,ssyr_,256,26.4,23.77,17.7,2.98e-08
+clang,BLAS 2,syr,ssyr_,512,28.54,25.21,21.4,5.96e-08
+clang,BLAS 2,syr,ssyr_,1024,19.89,19.29,19.0,5.96e-08
+clang,BLAS 2,syr,ssyr_,2048,17.57,17.16,16.89,5.96e-08
+clang,BLAS 2,syr,dsyr_,16,3.38,4.19,3.05,0.00e+00
+clang,BLAS 2,syr,dsyr_,32,7.37,7.38,5.41,0.00e+00
+clang,BLAS 2,syr,dsyr_,64,13.33,10.58,9.16,0.00e+00
+clang,BLAS 2,syr,dsyr_,128,15.08,12.5,10.97,3.47e-18
+clang,BLAS 2,syr,dsyr_,256,15.22,13.32,12.31,5.55e-17
+clang,BLAS 2,syr,dsyr_,512,14.41,14.8,12.87,5.55e-17
+clang,BLAS 2,syr,dsyr_,1024,8.97,8.91,8.88,1.11e-16
+clang,BLAS 2,syr,dsyr_,2048,8.44,8.86,8.66,1.11e-16
+clang,BLAS 2,syr,cher_,16,7.35,7.24,7.65,6.26e-08
+clang,BLAS 2,syr,cher_,32,14.1,14.63,9.85,6.02e-08
+clang,BLAS 2,syr,cher_,64,26.95,24.88,15.03,5.97e-08
+clang,BLAS 2,syr,cher_,128,35.14,37.43,20.44,8.46e-08
+clang,BLAS 2,syr,cher_,256,38.5,44.16,29.12,5.96e-08
+clang,BLAS 2,syr,cher_,512,42.35,49.61,35.22,5.96e-08
+clang,BLAS 2,syr,cher_,1024,34.78,34.56,32.7,9.43e-08
+clang,BLAS 2,syr,cher_,2048,31.16,32.68,30.2,9.43e-08
+clang,BLAS 2,syr,zher_,16,7.75,8.71,7.93,1.17e-16
+clang,BLAS 2,syr,zher_,32,14.61,15.43,10.79,1.12e-16
+clang,BLAS 2,syr,zher_,64,18.76,22.19,14.91,1.11e-16
+clang,BLAS 2,syr,zher_,128,19.21,24.46,17.58,1.11e-16
+clang,BLAS 2,syr,zher_,256,20.38,26.93,21.06,1.11e-16
+clang,BLAS 2,syr,zher_,512,22.07,22.9,19.88,1.11e-16
+clang,BLAS 2,syr,zher_,1024,17.65,18.14,17.62,1.11e-16
+clang,BLAS 2,syr,zher_,2048,13.52,12.12,11.11,1.11e-16
+clang,BLAS 2,syr2,ssyr2_,16,6.51,9.82,3.16,5.97e-08
+clang,BLAS 2,syr2,ssyr2_,32,13.32,20.0,4.34,5.96e-08
+clang,BLAS 2,syr2,ssyr2_,64,24.91,30.45,7.85,5.96e-08
+clang,BLAS 2,syr2,ssyr2_,128,37.81,37.08,13.57,1.19e-07
+clang,BLAS 2,syr2,ssyr2_,256,46.28,40.29,19.2,1.19e-07
+clang,BLAS 2,syr2,ssyr2_,512,49.94,42.5,23.3,1.19e-07
+clang,BLAS 2,syr2,ssyr2_,1024,37.72,41.15,23.28,1.19e-07
+clang,BLAS 2,syr2,ssyr2_,2048,34.08,34.84,23.21,1.19e-07
+clang,BLAS 2,syr2,dsyr2_,16,6.11,9.65,3.31,1.11e-16
+clang,BLAS 2,syr2,dsyr2_,32,12.38,16.59,5.75,1.11e-16
+clang,BLAS 2,syr2,dsyr2_,64,20.47,22.86,9.4,1.11e-16
+clang,BLAS 2,syr2,dsyr2_,128,19.07,19.79,11.54,2.22e-16
+clang,BLAS 2,syr2,dsyr2_,256,22.93,26.1,13.97,2.22e-16
+clang,BLAS 2,syr2,dsyr2_,512,22.33,26.61,14.59,2.22e-16
+clang,BLAS 2,syr2,dsyr2_,1024,17.25,17.71,12.57,2.22e-16
+clang,BLAS 2,syr2,dsyr2_,2048,16.17,16.68,11.18,2.22e-16
+clang,BLAS 2,syr2,cher2_,16,7.75,20.79,7.73,8.92e-08
+clang,BLAS 2,syr2,cher2_,32,15.47,34.51,9.74,9.52e-08
+clang,BLAS 2,syr2,cher2_,64,28.35,50.69,15.26,9.44e-08
+clang,BLAS 2,syr2,cher2_,128,41.58,56.05,22.44,1.20e-07
+clang,BLAS 2,syr2,cher2_,256,52.26,61.43,30.96,1.19e-07
+clang,BLAS 2,syr2,cher2_,512,54.35,64.54,37.58,1.69e-07
+clang,BLAS 2,syr2,cher2_,1024,56.65,63.04,39.43,1.74e-07
+clang,BLAS 2,syr2,cher2_,2048,57.45,56.87,36.85,1.74e-07
+clang,BLAS 2,syr2,zher2_,16,8.25,15.97,7.83,1.65e-16
+clang,BLAS 2,syr2,zher2_,32,15.0,23.02,10.82,1.77e-16
+clang,BLAS 2,syr2,zher2_,64,22.06,26.16,15.04,1.76e-16
+clang,BLAS 2,syr2,zher2_,128,26.88,25.93,19.59,2.23e-16
+clang,BLAS 2,syr2,zher2_,256,26.6,27.15,22.64,2.22e-16
+clang,BLAS 2,syr2,zher2_,512,31.14,27.32,22.98,3.14e-16
+clang,BLAS 2,syr2,zher2_,1024,29.53,27.57,22.16,3.17e-16
+clang,BLAS 2,syr2,zher2_,2048,24.27,16.45,14.84,3.51e-16
+clang,BLAS 2,gbmv,sgbmv_,16x16,8.15,11.25,3.36,0.00e+00
+clang,BLAS 2,gbmv,sgbmv_,32x32,17.39,24.75,13.02,0.00e+00
+clang,BLAS 2,gbmv,sgbmv_,64x64,29.05,37.5,23.39,0.00e+00
+clang,BLAS 2,gbmv,sgbmv_,128x128,30.02,29.29,16.24,0.00e+00
+clang,BLAS 2,gbmv,sgbmv_,256x256,34.63,37.62,27.71,0.00e+00
+clang,BLAS 2,gbmv,sgbmv_,512x512,34.26,35.89,23.46,0.00e+00
+clang,BLAS 2,gbmv,sgbmv_,1024x1024,30.17,29.15,22.15,0.00e+00
+clang,BLAS 2,gbmv,sgbmv_,2048x2048,28.04,26.77,19.39,0.00e+00
+clang,BLAS 2,gbmv,dgbmv_,16x16,7.91,9.87,6.29,0.00e+00
+clang,BLAS 2,gbmv,dgbmv_,32x32,14.31,15.24,10.76,0.00e+00
+clang,BLAS 2,gbmv,dgbmv_,64x64,19.57,19.22,14.98,0.00e+00
+clang,BLAS 2,gbmv,dgbmv_,128x128,16.71,15.85,11.35,0.00e+00
+clang,BLAS 2,gbmv,dgbmv_,256x256,17.69,16.58,12.63,0.00e+00
+clang,BLAS 2,gbmv,dgbmv_,512x512,17.15,15.71,12.21,0.00e+00
+clang,BLAS 2,gbmv,dgbmv_,1024x1024,16.02,15.62,11.84,0.00e+00
+clang,BLAS 2,gbmv,dgbmv_,2048x2048,9.69,8.83,7.05,0.00e+00
+clang,BLAS 2,gbmv,cgbmv_,16x16,18.33,28.97,8.59,1.45e-07
+clang,BLAS 2,gbmv,cgbmv_,32x32,31.2,43.48,20.08,2.40e-07
+clang,BLAS 2,gbmv,cgbmv_,64x64,42.33,48.32,22.61,4.23e-07
+clang,BLAS 2,gbmv,cgbmv_,128x128,49.05,51.64,43.95,6.90e-07
+clang,BLAS 2,gbmv,cgbmv_,256x256,53.37,49.87,39.81,9.29e-07
+clang,BLAS 2,gbmv,cgbmv_,512x512,57.32,51.76,41.94,1.50e-06
+clang,BLAS 2,gbmv,cgbmv_,1024x1024,56.72,51.96,42.8,2.26e-06
+clang,BLAS 2,gbmv,cgbmv_,2048x2048,35.64,30.15,26.24,2.88e-06
+clang,BLAS 2,gbmv,zgbmv_,16x16,15.3,15.02,8.49,2.72e-16
+clang,BLAS 2,gbmv,zgbmv_,32x32,22.5,20.59,16.64,4.00e-16
+clang,BLAS 2,gbmv,zgbmv_,64x64,23.86,22.29,15.93,5.87e-16
+clang,BLAS 2,gbmv,zgbmv_,128x128,27.3,25.98,19.79,1.18e-15
+clang,BLAS 2,gbmv,zgbmv_,256x256,30.73,22.32,25.01,1.61e-15
+clang,BLAS 2,gbmv,zgbmv_,512x512,29.52,21.81,22.74,2.55e-15
+clang,BLAS 2,gbmv,zgbmv_,1024x1024,25.52,23.43,18.66,3.82e-15
+clang,BLAS 2,gbmv,zgbmv_,2048x2048,16.13,12.89,10.91,5.96e-15
+clang,BLAS 2,sbmv,ssbmv_,16,4.92,6.6,3.1,6.38e-08
+clang,BLAS 2,sbmv,ssbmv_,32,9.82,10.89,4.13,6.12e-08
+clang,BLAS 2,sbmv,ssbmv_,64,16.94,17.02,7.24,5.96e-08
+clang,BLAS 2,sbmv,ssbmv_,128,24.62,24.51,12.7,6.07e-08
+clang,BLAS 2,sbmv,ssbmv_,256,38.62,32.6,19.04,6.05e-08
+clang,BLAS 2,sbmv,ssbmv_,512,48.04,32.22,22.74,5.97e-08
+clang,BLAS 2,sbmv,ssbmv_,1024,54.25,38.11,24.09,1.19e-07
+clang,BLAS 2,sbmv,ssbmv_,2048,57.95,40.44,25.81,5.96e-08
+clang,BLAS 2,sbmv,dsbmv_,16,4.91,5.31,3.5,1.19e-16
+clang,BLAS 2,sbmv,dsbmv_,32,8.69,10.25,5.81,1.14e-16
+clang,BLAS 2,sbmv,dsbmv_,64,13.52,18.81,9.49,1.11e-16
+clang,BLAS 2,sbmv,dsbmv_,128,15.6,21.2,12.12,1.13e-16
+clang,BLAS 2,sbmv,dsbmv_,256,23.41,21.68,13.08,2.25e-16
+clang,BLAS 2,sbmv,dsbmv_,512,29.38,24.16,14.83,1.11e-16
+clang,BLAS 2,sbmv,dsbmv_,1024,29.07,23.26,14.08,2.22e-16
+clang,BLAS 2,sbmv,dsbmv_,2048,25.86,18.97,12.8,2.22e-16
+clang,BLAS 2,sbmv,chbmv_,16,8.4,19.98,6.58,5.67e-08
+clang,BLAS 2,sbmv,chbmv_,32,15.95,32.63,10.05,4.47e-08
+clang,BLAS 2,sbmv,chbmv_,64,28.72,39.6,15.84,2.27e-07
+clang,BLAS 2,sbmv,chbmv_,128,32.4,43.05,23.9,4.88e-07
+clang,BLAS 2,sbmv,chbmv_,256,37.49,51.86,31.02,8.49e-07
+clang,BLAS 2,sbmv,chbmv_,512,54.58,55.4,40.22,1.22e-06
+clang,BLAS 2,sbmv,chbmv_,1024,67.73,57.03,44.66,1.72e-06
+clang,BLAS 2,sbmv,chbmv_,2048,74.1,48.0,41.89,2.28e-06
+clang,BLAS 2,sbmv,zhbmv_,16,6.89,16.72,8.97,1.02e-16
+clang,BLAS 2,sbmv,zhbmv_,32,12.93,21.47,12.76,2.63e-16
+clang,BLAS 2,sbmv,zhbmv_,64,18.1,22.78,17.79,6.01e-16
+clang,BLAS 2,sbmv,zhbmv_,128,21.25,23.12,21.03,1.15e-15
+clang,BLAS 2,sbmv,zhbmv_,256,20.52,25.21,26.1,1.84e-15
+clang,BLAS 2,sbmv,zhbmv_,512,28.75,25.46,27.64,2.67e-15
+clang,BLAS 2,sbmv,zhbmv_,1024,35.32,26.48,27.68,3.14e-15
+clang,BLAS 2,sbmv,zhbmv_,2048,31.41,15.44,16.84,5.92e-15
+clang,BLAS 2,spmv,sspmv_,16,5.04,9.36,3.05,6.79e-08
+clang,BLAS 2,spmv,sspmv_,32,9.74,17.15,4.18,6.09e-08
+clang,BLAS 2,spmv,sspmv_,64,16.65,27.86,7.26,6.00e-08
+clang,BLAS 2,spmv,sspmv_,128,26.37,39.3,12.74,6.05e-08
+clang,BLAS 2,spmv,sspmv_,256,40.63,44.08,19.37,1.20e-07
+clang,BLAS 2,spmv,sspmv_,512,52.22,48.48,25.07,1.19e-07
+clang,BLAS 2,spmv,sspmv_,1024,58.76,48.03,27.61,1.19e-07
+clang,BLAS 2,spmv,sspmv_,2048,62.23,49.35,28.78,1.19e-07
+clang,BLAS 2,spmv,dspmv_,16,4.92,8.02,3.52,1.26e-16
+clang,BLAS 2,spmv,dspmv_,32,8.52,13.78,5.79,1.13e-16
+clang,BLAS 2,spmv,dspmv_,64,13.34,21.83,9.26,1.12e-16
+clang,BLAS 2,spmv,dspmv_,128,16.05,23.92,12.06,1.13e-16
+clang,BLAS 2,spmv,dspmv_,256,28.67,26.31,15.14,1.12e-16
+clang,BLAS 2,spmv,dspmv_,512,33.46,26.47,16.54,2.23e-16
+clang,BLAS 2,spmv,dspmv_,1024,32.14,26.02,15.96,2.22e-16
+clang,BLAS 2,spmv,dspmv_,2048,29.73,23.41,14.46,2.22e-16
+clang,BLAS 2,spmv,chpmv_,16,8.49,25.47,6.15,6.49e-08
+clang,BLAS 2,spmv,chpmv_,32,16.07,37.82,9.65,7.41e-08
+clang,BLAS 2,spmv,chpmv_,64,29.05,48.09,15.61,3.02e-07
+clang,BLAS 2,spmv,chpmv_,128,40.24,57.34,24.02,5.23e-07
+clang,BLAS 2,spmv,chpmv_,256,40.48,64.36,32.43,7.54e-07
+clang,BLAS 2,spmv,chpmv_,512,57.46,68.67,39.68,1.11e-06
+clang,BLAS 2,spmv,chpmv_,1024,69.39,67.87,44.52,1.61e-06
+clang,BLAS 2,spmv,chpmv_,2048,78.13,68.33,45.51,2.58e-06
+clang,BLAS 2,spmv,zhpmv_,16,6.82,20.6,8.89,1.21e-16
+clang,BLAS 2,spmv,zhpmv_,32,12.75,25.47,12.8,3.02e-16
+clang,BLAS 2,spmv,zhpmv_,64,19.11,28.15,17.54,7.52e-16
+clang,BLAS 2,spmv,zhpmv_,128,24.26,29.82,21.77,9.07e-16
+clang,BLAS 2,spmv,zhpmv_,256,21.07,31.0,24.82,1.54e-15
+clang,BLAS 2,spmv,zhpmv_,512,29.52,31.06,26.9,2.19e-15
+clang,BLAS 2,spmv,zhpmv_,1024,36.91,31.2,26.6,3.56e-15
+clang,BLAS 2,spmv,zhpmv_,2048,33.79,28.22,17.78,4.41e-15
+clang,BLAS 2,tbmv,stbmv_,16,2.25,3.2,3.01,5.31e-08
+clang,BLAS 2,tbmv,stbmv_,32,4.6,5.35,4.16,1.28e-07
+clang,BLAS 2,tbmv,stbmv_,64,8.31,8.8,7.15,4.18e-07
+clang,BLAS 2,tbmv,stbmv_,128,13.74,12.53,11.12,2.99e-07
+clang,BLAS 2,tbmv,stbmv_,256,24.52,17.58,15.54,9.09e-07
+clang,BLAS 2,tbmv,stbmv_,512,31.19,21.12,19.51,1.08e-06
+clang,BLAS 2,tbmv,stbmv_,1024,29.58,19.99,19.86,1.74e-06
+clang,BLAS 2,tbmv,stbmv_,2048,31.0,20.03,19.97,2.52e-06
+clang,BLAS 2,tbmv,dtbmv_,16,2.18,2.62,3.0,3.95e-16
+clang,BLAS 2,tbmv,dtbmv_,32,4.23,4.69,4.71,2.38e-16
+clang,BLAS 2,tbmv,dtbmv_,64,7.21,7.63,6.65,5.85e-16
+clang,BLAS 2,tbmv,dtbmv_,128,9.61,11.04,8.96,5.57e-16
+clang,BLAS 2,tbmv,dtbmv_,256,15.61,12.84,10.85,1.13e-15
+clang,BLAS 2,tbmv,dtbmv_,512,17.44,13.12,11.66,2.02e-15
+clang,BLAS 2,tbmv,dtbmv_,1024,15.65,11.42,10.56,3.61e-15
+clang,BLAS 2,tbmv,dtbmv_,2048,14.63,10.66,10.03,5.15e-15
+clang,BLAS 2,tbmv,ctbmv_,16,8.55,8.4,8.1,2.31e-07
+clang,BLAS 2,tbmv,ctbmv_,32,15.86,15.85,9.57,2.82e-07
+clang,BLAS 2,tbmv,ctbmv_,64,23.54,26.31,14.63,3.45e-07
+clang,BLAS 2,tbmv,ctbmv_,128,26.49,33.7,20.29,5.04e-07
+clang,BLAS 2,tbmv,ctbmv_,256,44.49,41.6,28.38,7.49e-07
+clang,BLAS 2,tbmv,ctbmv_,512,52.76,44.42,33.92,1.76e-06
+clang,BLAS 2,tbmv,ctbmv_,1024,54.48,40.24,34.7,2.13e-06
+clang,BLAS 2,tbmv,ctbmv_,2048,49.37,35.31,31.53,2.97e-06
+clang,BLAS 2,tbmv,ztbmv_,16,8.29,8.19,8.06,4.31e-16
+clang,BLAS 2,tbmv,ztbmv_,32,13.01,13.41,10.63,2.94e-16
+clang,BLAS 2,tbmv,ztbmv_,64,15.37,17.58,13.43,1.01e-15
+clang,BLAS 2,tbmv,ztbmv_,128,18.17,21.31,17.76,1.00e-15
+clang,BLAS 2,tbmv,ztbmv_,256,29.16,23.99,21.37,1.40e-15
+clang,BLAS 2,tbmv,ztbmv_,512,30.0,22.93,21.64,2.58e-15
+clang,BLAS 2,tbmv,ztbmv_,1024,30.09,22.34,21.88,2.77e-15
+clang,BLAS 2,tbmv,ztbmv_,2048,18.01,12.96,12.23,5.54e-15
+clang,BLAS 2,tbsv,stbsv_,16,1.69,3.48,2.31,8.68e-09
+clang,BLAS 2,tbsv,stbsv_,32,3.77,6.79,3.7,6.29e-09
+clang,BLAS 2,tbsv,stbsv_,64,7.94,13.28,6.99,1.16e-09
+clang,BLAS 2,tbsv,stbsv_,128,13.86,23.24,12.07,9.42e-08
+clang,BLAS 2,tbsv,stbsv_,256,22.62,30.64,16.61,2.46e-08
+clang,BLAS 2,tbsv,stbsv_,512,28.81,34.57,20.14,2.26e-08
+clang,BLAS 2,tbsv,stbsv_,1024,29.09,28.75,19.73,2.32e-08
+clang,BLAS 2,tbsv,stbsv_,2048,30.6,30.32,20.9,2.28e-08
+clang,BLAS 2,tbsv,dtbsv_,16,1.75,2.93,2.14,1.29e-16
+clang,BLAS 2,tbsv,dtbsv_,32,3.67,5.9,3.92,2.34e-17
+clang,BLAS 2,tbsv,dtbsv_,64,6.96,11.28,7.1,0.00e+00
+clang,BLAS 2,tbsv,dtbsv_,128,10.16,15.41,9.73,4.39e-17
+clang,BLAS 2,tbsv,dtbsv_,256,15.09,18.62,10.98,2.24e-20
+clang,BLAS 2,tbsv,dtbsv_,512,17.23,19.76,12.02,0.00e+00
+clang,BLAS 2,tbsv,dtbsv_,1024,15.49,15.85,10.98,8.65e-17
+clang,BLAS 2,tbsv,dtbsv_,2048,14.0,13.66,10.05,0.00e+00
+clang,BLAS 2,tbsv,ctbsv_,16,3.96,4.9,5.17,1.02e-07
+clang,BLAS 2,tbsv,ctbsv_,32,7.76,9.4,6.44,3.43e-07
+clang,BLAS 2,tbsv,ctbsv_,64,14.69,18.03,11.55,3.99e-07
+clang,BLAS 2,tbsv,ctbsv_,128,22.49,29.18,19.12,4.26e-07
+clang,BLAS 2,tbsv,ctbsv_,256,34.95,39.02,27.02,7.63e-07
+clang,BLAS 2,tbsv,ctbsv_,512,46.22,44.79,33.39,1.08e-06
+clang,BLAS 2,tbsv,ctbsv_,1024,51.48,42.94,36.43,1.49e-06
+clang,BLAS 2,tbsv,ctbsv_,2048,46.71,36.36,32.61,2.91e-06
+clang,BLAS 2,tbsv,ztbsv_,16,5.57,4.18,4.85,3.79e-16
+clang,BLAS 2,tbsv,ztbsv_,32,9.99,8.08,7.98,3.90e-16
+clang,BLAS 2,tbsv,ztbsv_,64,14.16,14.45,12.27,6.38e-16
+clang,BLAS 2,tbsv,ztbsv_,128,15.65,20.58,16.49,9.02e-16
+clang,BLAS 2,tbsv,ztbsv_,256,22.38,25.14,20.02,1.72e-15
+clang,BLAS 2,tbsv,ztbsv_,512,27.87,24.34,20.5,1.77e-15
+clang,BLAS 2,tbsv,ztbsv_,1024,28.73,24.74,21.23,2.97e-15
+clang,BLAS 2,tbsv,ztbsv_,2048,17.61,12.84,12.4,4.51e-15
+clang,BLAS 2,tpmv,stpmv_,16,2.39,6.58,3.1,1.13e-07
+clang,BLAS 2,tpmv,stpmv_,32,4.75,15.14,4.22,1.64e-07
+clang,BLAS 2,tpmv,stpmv_,64,8.54,28.22,7.18,2.98e-07
+clang,BLAS 2,tpmv,stpmv_,128,14.54,40.26,11.37,4.23e-07
+clang,BLAS 2,tpmv,stpmv_,256,24.14,35.13,14.88,4.82e-07
+clang,BLAS 2,tpmv,stpmv_,512,31.05,37.75,19.84,1.45e-06
+clang,BLAS 2,tpmv,stpmv_,1024,32.32,35.77,21.16,1.46e-06
+clang,BLAS 2,tpmv,stpmv_,2048,33.21,33.28,20.83,3.57e-06
+clang,BLAS 2,tpmv,dtpmv_,16,2.32,6.03,3.08,4.22e-16
+clang,BLAS 2,tpmv,dtpmv_,32,4.36,13.6,4.69,3.06e-16
+clang,BLAS 2,tpmv,dtpmv_,64,7.31,20.88,6.64,3.70e-16
+clang,BLAS 2,tpmv,dtpmv_,128,9.79,19.54,7.56,9.85e-16
+clang,BLAS 2,tpmv,dtpmv_,256,16.37,21.02,10.12,1.44e-15
+clang,BLAS 2,tpmv,dtpmv_,512,18.98,21.08,11.96,2.16e-15
+clang,BLAS 2,tpmv,dtpmv_,1024,17.45,17.59,11.34,2.71e-15
+clang,BLAS 2,tpmv,dtpmv_,2048,16.12,16.01,10.88,5.38e-15
+clang,BLAS 2,tpmv,ctpmv_,16,8.97,20.1,8.25,1.33e-07
+clang,BLAS 2,tpmv,ctpmv_,32,16.76,35.99,9.69,1.96e-07
+clang,BLAS 2,tpmv,ctpmv_,64,25.0,49.89,14.42,2.69e-07
+clang,BLAS 2,tpmv,ctpmv_,128,27.89,53.14,20.41,6.53e-07
+clang,BLAS 2,tpmv,ctpmv_,256,46.24,60.97,27.99,9.64e-07
+clang,BLAS 2,tpmv,ctpmv_,512,56.17,62.69,35.1,1.36e-06
+clang,BLAS 2,tpmv,ctpmv_,1024,60.3,61.84,37.11,3.21e-06
+clang,BLAS 2,tpmv,ctpmv_,2048,58.26,58.63,37.43,2.96e-06
+clang,BLAS 2,tpmv,ztpmv_,16,8.62,18.25,8.16,2.52e-16
+clang,BLAS 2,tpmv,ztpmv_,32,13.63,25.21,10.71,3.66e-16
+clang,BLAS 2,tpmv,ztpmv_,64,16.98,28.72,13.66,6.71e-16
+clang,BLAS 2,tpmv,ztpmv_,128,17.99,27.08,17.16,8.65e-16
+clang,BLAS 2,tpmv,ztpmv_,256,30.33,27.63,20.34,1.64e-15
+clang,BLAS 2,tpmv,ztpmv_,512,34.68,28.85,22.17,2.54e-15
+clang,BLAS 2,tpmv,ztpmv_,1024,32.42,27.41,22.17,4.42e-15
+clang,BLAS 2,tpmv,ztpmv_,2048,19.2,19.53,13.57,6.64e-15
+clang,BLAS 2,tpsv,stpsv_,16,1.85,3.52,2.31,3.49e-08
+clang,BLAS 2,tpsv,stpsv_,32,3.94,6.52,3.7,6.30e-08
+clang,BLAS 2,tpsv,stpsv_,64,8.13,12.82,7.0,1.34e-08
+clang,BLAS 2,tpsv,stpsv_,128,14.45,24.89,12.49,2.59e-08
+clang,BLAS 2,tpsv,stpsv_,256,23.28,33.32,17.2,4.82e-08
+clang,BLAS 2,tpsv,stpsv_,512,30.15,38.98,21.35,2.32e-08
+clang,BLAS 2,tpsv,stpsv_,1024,32.09,37.29,22.55,2.27e-08
+clang,BLAS 2,tpsv,stpsv_,2048,32.98,35.41,23.41,9.04e-08
+clang,BLAS 2,tpsv,dtpsv_,16,1.91,2.86,2.14,4.06e-18
+clang,BLAS 2,tpsv,dtpsv_,32,3.85,5.65,3.92,0.00e+00
+clang,BLAS 2,tpsv,dtpsv_,64,7.13,10.93,7.12,2.50e-17
+clang,BLAS 2,tpsv,dtpsv_,128,9.46,17.4,9.06,2.41e-17
+clang,BLAS 2,tpsv,dtpsv_,256,15.1,20.21,12.0,1.12e-17
+clang,BLAS 2,tpsv,dtpsv_,512,17.74,22.01,12.69,1.08e-17
+clang,BLAS 2,tpsv,dtpsv_,1024,16.94,18.28,12.44,8.45e-17
+clang,BLAS 2,tpsv,dtpsv_,2048,16.01,16.75,11.76,4.21e-17
+clang,BLAS 2,tpsv,ctpsv_,16,4.33,5.44,5.2,5.73e-08
+clang,BLAS 2,tpsv,ctpsv_,32,8.12,10.52,6.45,1.05e-07
+clang,BLAS 2,tpsv,ctpsv_,64,14.83,20.0,11.55,3.26e-07
+clang,BLAS 2,tpsv,ctpsv_,128,23.22,32.08,19.68,4.57e-07
+clang,BLAS 2,tpsv,ctpsv_,256,35.2,43.91,28.79,5.57e-07
+clang,BLAS 2,tpsv,ctpsv_,512,46.28,53.86,35.69,9.50e-07
+clang,BLAS 2,tpsv,ctpsv_,1024,53.14,62.33,40.92,1.55e-06
+clang,BLAS 2,tpsv,ctpsv_,2048,55.12,61.0,41.63,2.92e-06
+clang,BLAS 2,tpsv,ztpsv_,16,6.08,4.64,4.84,1.69e-16
+clang,BLAS 2,tpsv,ztpsv_,32,10.53,8.59,7.98,2.77e-16
+clang,BLAS 2,tpsv,ztpsv_,64,14.93,13.79,12.69,4.59e-16
+clang,BLAS 2,tpsv,ztpsv_,128,16.56,18.49,17.33,1.05e-15
+clang,BLAS 2,tpsv,ztpsv_,256,21.86,22.42,20.86,1.76e-15
+clang,BLAS 2,tpsv,ztpsv_,512,28.5,26.36,23.15,2.24e-15
+clang,BLAS 2,tpsv,ztpsv_,1024,30.22,27.99,23.8,2.70e-15
+clang,BLAS 2,tpsv,ztpsv_,2048,18.67,19.92,15.1,4.24e-15
+clang,BLAS 2,spr,sspr_,16,3.22,5.51,3.14,3.78e-10
+clang,BLAS 2,spr,sspr_,32,6.52,10.83,4.3,7.46e-10
+clang,BLAS 2,spr,sspr_,64,12.35,18.98,7.65,3.74e-10
+clang,BLAS 2,spr,sspr_,128,19.21,25.83,13.52,1.86e-10
+clang,BLAS 2,spr,sspr_,256,21.48,24.33,18.23,1.86e-10
+clang,BLAS 2,spr,sspr_,512,24.38,25.05,21.89,9.31e-11
+clang,BLAS 2,spr,sspr_,1024,23.68,22.21,21.77,4.66e-11
+clang,BLAS 2,spr,sspr_,2048,19.19,19.15,19.41,4.66e-11
+clang,BLAS 2,spr,dspr_,16,3.26,5.9,3.29,7.05e-19
+clang,BLAS 2,spr,dspr_,32,6.3,9.36,5.58,1.39e-18
+clang,BLAS 2,spr,dspr_,64,10.31,12.19,9.28,6.96e-19
+clang,BLAS 2,spr,dspr_,128,11.32,13.06,11.13,3.47e-19
+clang,BLAS 2,spr,dspr_,256,12.77,13.31,12.59,3.47e-19
+clang,BLAS 2,spr,dspr_,512,13.7,13.4,13.32,1.74e-19
+clang,BLAS 2,spr,dspr_,1024,9.67,9.85,9.95,8.67e-20
+clang,BLAS 2,spr,dspr_,2048,9.52,9.32,9.55,8.67e-20
+clang,BLAS 2,spr,chpr_,16,6.83,5.69,8.16,2.13e-09
+clang,BLAS 2,spr,chpr_,32,13.2,11.12,10.15,1.50e-09
+clang,BLAS 2,spr,chpr_,64,24.16,19.57,15.5,9.60e-08
+clang,BLAS 2,spr,chpr_,128,33.64,31.89,22.89,9.53e-08
+clang,BLAS 2,spr,chpr_,256,42.42,42.85,30.93,9.56e-08
+clang,BLAS 2,spr,chpr_,512,47.4,50.59,37.48,9.54e-08
+clang,BLAS 2,spr,chpr_,1024,37.6,39.47,36.65,9.54e-08
+clang,BLAS 2,spr,chpr_,2048,37.02,37.38,36.68,9.54e-08
+clang,BLAS 2,spr,zhpr_,16,7.23,7.22,8.43,3.97e-18
+clang,BLAS 2,spr,zhpr_,32,12.9,13.52,10.85,1.78e-16
+clang,BLAS 2,spr,zhpr_,64,19.18,19.7,15.14,1.79e-16
+clang,BLAS 2,spr,zhpr_,128,23.02,24.9,18.62,1.78e-16
+clang,BLAS 2,spr,zhpr_,256,25.97,27.5,21.64,1.78e-16
+clang,BLAS 2,spr,zhpr_,512,25.01,26.6,22.19,1.78e-16
+clang,BLAS 2,spr,zhpr_,1024,18.98,19.52,19.22,1.78e-16
+clang,BLAS 2,spr,zhpr_,2048,15.11,13.69,13.25,1.78e-16
+clang,BLAS 2,spr2,sspr2_,16,4.93,8.69,3.37,9.68e-08
+clang,BLAS 2,spr2,sspr2_,32,10.0,17.97,4.49,9.55e-08
+clang,BLAS 2,spr2,sspr2_,64,18.9,29.62,8.0,9.57e-08
+clang,BLAS 2,spr2,sspr2_,128,31.1,38.32,13.83,9.55e-08
+clang,BLAS 2,spr2,sspr2_,256,38.32,39.17,19.55,9.55e-08
+clang,BLAS 2,spr2,sspr2_,512,45.0,42.79,23.74,9.54e-08
+clang,BLAS 2,spr2,sspr2_,1024,44.75,40.95,25.02,9.54e-08
+clang,BLAS 2,spr2,sspr2_,2048,37.48,36.49,25.06,9.54e-08
+clang,BLAS 2,spr2,dspr2_,16,5.27,8.42,3.54,1.80e-16
+clang,BLAS 2,spr2,dspr2_,32,9.92,15.16,5.94,1.78e-16
+clang,BLAS 2,spr2,dspr2_,64,16.6,20.05,9.58,1.78e-16
+clang,BLAS 2,spr2,dspr2_,128,19.96,19.85,12.05,1.78e-16
+clang,BLAS 2,spr2,dspr2_,256,23.31,21.15,13.87,1.78e-16
+clang,BLAS 2,spr2,dspr2_,512,25.27,22.12,14.69,1.78e-16
+clang,BLAS 2,spr2,dspr2_,1024,18.98,19.0,13.41,1.78e-16
+clang,BLAS 2,spr2,dspr2_,2048,18.37,18.37,12.26,1.78e-16
+clang,BLAS 2,spr2,chpr2_,16,7.81,22.65,8.24,9.64e-08
+clang,BLAS 2,spr2,chpr2_,32,14.85,35.2,10.02,9.58e-08
+clang,BLAS 2,spr2,chpr2_,64,26.2,48.02,15.47,9.60e-08
+clang,BLAS 2,spr2,chpr2_,128,38.72,54.37,23.09,1.91e-07
+clang,BLAS 2,spr2,chpr2_,256,52.2,58.93,31.89,1.91e-07
+clang,BLAS 2,spr2,chpr2_,512,65.04,61.88,39.23,1.91e-07
+clang,BLAS 2,spr2,chpr2_,1024,66.52,62.23,41.71,1.91e-07
+clang,BLAS 2,spr2,chpr2_,2048,67.67,60.0,41.51,1.91e-07
+clang,BLAS 2,spr2,zhpr2_,16,8.28,16.88,8.28,1.80e-16
+clang,BLAS 2,spr2,zhpr2_,32,14.16,21.84,10.92,3.57e-16
+clang,BLAS 2,spr2,zhpr2_,64,21.84,25.53,15.48,1.79e-16
+clang,BLAS 2,spr2,zhpr2_,128,28.57,27.14,19.87,3.55e-16
+clang,BLAS 2,spr2,zhpr2_,256,34.61,27.92,23.24,3.56e-16
+clang,BLAS 2,spr2,zhpr2_,512,38.36,28.66,24.96,3.55e-16
+clang,BLAS 2,spr2,zhpr2_,1024,35.17,28.78,23.12,3.55e-16
+clang,BLAS 2,spr2,zhpr2_,2048,29.36,18.95,16.79,3.55e-16
+clang,BLAS 3,gemm,sgemm_,16 x 16 x 16,51.78,64.6,31.89,1.22e-07
+clang,BLAS 3,gemm,sgemm_,32 x 32 x 32,90.52,103.68,57.09,2.46e-07
+clang,BLAS 3,gemm,sgemm_,64 x 64 x 64,109.04,119.03,79.33,2.02e-07
+clang,BLAS 3,gemm,sgemm_,128 x 128 x 128,114.51,109.59,94.55,3.02e-07
+clang,BLAS 3,gemm,sgemm_,256 x 256 x 256,121.02,117.18,109.08,3.90e-07
+clang,BLAS 3,gemm,sgemm_,512 x 512 x 512,119.45,119.69,116.31,6.93e-07
+clang,BLAS 3,gemm,sgemm_,1024 x 1024 x 1024,122.15,121.22,120.77,5.88e-07
+clang,BLAS 3,gemm,sgemm_,2048 x 2048 x 2048,120.97,121.76,121.9,6.09e-07
+clang,BLAS 3,gemm,dgemm_,16 x 16 x 16,33.31,40.99,26.3,0.00e+00
+clang,BLAS 3,gemm,dgemm_,32 x 32 x 32,48.37,54.15,38.64,1.53e-16
+clang,BLAS 3,gemm,dgemm_,64 x 64 x 64,52.59,58.46,42.93,0.00e+00
+clang,BLAS 3,gemm,dgemm_,128 x 128 x 128,57.33,55.92,51.06,0.00e+00
+clang,BLAS 3,gemm,dgemm_,256 x 256 x 256,60.3,58.46,55.91,7.26e-16
+clang,BLAS 3,gemm,dgemm_,512 x 512 x 512,59.48,59.3,58.32,8.94e-16
+clang,BLAS 3,gemm,dgemm_,1024 x 1024 x 1024,60.02,60.34,58.55,7.74e-16
+clang,BLAS 3,gemm,dgemm_,2048 x 2048 x 2048,58.64,60.53,58.7,7.31e-16
+clang,BLAS 3,gemm,cgemm_,16 x 16 x 16,70.59,66.1,49.25,2.12e-07
+clang,BLAS 3,gemm,cgemm_,32 x 32 x 32,100.95,100.16,75.47,2.29e-07
+clang,BLAS 3,gemm,cgemm_,64 x 64 x 64,109.83,108.64,91.18,3.98e-07
+clang,BLAS 3,gemm,cgemm_,128 x 128 x 128,118.89,118.3,106.88,5.49e-07
+clang,BLAS 3,gemm,cgemm_,256 x 256 x 256,121.7,120.57,115.5,1.00e-06
+clang,BLAS 3,gemm,cgemm_,512 x 512 x 512,121.0,121.59,119.65,6.76e-07
+clang,BLAS 3,gemm,cgemm_,1024 x 1024 x 1024,121.92,123.83,122.05,6.71e-07
+clang,BLAS 3,gemm,cgemm_,2048 x 2048 x 2048,119.87,123.78,122.37,6.49e-07
+clang,BLAS 3,gemm,zgemm_,16 x 16 x 16,39.25,38.86,32.94,3.26e-16
+clang,BLAS 3,gemm,zgemm_,32 x 32 x 32,50.18,47.44,43.54,4.30e-16
+clang,BLAS 3,gemm,zgemm_,64 x 64 x 64,54.65,54.6,49.69,1.06e-15
+clang,BLAS 3,gemm,zgemm_,128 x 128 x 128,58.72,58.68,56.11,1.09e-15
+clang,BLAS 3,gemm,zgemm_,256 x 256 x 256,59.92,59.79,58.54,9.70e-16
+clang,BLAS 3,gemm,zgemm_,512 x 512 x 512,60.42,61.02,60.49,1.03e-15
+clang,BLAS 3,gemm,zgemm_,1024 x 1024 x 1024,60.23,61.82,61.4,1.08e-15
+clang,BLAS 3,gemm,zgemm_,2048 x 2048 x 2048,59.51,61.84,61.31,1.04e-15
+clang,BLAS 3,symm,ssymm_,16 x 16,18.12,26.33,36.09,1.11e-07
+clang,BLAS 3,symm,ssymm_,32 x 32,33.22,59.77,62.1,2.14e-07
+clang,BLAS 3,symm,ssymm_,64 x 64,56.46,88.17,84.88,5.92e-07
+clang,BLAS 3,symm,ssymm_,128 x 128,78.56,106.89,100.43,5.60e-07
+clang,BLAS 3,symm,ssymm_,256 x 256,97.66,116.39,112.86,6.65e-07
+clang,BLAS 3,symm,ssymm_,512 x 512,111.15,119.36,118.4,1.48e-06
+clang,BLAS 3,symm,ssymm_,1024 x 1024,118.86,120.34,120.98,1.73e-06
+clang,BLAS 3,symm,ssymm_,2048 x 2048,121.0,122.23,122.69,1.97e-06
+clang,BLAS 3,symm,dsymm_,16 x 16,15.73,19.87,25.37,1.03e-16
+clang,BLAS 3,symm,dsymm_,32 x 32,26.17,38.47,36.28,0.00e+00
+clang,BLAS 3,symm,dsymm_,64 x 64,37.8,47.88,43.9,2.01e-16
+clang,BLAS 3,symm,dsymm_,128 x 128,47.4,55.35,51.97,0.00e+00
+clang,BLAS 3,symm,dsymm_,256 x 256,54.45,58.47,56.39,2.06e-16
+clang,BLAS 3,symm,dsymm_,512 x 512,57.94,59.01,57.56,2.55e-15
+clang,BLAS 3,symm,dsymm_,1024 x 1024,59.73,60.39,58.95,2.58e-15
+clang,BLAS 3,symm,dsymm_,2048 x 2048,58.56,60.49,58.68,2.91e-15
+clang,BLAS 3,symm,chemm_,16 x 16,40.33,54.43,50.89,1.82e-07
+clang,BLAS 3,symm,chemm_,32 x 32,63.98,92.43,76.79,3.21e-07
+clang,BLAS 3,symm,chemm_,64 x 64,85.58,106.77,94.68,4.08e-07
+clang,BLAS 3,symm,chemm_,128 x 128,102.87,115.88,108.83,1.04e-06
+clang,BLAS 3,symm,chemm_,256 x 256,113.15,120.7,116.74,1.40e-06
+clang,BLAS 3,symm,chemm_,512 x 512,118.93,121.62,120.58,1.45e-06
+clang,BLAS 3,symm,chemm_,1024 x 1024,121.17,123.18,122.37,1.48e-06
+clang,BLAS 3,symm,chemm_,2048 x 2048,119.57,123.78,122.67,1.81e-06
+clang,BLAS 3,symm,zhemm_,16 x 16,26.42,35.65,34.49,3.39e-16
+clang,BLAS 3,symm,zhemm_,32 x 32,38.42,47.21,45.76,4.98e-16
+clang,BLAS 3,symm,zhemm_,64 x 64,48.08,54.29,52.14,8.99e-16
+clang,BLAS 3,symm,zhemm_,128 x 128,54.95,58.53,57.56,1.81e-15
+clang,BLAS 3,symm,zhemm_,256 x 256,58.59,60.08,59.2,2.14e-15
+clang,BLAS 3,symm,zhemm_,512 x 512,59.92,61.09,60.79,2.14e-15
+clang,BLAS 3,symm,zhemm_,1024 x 1024,60.45,61.89,61.36,2.82e-15
+clang,BLAS 3,symm,zhemm_,2048 x 2048,59.2,61.83,61.28,2.61e-15
+clang,BLAS 3,syrk,ssyrk_,16 x 16,15.57,14.04,13.71,0.00e+00
+clang,BLAS 3,syrk,ssyrk_,32 x 32,38.36,35.37,31.38,1.38e-07
+clang,BLAS 3,syrk,ssyrk_,64 x 64,61.43,63.23,50.87,0.00e+00
+clang,BLAS 3,syrk,ssyrk_,128 x 128,81.34,83.04,71.56,3.13e-07
+clang,BLAS 3,syrk,ssyrk_,256 x 256,101.19,100.3,90.57,0.00e+00
+clang,BLAS 3,syrk,ssyrk_,512 x 512,110.54,110.23,103.1,5.59e-07
+clang,BLAS 3,syrk,ssyrk_,1024 x 1024,116.25,114.71,111.16,5.73e-07
+clang,BLAS 3,syrk,ssyrk_,2048 x 2048,118.42,118.55,116.75,5.00e-07
+clang,BLAS 3,syrk,dsyrk_,16 x 16,12.79,11.14,11.89,2.32e-16
+clang,BLAS 3,syrk,dsyrk_,32 x 32,27.87,26.72,22.81,0.00e+00
+clang,BLAS 3,syrk,dsyrk_,64 x 64,34.42,36.53,28.79,5.44e-16
+clang,BLAS 3,syrk,dsyrk_,128 x 128,44.77,45.98,37.1,0.00e+00
+clang,BLAS 3,syrk,dsyrk_,256 x 256,52.93,53.08,44.18,1.01e-15
+clang,BLAS 3,syrk,dsyrk_,512 x 512,55.49,55.42,47.95,8.92e-16
+clang,BLAS 3,syrk,dsyrk_,1024 x 1024,58.39,58.74,53.54,7.63e-16
+clang,BLAS 3,syrk,dsyrk_,2048 x 2048,57.83,59.19,56.13,7.76e-16
+clang,BLAS 3,syrk,csyrk_,16 x 16,26.14,30.79,27.82,2.02e-07
+clang,BLAS 3,syrk,csyrk_,32 x 32,57.29,62.25,53.01,3.86e-07
+clang,BLAS 3,syrk,csyrk_,64 x 64,75.55,83.8,70.69,7.45e-07
+clang,BLAS 3,syrk,csyrk_,128 x 128,96.64,98.92,85.71,1.20e-06
+clang,BLAS 3,syrk,csyrk_,256 x 256,110.63,111.4,98.76,2.13e-06
+clang,BLAS 3,syrk,csyrk_,512 x 512,115.2,116.34,110.22,2.71e-06
+clang,BLAS 3,syrk,csyrk_,1024 x 1024,118.74,120.8,117.39,2.80e-06
+clang,BLAS 3,syrk,csyrk_,2048 x 2048,118.27,121.84,120.13,2.70e-06
+clang,BLAS 3,syrk,zsyrk_,16 x 16,21.38,23.39,22.51,4.00e-16
+clang,BLAS 3,syrk,zsyrk_,32 x 32,32.99,37.61,30.29,9.18e-16
+clang,BLAS 3,syrk,zsyrk_,64 x 64,42.79,46.58,38.4,1.18e-15
+clang,BLAS 3,syrk,zsyrk_,128 x 128,51.94,54.13,44.06,2.34e-15
+clang,BLAS 3,syrk,zsyrk_,256 x 256,56.26,56.35,51.56,4.73e-15
+clang,BLAS 3,syrk,zsyrk_,512 x 512,58.44,59.58,56.01,4.68e-15
+clang,BLAS 3,syrk,zsyrk_,1024 x 1024,59.6,60.89,59.09,4.89e-15
+clang,BLAS 3,syrk,zsyrk_,2048 x 2048,58.61,60.78,60.3,5.68e-15
+clang,BLAS 3,syr2k,ssyr2k_,16 x 16,15.48,39.62,18.72,1.11e-07
+clang,BLAS 3,syr2k,ssyr2k_,32 x 32,37.82,76.52,38.36,8.86e-08
+clang,BLAS 3,syr2k,ssyr2k_,64 x 64,60.11,100.87,55.85,6.84e-08
+clang,BLAS 3,syr2k,ssyr2k_,128 x 128,81.3,105.2,73.87,2.29e-07
+clang,BLAS 3,syr2k,ssyr2k_,256 x 256,100.93,101.05,91.32,5.43e-08
+clang,BLAS 3,syr2k,ssyr2k_,512 x 512,109.18,109.01,100.54,5.51e-07
+clang,BLAS 3,syr2k,ssyr2k_,1024 x 1024,115.24,114.59,110.79,4.72e-07
+clang,BLAS 3,syr2k,ssyr2k_,2048 x 2048,117.86,118.55,117.42,5.01e-07
+clang,BLAS 3,syr2k,dsyr2k_,16 x 16,12.36,28.88,16.0,2.07e-16
+clang,BLAS 3,syr2k,dsyr2k_,32 x 32,27.65,45.23,27.73,1.65e-16
+clang,BLAS 3,syr2k,dsyr2k_,64 x 64,34.1,53.98,32.22,1.27e-16
+clang,BLAS 3,syr2k,dsyr2k_,128 x 128,44.7,55.2,39.46,1.70e-16
+clang,BLAS 3,syr2k,dsyr2k_,256 x 256,52.53,52.93,45.59,7.08e-16
+clang,BLAS 3,syr2k,dsyr2k_,512 x 512,55.33,55.39,48.83,9.16e-16
+clang,BLAS 3,syr2k,dsyr2k_,1024 x 1024,58.22,58.77,53.83,7.03e-16
+clang,BLAS 3,syr2k,dsyr2k_,2048 x 2048,57.41,58.25,56.3,7.93e-16
+clang,BLAS 3,syr2k,cher2k_,16 x 16,24.52,56.76,40.11,9.02e-08
+clang,BLAS 3,syr2k,cher2k_,32 x 32,53.68,89.76,67.1,1.94e-07
+clang,BLAS 3,syr2k,cher2k_,64 x 64,77.66,106.4,79.61,4.34e-07
+clang,BLAS 3,syr2k,cher2k_,128 x 128,98.05,114.17,90.98,6.11e-07
+clang,BLAS 3,syr2k,cher2k_,256 x 256,110.01,111.21,101.77,6.67e-07
+clang,BLAS 3,syr2k,cher2k_,512 x 512,115.08,116.01,112.13,6.61e-07
+clang,BLAS 3,syr2k,cher2k_,1024 x 1024,118.5,120.7,117.99,5.66e-07
+clang,BLAS 3,syr2k,cher2k_,2048 x 2048,117.75,121.31,120.51,4.97e-07
+clang,BLAS 3,syr2k,zher2k_,16 x 16,21.29,37.84,28.72,2.45e-16
+clang,BLAS 3,syr2k,zher2k_,32 x 32,31.98,47.81,34.16,4.82e-16
+clang,BLAS 3,syr2k,zher2k_,64 x 64,43.66,54.7,41.16,6.39e-16
+clang,BLAS 3,syr2k,zher2k_,128 x 128,52.33,58.64,45.64,1.18e-15
+clang,BLAS 3,syr2k,zher2k_,256 x 256,55.77,56.2,52.5,1.10e-15
+clang,BLAS 3,syr2k,zher2k_,512 x 512,58.39,59.54,56.48,9.83e-16
+clang,BLAS 3,syr2k,zher2k_,1024 x 1024,58.62,59.99,58.95,1.01e-15
+clang,BLAS 3,syr2k,zher2k_,2048 x 2048,58.45,60.84,60.43,8.43e-16
+clang,BLAS 3,gemmt,sgemmt_,16 x 16,15.28,13.05,9.58,1.22e-07
+clang,BLAS 3,gemmt,sgemmt_,32 x 32,36.94,33.68,22.08,2.46e-07
+clang,BLAS 3,gemmt,sgemmt_,64 x 64,62.65,59.44,36.41,2.69e-07
+clang,BLAS 3,gemmt,sgemmt_,128 x 128,86.51,84.22,35.78,4.03e-07
+clang,BLAS 3,gemmt,sgemmt_,256 x 256,104.55,102.13,41.07,4.68e-07
+clang,BLAS 3,gemmt,sgemmt_,512 x 512,111.36,110.43,43.04,7.16e-07
+clang,BLAS 3,gemmt,sgemmt_,1024 x 1024,116.72,114.64,28.87,6.92e-07
+clang,BLAS 3,gemmt,sgemmt_,2048 x 2048,115.31,118.72,30.84,1.52e-06
+clang,BLAS 3,gemmt,dgemmt_,16 x 16,12.27,10.28,8.45,2.26e-16
+clang,BLAS 3,gemmt,dgemmt_,32 x 32,27.21,25.45,15.55,3.06e-16
+clang,BLAS 3,gemmt,dgemmt_,64 x 64,34.78,37.79,20.6,5.01e-16
+clang,BLAS 3,gemmt,dgemmt_,128 x 128,46.75,48.01,17.2,6.98e-16
+clang,BLAS 3,gemmt,dgemmt_,256 x 256,53.81,53.84,17.93,1.16e-15
+clang,BLAS 3,gemmt,dgemmt_,512 x 512,55.85,55.87,16.42,1.13e-15
+clang,BLAS 3,gemmt,dgemmt_,1024 x 1024,57.78,58.41,14.27,1.29e-15
+clang,BLAS 3,gemmt,dgemmt_,2048 x 2048,57.8,59.01,10.77,2.08e-15
+clang,BLAS 3,gemmt,cgemmt_,16 x 16,25.53,29.59,21.14,1.03e-07
+clang,BLAS 3,gemmt,cgemmt_,32 x 32,56.71,60.76,38.64,2.23e-07
+clang,BLAS 3,gemmt,cgemmt_,64 x 64,78.89,84.99,56.65,2.66e-07
+clang,BLAS 3,gemmt,cgemmt_,128 x 128,100.55,101.79,61.74,3.44e-07
+clang,BLAS 3,gemmt,cgemmt_,256 x 256,112.43,112.39,71.28,5.56e-07
+clang,BLAS 3,gemmt,cgemmt_,512 x 512,115.81,116.51,68.99,6.31e-07
+clang,BLAS 3,gemmt,cgemmt_,1024 x 1024,118.38,120.23,59.3,9.09e-07
+clang,BLAS 3,gemmt,cgemmt_,2048 x 2048,117.92,121.72,45.06,1.24e-06
+clang,BLAS 3,gemmt,zgemmt_,16 x 16,21.52,22.83,17.79,2.14e-16
+clang,BLAS 3,gemmt,zgemmt_,32 x 32,32.45,36.52,27.98,4.13e-16
+clang,BLAS 3,gemmt,zgemmt_,64 x 64,43.93,47.0,32.06,6.62e-16
+clang,BLAS 3,gemmt,zgemmt_,128 x 128,52.83,54.42,37.23,6.78e-16
+clang,BLAS 3,gemmt,zgemmt_,256 x 256,56.22,56.79,39.97,1.02e-15
+clang,BLAS 3,gemmt,zgemmt_,512 x 512,58.45,59.52,33.6,1.24e-15
+clang,BLAS 3,gemmt,zgemmt_,1024 x 1024,58.97,60.7,30.3,1.45e-15
+clang,BLAS 3,gemmt,zgemmt_,2048 x 2048,58.63,60.96,16.93,2.74e-15
+clang,BLAS 3,trmm,strmm_,16 x 16,8.24,14.57,22.73,0.00e+00
+clang,BLAS 3,trmm,strmm_,32 x 32,17.29,32.29,43.97,5.46e-08
+clang,BLAS 3,trmm,strmm_,64 x 64,31.29,54.04,63.14,0.00e+00
+clang,BLAS 3,trmm,strmm_,128 x 128,49.88,75.14,80.64,1.14e-07
+clang,BLAS 3,trmm,strmm_,256 x 256,71.8,93.75,99.36,0.00e+00
+clang,BLAS 3,trmm,strmm_,512 x 512,93.16,105.16,109.28,1.15e-07
+clang,BLAS 3,trmm,strmm_,1024 x 1024,107.38,110.93,115.77,2.32e-07
+clang,BLAS 3,trmm,strmm_,2048 x 2048,112.75,116.02,119.03,3.50e-07
+clang,BLAS 3,trmm,dtrmm_,16 x 16,7.85,14.17,16.52,1.11e-16
+clang,BLAS 3,trmm,dtrmm_,32 x 32,14.95,31.5,29.33,0.00e+00
+clang,BLAS 3,trmm,dtrmm_,64 x 64,23.33,39.57,32.79,2.04e-16
+clang,BLAS 3,trmm,dtrmm_,128 x 128,33.62,47.68,40.08,0.00e+00
+clang,BLAS 3,trmm,dtrmm_,256 x 256,44.01,53.83,45.27,1.05e-16
+clang,BLAS 3,trmm,dtrmm_,512 x 512,49.03,54.83,49.83,4.27e-16
+clang,BLAS 3,trmm,dtrmm_,1024 x 1024,54.25,58.17,54.66,4.31e-16
+clang,BLAS 3,trmm,dtrmm_,2048 x 2048,55.57,59.08,56.64,6.51e-16
+clang,BLAS 3,trmm,ctrmm_,16 x 16,23.12,27.14,34.45,5.63e-08
+clang,BLAS 3,trmm,ctrmm_,32 x 32,41.02,52.96,55.92,0.00e+00
+clang,BLAS 3,trmm,ctrmm_,64 x 64,60.77,74.29,69.54,5.70e-08
+clang,BLAS 3,trmm,ctrmm_,128 x 128,81.96,93.35,84.44,0.00e+00
+clang,BLAS 3,trmm,ctrmm_,256 x 256,98.63,106.42,94.25,8.27e-08
+clang,BLAS 3,trmm,ctrmm_,512 x 512,107.28,111.72,105.1,1.69e-07
+clang,BLAS 3,trmm,ctrmm_,1024 x 1024,114.09,118.26,113.96,1.85e-07
+clang,BLAS 3,trmm,ctrmm_,2048 x 2048,115.2,120.8,118.35,3.36e-07
+clang,BLAS 3,trmm,ztrmm_,16 x 16,16.14,25.52,23.45,0.00e+00
+clang,BLAS 3,trmm,ztrmm_,32 x 32,25.16,36.11,30.82,1.51e-16
+clang,BLAS 3,trmm,ztrmm_,64 x 64,35.35,44.87,37.67,0.00e+00
+clang,BLAS 3,trmm,ztrmm_,128 x 128,45.66,52.14,44.47,1.51e-16
+clang,BLAS 3,trmm,ztrmm_,256 x 256,51.58,55.05,49.71,3.15e-16
+clang,BLAS 3,trmm,ztrmm_,512 x 512,54.74,58.15,54.41,3.15e-16
+clang,BLAS 3,trmm,ztrmm_,1024 x 1024,56.27,59.62,57.42,3.45e-16
+clang,BLAS 3,trmm,ztrmm_,2048 x 2048,57.47,60.91,59.6,4.91e-16
+clang,BLAS 3,trsm,strsm_,16 x 16,27.84,24.81,17.59,1.06e-07
+clang,BLAS 3,trsm,strsm_,32 x 32,55.56,60.29,36.48,2.20e-07
+clang,BLAS 3,trsm,strsm_,64 x 64,69.48,80.41,58.72,4.38e-07
+clang,BLAS 3,trsm,strsm_,128 x 128,80.88,88.79,77.54,5.58e-07
+clang,BLAS 3,trsm,strsm_,256 x 256,84.86,90.41,96.4,5.73e-07
+clang,BLAS 3,trsm,strsm_,512 x 512,97.42,103.56,107.23,4.58e-07
+clang,BLAS 3,trsm,strsm_,1024 x 1024,102.96,112.46,114.31,6.90e-07
+clang,BLAS 3,trsm,strsm_,2048 x 2048,109.66,116.98,118.62,5.82e-07
+clang,BLAS 3,trsm,dtrsm_,16 x 16,20.32,19.28,8.59,2.96e-16
+clang,BLAS 3,trsm,dtrsm_,32 x 32,30.29,37.9,15.8,4.10e-16
+clang,BLAS 3,trsm,dtrsm_,64 x 64,30.04,40.82,22.56,6.11e-16
+clang,BLAS 3,trsm,dtrsm_,128 x 128,35.96,49.84,31.95,8.32e-16
+clang,BLAS 3,trsm,dtrsm_,256 x 256,43.41,54.78,39.15,8.53e-16
+clang,BLAS 3,trsm,dtrsm_,512 x 512,47.8,56.39,45.38,8.53e-16
+clang,BLAS 3,trsm,dtrsm_,1024 x 1024,52.54,59.06,51.6,1.07e-15
+clang,BLAS 3,trsm,dtrsm_,2048 x 2048,54.78,59.77,55.13,1.08e-15
+clang,BLAS 3,trsm,ctrsm_,16 x 16,35.41,50.02,12.55,2.00e-07
+clang,BLAS 3,trsm,ctrsm_,32 x 32,57.27,83.65,22.52,3.16e-07
+clang,BLAS 3,trsm,ctrsm_,64 x 64,66.71,90.16,36.33,5.98e-07
+clang,BLAS 3,trsm,ctrsm_,128 x 128,86.3,99.9,52.65,8.29e-07
+clang,BLAS 3,trsm,ctrsm_,256 x 256,100.36,96.91,68.79,3.26e-07
+clang,BLAS 3,trsm,ctrsm_,512 x 512,106.88,107.86,86.68,4.14e-07
+clang,BLAS 3,trsm,ctrsm_,1024 x 1024,113.27,116.51,102.57,4.15e-07
+clang,BLAS 3,trsm,ctrsm_,2048 x 2048,115.19,119.75,111.95,5.02e-07
+clang,BLAS 3,trsm,ztrsm_,16 x 16,24.58,33.5,12.67,3.72e-16
+clang,BLAS 3,trsm,ztrsm_,32 x 32,31.3,45.01,19.32,7.50e-16
+clang,BLAS 3,trsm,ztrsm_,64 x 64,30.04,48.94,25.84,9.03e-16
+clang,BLAS 3,trsm,ztrsm_,128 x 128,45.26,51.19,32.76,4.68e-16
+clang,BLAS 3,trsm,ztrsm_,256 x 256,50.67,54.88,40.89,4.83e-16
+clang,BLAS 3,trsm,ztrsm_,512 x 512,54.6,58.59,48.7,6.15e-16
+clang,BLAS 3,trsm,ztrsm_,1024 x 1024,56.65,60.45,54.54,7.85e-16
+clang,BLAS 3,trsm,ztrsm_,2048 x 2048,57.4,61.21,57.92,9.34e-16
+clang,LAPACK factorizations,getrf,sgetrf_,32 x 32,11.37,4.88,7.04,6.39e-07
+clang,LAPACK factorizations,getrf,sgetrf_,64 x 64,24.88,13.86,17.17,1.22e-06
+clang,LAPACK factorizations,getrf,sgetrf_,128 x 128,41.23,33.87,33.15,3.04e-06
+clang,LAPACK factorizations,getrf,sgetrf_,256 x 256,59.62,59.78,52.77,6.59e-05
+clang,LAPACK factorizations,getrf,sgetrf_,512 x 512,47.88,80.41,67.84,2.94e-05
+clang,LAPACK factorizations,getrf,sgetrf_,1024 x 1024,58.56,89.52,81.44,8.68e-05
+clang,LAPACK factorizations,getrf,sgetrf_,2048 x 2048,74.76,101.53,96.86,1.72e-04
+clang,LAPACK factorizations,getrf,dgetrf_,32 x 32,9.41,4.34,4.67,3.57e-15
+clang,LAPACK factorizations,getrf,dgetrf_,64 x 64,17.23,11.24,10.89,4.09e-15
+clang,LAPACK factorizations,getrf,dgetrf_,128 x 128,24.97,23.26,20.4,8.91e-15
+clang,LAPACK factorizations,getrf,dgetrf_,256 x 256,23.14,34.38,30.38,5.22e-14
+clang,LAPACK factorizations,getrf,dgetrf_,512 x 512,28.17,40.37,36.55,1.91e-13
+clang,LAPACK factorizations,getrf,dgetrf_,1024 x 1024,36.33,49.24,45.4,2.87e-13
+clang,LAPACK factorizations,getrf,dgetrf_,2048 x 2048,41.24,52.78,50.16,3.08e-13
+clang,LAPACK factorizations,getrf,cgetrf_,32 x 32,25.9,19.91,15.62,1.63e-06
+clang,LAPACK factorizations,getrf,cgetrf_,64 x 64,45.67,40.41,28.47,5.67e-06
+clang,LAPACK factorizations,getrf,cgetrf_,128 x 128,64.61,65.67,46.41,9.52e-06
+clang,LAPACK factorizations,getrf,cgetrf_,256 x 256,65.12,87.24,65.75,3.21e-05
+clang,LAPACK factorizations,getrf,cgetrf_,512 x 512,74.1,76.32,80.56,7.74e-05
+clang,LAPACK factorizations,getrf,cgetrf_,1024 x 1024,87.42,92.6,97.33,2.49e-04
+clang,LAPACK factorizations,getrf,cgetrf_,2048 x 2048,95.82,105.37,107.62,6.20e-04
+clang,LAPACK factorizations,getrf,zgetrf_,32 x 32,18.44,16.15,13.76,2.62e-15
+clang,LAPACK factorizations,getrf,zgetrf_,64 x 64,26.69,26.69,21.79,8.24e-15
+clang,LAPACK factorizations,getrf,zgetrf_,128 x 128,27.38,39.04,31.17,1.90e-14
+clang,LAPACK factorizations,getrf,zgetrf_,256 x 256,32.64,37.06,38.76,4.09e-14
+clang,LAPACK factorizations,getrf,zgetrf_,512 x 512,40.04,43.94,45.47,1.40e-13
+clang,LAPACK factorizations,getrf,zgetrf_,1024 x 1024,46.28,50.1,51.67,4.08e-13
+clang,LAPACK factorizations,getrf,zgetrf_,2048 x 2048,48.31,54.87,55.56,1.00e-12
+clang,LAPACK factorizations,potrf,spotrf_,32,9.72,12.7,9.17,1.19e-07
+clang,LAPACK factorizations,potrf,spotrf_,64,23.65,13.82,22.79,1.69e-07
+clang,LAPACK factorizations,potrf,spotrf_,128,42.82,20.42,39.92,2.38e-07
+clang,LAPACK factorizations,potrf,spotrf_,256,63.78,73.42,64.96,8.43e-08
+clang,LAPACK factorizations,potrf,spotrf_,512,79.25,84.54,82.41,1.79e-07
+clang,LAPACK factorizations,potrf,spotrf_,1024,86.54,92.97,94.28,2.53e-07
+clang,LAPACK factorizations,potrf,spotrf_,2048,95.65,108.67,107.3,2.38e-07
+clang,LAPACK factorizations,potrf,dpotrf_,32,8.44,10.77,8.41,1.11e-16
+clang,LAPACK factorizations,potrf,dpotrf_,64,15.81,12.33,15.18,3.14e-16
+clang,LAPACK factorizations,potrf,dpotrf_,128,26.79,16.57,24.93,4.44e-16
+clang,LAPACK factorizations,potrf,dpotrf_,256,32.75,39.35,33.98,3.14e-16
+clang,LAPACK factorizations,potrf,dpotrf_,512,37.23,39.76,38.91,3.33e-16
+clang,LAPACK factorizations,potrf,dpotrf_,1024,45.47,50.44,46.37,4.71e-16
+clang,LAPACK factorizations,potrf,dpotrf_,2048,46.64,54.15,51.38,6.66e-16
+clang,LAPACK factorizations,potrf,cpotrf_,32,22.01,20.58,18.84,1.19e-07
+clang,LAPACK factorizations,potrf,cpotrf_,64,39.12,27.81,31.24,1.69e-07
+clang,LAPACK factorizations,potrf,cpotrf_,128,59.74,30.06,50.76,1.79e-07
+clang,LAPACK factorizations,potrf,cpotrf_,256,78.9,87.34,69.21,1.69e-07
+clang,LAPACK factorizations,potrf,cpotrf_,512,88.66,97.26,83.84,2.38e-07
+clang,LAPACK factorizations,potrf,cpotrf_,1024,99.88,106.81,96.88,1.69e-07
+clang,LAPACK factorizations,potrf,cpotrf_,2048,102.95,115.25,108.13,2.98e-07
+clang,LAPACK factorizations,potrf,zpotrf_,32,15.97,15.84,15.72,4.44e-16
+clang,LAPACK factorizations,potrf,zpotrf_,64,24.45,16.62,21.26,4.71e-16
+clang,LAPACK factorizations,potrf,zpotrf_,128,32.92,22.8,29.84,4.44e-16
+clang,LAPACK factorizations,potrf,zpotrf_,256,40.14,46.24,36.42,3.14e-16
+clang,LAPACK factorizations,potrf,zpotrf_,512,45.69,48.99,43.02,5.55e-16
+clang,LAPACK factorizations,potrf,zpotrf_,1024,50.3,54.52,49.47,4.71e-16
+clang,LAPACK factorizations,potrf,zpotrf_,2048,52.18,58.23,54.71,5.55e-16
+clang,LAPACK factorizations,geqrf,sgeqrf_,32 x 32,11.08,6.78,5.84,3.44e-07
+clang,LAPACK factorizations,geqrf,sgeqrf_,64 x 64,22.98,12.41,12.23,4.34e-07
+clang,LAPACK factorizations,geqrf,sgeqrf_,128 x 128,27.26,21.34,19.76,5.42e-07
+clang,LAPACK factorizations,geqrf,sgeqrf_,256 x 256,35.31,46.74,36.14,1.87e-06
+clang,LAPACK factorizations,geqrf,sgeqrf_,512 x 512,51.67,70.89,53.38,1.61e-06
+clang,LAPACK factorizations,geqrf,sgeqrf_,1024 x 1024,62.84,80.62,63.3,6.72e-07
+clang,LAPACK factorizations,geqrf,sgeqrf_,2048 x 2048,74.22,93.06,71.94,1.50e-06
+clang,LAPACK factorizations,geqrf,dgeqrf_,32 x 32,9.37,8.34,6.7,8.13e-16
+clang,LAPACK factorizations,geqrf,dgeqrf_,64 x 64,16.51,15.84,12.27,5.31e-16
+clang,LAPACK factorizations,geqrf,dgeqrf_,128 x 128,14.47,21.84,13.36,8.83e-16
+clang,LAPACK factorizations,geqrf,dgeqrf_,256 x 256,23.57,33.18,24.77,4.81e-15
+clang,LAPACK factorizations,geqrf,dgeqrf_,512 x 512,30.94,38.83,32.23,5.31e-15
+clang,LAPACK factorizations,geqrf,dgeqrf_,1024 x 1024,38.65,45.57,38.68,1.60e-15
+clang,LAPACK factorizations,geqrf,dgeqrf_,2048 x 2048,40.69,49.26,40.77,1.99e-15
+clang,LAPACK factorizations,geqrf,cgeqrf_,32 x 32,16.13,17.01,11.95,3.65e-07
+clang,LAPACK factorizations,geqrf,cgeqrf_,64 x 64,30.15,30.6,21.72,9.68e-07
+clang,LAPACK factorizations,geqrf,cgeqrf_,128 x 128,42.26,50.98,32.78,6.51e-07
+clang,LAPACK factorizations,geqrf,cgeqrf_,256 x 256,62.13,79.59,60.27,6.81e-07
+clang,LAPACK factorizations,geqrf,cgeqrf_,512 x 512,77.64,90.93,79.66,9.36e-07
+clang,LAPACK factorizations,geqrf,cgeqrf_,1024 x 1024,89.48,101.58,92.75,9.36e-07
+clang,LAPACK factorizations,geqrf,cgeqrf_,2048 x 2048,95.24,109.23,99.83,8.91e-07
+clang,LAPACK factorizations,geqrf,zgeqrf_,32 x 32,17.66,15.46,11.96,1.25e-15
+clang,LAPACK factorizations,geqrf,zgeqrf_,64 x 64,24.86,21.58,18.64,2.01e-15
+clang,LAPACK factorizations,geqrf,zgeqrf_,128 x 128,26.56,30.68,23.85,1.10e-15
+clang,LAPACK factorizations,geqrf,zgeqrf_,256 x 256,35.18,42.64,34.64,1.22e-15
+clang,LAPACK factorizations,geqrf,zgeqrf_,512 x 512,42.96,47.93,42.91,2.87e-15
+clang,LAPACK factorizations,geqrf,zgeqrf_,1024 x 1024,47.41,52.46,47.83,1.22e-15
+clang,LAPACK factorizations,geqrf,zgeqrf_,2048 x 2048,47.85,54.85,49.28,1.51e-15
+clang,LAPACK factorizations,geqp3,sgeqp3_,32 x 32,6.86,4.04,4.39,1.82e-07
+clang,LAPACK factorizations,geqp3,sgeqp3_,64 x 64,15.24,8.43,9.42,2.44e-07
+clang,LAPACK factorizations,geqp3,sgeqp3_,128 x 128,21.86,15.77,16.14,3.75e-07
+clang,LAPACK factorizations,geqp3,sgeqp3_,256 x 256,32.05,27.94,25.57,3.86e-07
+clang,LAPACK factorizations,geqp3,sgeqp3_,512 x 512,41.94,39.1,36.28,6.70e-07
+clang,LAPACK factorizations,geqp3,dgeqp3_,32 x 32,5.62,4.91,4.8,7.72e-16
+clang,LAPACK factorizations,geqp3,dgeqp3_,64 x 64,11.01,9.84,8.99,3.68e-16
+clang,LAPACK factorizations,geqp3,dgeqp3_,128 x 128,12.02,13.69,11.28,7.86e-16
+clang,LAPACK factorizations,geqp3,dgeqp3_,256 x 256,18.42,19.02,17.04,8.66e-16
+clang,LAPACK factorizations,geqp3,dgeqp3_,512 x 512,21.8,22.49,20.55,7.89e-16
+clang,LAPACK factorizations,geqp3,cgeqp3_,32 x 32,12.18,11.11,5.93,1.84e-07
+clang,LAPACK factorizations,geqp3,cgeqp3_,64 x 64,23.61,19.6,11.24,2.52e-07
+clang,LAPACK factorizations,geqp3,cgeqp3_,128 x 128,35.41,24.06,18.99,3.16e-07
+clang,LAPACK factorizations,geqp3,cgeqp3_,256 x 256,43.13,37.09,33.73,3.36e-07
+clang,LAPACK factorizations,geqp3,cgeqp3_,512 x 512,55.65,48.2,50.19,6.80e-07
+clang,LAPACK factorizations,geqp3,zgeqp3_,32 x 32,11.84,10.27,8.86,3.98e-16
+clang,LAPACK factorizations,geqp3,zgeqp3_,64 x 64,18.34,15.77,14.49,1.37e-15
+clang,LAPACK factorizations,geqp3,zgeqp3_,128 x 128,20.94,16.73,18.65,7.80e-16
+clang,LAPACK factorizations,geqp3,zgeqp3_,256 x 256,25.45,23.11,27.17,7.66e-16
+clang,LAPACK factorizations,geqp3,zgeqp3_,512 x 512,29.97,27.53,32.31,1.45e-15
+clang,LAPACK eigen/SVD,syev,ssyev_,32,9.1,7.98,2.93,2.00e+00
+clang,LAPACK eigen/SVD,syev,ssyev_,64,17.05,14.16,4.94,2.00e+00
+clang,LAPACK eigen/SVD,syev,ssyev_,128,28.93,18.32,8.04,2.00e+00
+clang,LAPACK eigen/SVD,syev,ssyev_,256,37.47,36.97,9.85,2.00e+00
+clang,LAPACK eigen/SVD,syev,ssyev_,512,40.98,34.94,12.23,2.00e+00
+clang,LAPACK eigen/SVD,syev,dsyev_,32,6.82,6.27,2.35,2.00e+00
+clang,LAPACK eigen/SVD,syev,dsyev_,64,11.78,10.98,4.14,2.00e+00
+clang,LAPACK eigen/SVD,syev,dsyev_,128,15.29,17.01,6.06,1.97e+00
+clang,LAPACK eigen/SVD,syev,dsyev_,256,15.03,25.27,7.9,2.00e+00
+clang,LAPACK eigen/SVD,syev,dsyev_,512,14.79,32.92,9.0,2.00e+00
+clang,LAPACK eigen/SVD,syev,cheev_,32,22.74,24.88,8.41,1.82e+00
+clang,LAPACK eigen/SVD,syev,cheev_,64,40.52,42.77,13.4,1.92e+00
+clang,LAPACK eigen/SVD,syev,cheev_,128,57.03,62.88,18.06,2.00e+00
+clang,LAPACK eigen/SVD,syev,cheev_,256,62.06,60.12,23.24,2.00e+00
+clang,LAPACK eigen/SVD,syev,cheev_,512,82.56,109.81,23.85,2.00e+00
+clang,LAPACK eigen/SVD,syev,zheev_,32,17.56,17.94,7.33,1.79e+00
+clang,LAPACK eigen/SVD,syev,zheev_,64,24.49,28.01,10.96,1.96e+00
+clang,LAPACK eigen/SVD,syev,zheev_,128,25.84,37.83,13.74,2.00e+00
+clang,LAPACK eigen/SVD,syev,zheev_,256,29.37,50.36,16.48,2.00e+00
+clang,LAPACK eigen/SVD,syev,zheev_,512,37.03,59.48,18.04,2.00e+00
+clang,LAPACK eigen/SVD,gesvd,sgesvd_,32 x 32,13.03,9.31,5.02,3.31e-06
+clang,LAPACK eigen/SVD,gesvd,sgesvd_,64 x 64,21.82,13.56,7.53,6.98e-05
+clang,LAPACK eigen/SVD,gesvd,sgesvd_,128 x 128,30.13,22.8,7.84,1.03e-04
+clang,LAPACK eigen/SVD,gesvd,sgesvd_,256 x 256,37.41,15.63,8.69,4.56e-05
+clang,LAPACK eigen/SVD,gesvd,sgesvd_,512 x 512,44.06,17.93,8.67,3.50e-04
+clang,LAPACK eigen/SVD,gesvd,dgesvd_,32 x 32,9.31,8.98,3.86,8.11e-15
+clang,LAPACK eigen/SVD,gesvd,dgesvd_,64 x 64,15.21,11.47,6.5,1.03e-13
+clang,LAPACK eigen/SVD,gesvd,dgesvd_,128 x 128,18.74,14.86,5.63,1.60e-13
+clang,LAPACK eigen/SVD,gesvd,dgesvd_,256 x 256,24.62,33.89,6.36,1.58e-13
+clang,LAPACK eigen/SVD,gesvd,dgesvd_,512 x 512,21.52,38.43,5.48,6.30e-13
+clang,LAPACK eigen/SVD,gesvd,cgesvd_,32 x 32,32.32,25.53,13.12,1.08e-06
+clang,LAPACK eigen/SVD,gesvd,cgesvd_,64 x 64,50.5,41.18,21.19,4.76e-06
+clang,LAPACK eigen/SVD,gesvd,cgesvd_,128 x 128,61.93,38.8,20.95,8.48e-06
+clang,LAPACK eigen/SVD,gesvd,cgesvd_,256 x 256,66.41,38.7,22.37,1.42e-05
+clang,LAPACK eigen/SVD,gesvd,cgesvd_,512 x 512,72.92,44.16,20.37,3.46e-05
+clang,LAPACK eigen/SVD,gesvd,zgesvd_,32 x 32,24.62,20.18,11.29,1.83e-15
+clang,LAPACK eigen/SVD,gesvd,zgesvd_,64 x 64,31.5,25.8,12.79,5.10e-15
+clang,LAPACK eigen/SVD,gesvd,zgesvd_,128 x 128,37.53,53.27,14.05,1.01e-14
+clang,LAPACK eigen/SVD,gesvd,zgesvd_,256 x 256,39.65,67.54,13.73,2.57e-14
+clang,LAPACK eigen/SVD,gesvd,zgesvd_,512 x 512,39.66,71.27,14.72,9.09e-14
+clang,LAPACK eigen/SVD,gesdd,sgesdd_,32 x 32,13.64,11.09,6.68,3.31e-06
+clang,LAPACK eigen/SVD,gesdd,sgesdd_,64 x 64,20.44,25.66,14.94,6.98e-05
+clang,LAPACK eigen/SVD,gesdd,sgesdd_,128 x 128,41.76,50.88,32.16,1.03e-04
+clang,LAPACK eigen/SVD,gesdd,sgesdd_,256 x 256,73.39,86.99,60.37,4.56e-05
+clang,LAPACK eigen/SVD,gesdd,sgesdd_,512 x 512,113.08,129.54,98.4,3.50e-04
+clang,LAPACK eigen/SVD,gesdd,dgesdd_,32 x 32,10.14,9.61,5.51,8.11e-15
+clang,LAPACK eigen/SVD,gesdd,dgesdd_,64 x 64,15.45,18.58,11.79,1.03e-13
+clang,LAPACK eigen/SVD,gesdd,dgesdd_,128 x 128,27.86,33.65,23.17,1.60e-13
+clang,LAPACK eigen/SVD,gesdd,dgesdd_,256 x 256,46.8,53.95,40.77,1.58e-13
+clang,LAPACK eigen/SVD,gesdd,dgesdd_,512 x 512,63.66,70.23,57.55,6.30e-13
+clang,LAPACK eigen/SVD,gesdd,cgesdd_,32 x 32,34.89,31.65,18.4,1.08e-06
+clang,LAPACK eigen/SVD,gesdd,cgesdd_,64 x 64,56.97,72.39,39.68,4.76e-06
+clang,LAPACK eigen/SVD,gesdd,cgesdd_,128 x 128,102.49,120.37,75.41,8.48e-06
+clang,LAPACK eigen/SVD,gesdd,cgesdd_,256 x 256,150.02,178.6,132.89,1.42e-05
+clang,LAPACK eigen/SVD,gesdd,cgesdd_,512 x 512,195.53,219.04,188.52,3.46e-05
+clang,LAPACK eigen/SVD,gesdd,zgesdd_,32 x 32,28.32,24.95,16.52,1.83e-15
+clang,LAPACK eigen/SVD,gesdd,zgesdd_,64 x 64,36.71,46.68,30.09,5.10e-15
+clang,LAPACK eigen/SVD,gesdd,zgesdd_,128 x 128,61.04,71.83,53.92,1.01e-14
+clang,LAPACK eigen/SVD,gesdd,zgesdd_,256 x 256,86.75,97.24,84.25,2.57e-14
+clang,LAPACK eigen/SVD,gesdd,zgesdd_,512 x 512,106.05,110.74,106.1,9.09e-14
+clang,LAPACK eigen/SVD,gees,sgees_,32,9.57,7.84,6.54,1.01e+00
+clang,LAPACK eigen/SVD,gees,sgees_,64,15.31,13.43,8.43,1.37e+00
+clang,LAPACK eigen/SVD,gees,sgees_,128,13.02,16.61,10.81,1.88e+00
+clang,LAPACK eigen/SVD,gees,sgees_,256,40.21,37.87,28.17,1.88e+00
+clang,LAPACK eigen/SVD,gees,dgees_,32,6.86,6.17,5.6,7.65e-01
+clang,LAPACK eigen/SVD,gees,dgees_,64,10.71,9.86,7.09,1.70e+00
+clang,LAPACK eigen/SVD,gees,dgees_,128,8.63,8.12,7.66,2.00e+00
+clang,LAPACK eigen/SVD,gees,dgees_,256,19.45,19.46,15.5,1.99e+00
+clang,LAPACK eigen/SVD,gees,cgees_,32,8.84,14.1,8.2,7.96e-01
+clang,LAPACK eigen/SVD,gees,cgees_,64,11.27,22.49,11.35,5.66e-01
+clang,LAPACK eigen/SVD,gees,cgees_,128,13.0,34.48,15.38,1.95e+00
+clang,LAPACK eigen/SVD,gees,cgees_,256,48.19,72.67,47.66,1.91e+00
+clang,LAPACK eigen/SVD,gees,zgees_,32,7.4,8.6,6.2,7.28e-01
+clang,LAPACK eigen/SVD,gees,zgees_,64,9.69,12.35,8.96,5.64e-01
+clang,LAPACK eigen/SVD,gees,zgees_,128,10.71,16.23,10.74,4.87e-01
+clang,LAPACK eigen/SVD,gees,zgees_,256,27.43,32.83,25.5,1.68e+00
