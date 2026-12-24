@@ -285,7 +285,8 @@ lapack_int GtconWork(char norm, lapack_int n, const T* dl, const T* d,
   (void)rwork;
   const lapack_int info = lapack::Gtcon<T>(norm, n, dl, d, du, du2, ipiv, anorm,
                                            rcond, work, iwork);
-  return info < 0 ? info - 1 : info;
+  // No matrix_layout argument: INFO is the argument's position as it is.
+  return info;
 }
 
 template <typename T>
@@ -412,7 +413,8 @@ lapack_int PtconWork(
   RealT<T>* scratch = rwork;
   if constexpr (!IsComplex<T>::value) scratch = work;
   const lapack_int info = lapack::Ptcon<T>(n, d, e, anorm, rcond, scratch);
-  return info < 0 ? info - 1 : info;
+  // No matrix_layout argument: INFO is the argument's position as it is.
+  return info;
 }
 
 template <typename T>

@@ -469,5 +469,15 @@ TYPED_TEST(BandDriversTest, ArgumentErrors) {
   EXPECT_EQ(LK(langb, kRow, 'M', 4, 1, 1, ab.data(), 3), R(-7));
 }
 
+// LAPACKE_xGTCON and xPTCON have no matrix_layout: INFO is the argument's
+// position (-1 is the first), as in the reference.
+TEST(BandDriversArgumentTest, InfoOfTheFunctionsWithoutALayout) {
+  double d[3] = {4, 4, 4}, e[2] = {1, 1}, du2[1] = {0}, rcond = 0;
+  hwyblas_int ipiv[3] = {1, 2, 3};
+  EXPECT_EQ(LAPACKE_dgtcon('X', 3, e, d, e, du2, ipiv, 1.0, &rcond), -1);
+  EXPECT_EQ(LAPACKE_dgtcon('1', -1, e, d, e, du2, ipiv, 1.0, &rcond), -2);
+  EXPECT_EQ(LAPACKE_dptcon(-1, d, e, 1.0, &rcond), -1);
+}
+
 }  // namespace
 }  // namespace hwyblas_test

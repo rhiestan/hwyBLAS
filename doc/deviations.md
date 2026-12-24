@@ -124,6 +124,7 @@ the ones visible to callers also in `hwyblas/lapacke.h`).
 | `LAPACKE_cunmbr`, `LAPACKE_zunmbr` | VECT = 'P', NQ > K: checks and copies only min(NQ, K) of the NQ columns of A | all NQ columns, as `LAPACKE_?ormbr` |
 | `LAPACKE_?ormrq`, `?unmrq`, `?ormrz`, `?unmrz` | SIDE = 'R': checks and copies A as K x M (and checks LDA against M in row-major layout) | K x N |
 | `LAPACKE_?gemqrt` | Allocates M*NB elements of work, where SIDE = 'L' needs N*NB; in row-major layout, copies LDV x K of V and LDT x NB of T, which reads past V, or passes an invalid LDV or only NB of the K columns of T | allocates N*NB (SIDE = 'L') or M*NB; copies V as Q x K and T as NB x K, as `LAPACKE_?geqrt` returns them |
+| `LAPACKE_?tpcon`, `?tprfs`, `?tptri`, `?tptrs` and the others that check a packed triangle for NaN | DIAG = 'U': takes the packed array for the other of the two packings (column-major upper and lower), so it reads the diagonal and leaves out elements off it | checks the elements off the diagonal |
 
 ## Keeping this page current
 
