@@ -179,6 +179,7 @@ if(HWYBLAS_LAPACK)
     lapack/special_values_test.cc
     lapack/syev_test.cc
     lapack/sysv_test.cc
+    lapack/sytrf_variants_test.cc
     lapack/syevd_test.cc
     lapack/syevr_test.cc
     lapack/triangular_test.cc

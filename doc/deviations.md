@@ -42,6 +42,8 @@ The results differ from the reference only in the cases described.
 
 | Routine | Reference LAPACK 3.12.1 | hwyBLAS | Source |
 |---------|-------------------------|---------|--------|
+| `?syconvf` | For a 2 x 2 pivot, WAY = 'C' sets IPIV(i) = i for the second row, but the format of `?sytrf_rk` needs a negative entry: `?sytrs_3`, `?sytri_3` and `?sycon_3` take it for a 1 x 1 pivot; WAY = 'R' then takes -i for the row to interchange and accesses A out of bounds | IPIV(i) = -i, and WAY = 'R' takes the row from the other entry of the pair, so the round trip restores A and IPIV (`?syconvf_rook` is not affected) | `Syconvf` in `sysv_rk.cc` |
+| `?sytf2_rk`, `?hetf2_rk`, `?lasyf_rk`, `?lahef_rk` | N = 0: store E(1) (upper) or E(N) (lower), outside E (`?sytrf_rk` does not call them then) | store nothing | `Sytf2Rk`, `LasyfRk` etc. in `sytrf_rk.cc` |
 | `?geqrt3` | N = 0: calls itself with the same arguments until the stack overflows (`?geqrt` never calls it with N = 0) | returns | `Geqrt3`, `geqrt.cc` |
 | `sgeqp3`, `dgeqp3` | Decides on blocked code with a workspace of 2*SN for the column norms, which take 2*N; with fixed columns (JPVT) and less than the optimal LWORK, `?laqps` writes up to 2*NFXD elements past WORK | compares with 2*N (blocked code when the workspace suffices for it) | `Geqp3`, `geqp3.cc` |
 | `?geqp3` | M = 0, N > 0, with a leading column (JPVT(j) != 0) and LWORK as the workspace query returned it (1): the call of `?unmqr` needs LWORK >= N, rejects it and its INFO = -12 (and XERBLA call) becomes that of `?geqp3`, for valid arguments | INFO = 0 and no XERBLA call (does not call `?unmqr`: no reflectors; JPVT is set as usual) | `Geqp3`, `geqp3.cc` |
@@ -124,7 +126,12 @@ the ones visible to callers also in `hwyblas/lapacke.h`).
 | `LAPACKE_cunmbr`, `LAPACKE_zunmbr` | VECT = 'P', NQ > K: checks and copies only min(NQ, K) of the NQ columns of A | all NQ columns, as `LAPACKE_?ormbr` |
 | `LAPACKE_?ormrq`, `?unmrq`, `?ormrz`, `?unmrz` | SIDE = 'R': checks and copies A as K x M (and checks LDA against M in row-major layout) | K x N |
 | `LAPACKE_?gemqrt` | Allocates M*NB elements of work, where SIDE = 'L' needs N*NB; in row-major layout, copies LDV x K of V and LDT x NB of T, which reads past V, or passes an invalid LDV or only NB of the K columns of T | allocates N*NB (SIDE = 'L') or M*NB; copies V as Q x K and T as NB x K, as `LAPACKE_?geqrt` returns them |
+| `LAPACKE_?sysv_aa`, `?hesv_aa` and others whose workspace query returns 0 | Allocates 0 elements, and the routine writes WORK(1) (complex, N = 0): heap overflow | allocates at least one element |
+| `LAPACKE_?sytrf_aa`, `?sytrs_aa`, `?sysv_aa` and the `he` forms | N = 0, complex: the queried workspace (0, or 3*N-2 = -2 for `?sytrs_aa`) is rejected by the routine or cannot be allocated: a valid call fails | returns 0 |
+| `LAPACKE_?syswapr`, `?heswapr` | Row-major: does not check LDA | LDA < N: -5 |
+| `LAPACKE_chesv_rk` | A NaN in B: returns -10, the position of LDB | -9, as `LAPACKE_csysv_rk` |
 | `LAPACKE_?tpcon`, `?tprfs`, `?tptri`, `?tptrs` and the others that check a packed triangle for NaN | DIAG = 'U': takes the packed array for the other of the two packings (column-major upper and lower), so it reads the diagonal and leaves out elements off it | checks the elements off the diagonal |
+| `LAPACKE_?sytri2x`, `LAPACKE_?hetri2x` | Allocates N+NB+1 elements of work, where `?sytri2x` uses (N+NB+1)*(NB+3): writes past it | allocates (N+NB+1)*(NB+3) |
 
 ## Keeping this page current
 

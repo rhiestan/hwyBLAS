@@ -544,6 +544,23 @@ bool CrashesReference(const Call& call) {
     const long long kk = get("k", 0), l = get("l", 0);
     return kk < 0 || l < 0 || kk + l > n || m < 0 || get("p", 1) < 0;
   }
+  // Aasen, N = 0: the reference allocates the queried 0 elements, which the
+  // routine overflows (doc/deviations.md).
+  if (is("sysv_aa") || is("hesv_aa") || is("sytrf_aa") || is("hetrf_aa") ||
+      is("sytrs_aa") || is("hetrs_aa")) {
+    return !r.work_function && n == 0;
+  }
+  // xSYSWAPR checks nothing.
+  if (is("syswapr") || is("heswapr")) {
+    const long long i1 = get("i1", 1), i2 = get("i2", 1);
+    return i1 < 1 || i2 > n || i1 >= i2;
+  }
+  // xSYTRI2X does not check NB, and LAPACKE_?sytri2x allocates too little
+  // work (only the _work function, with the tool's buffer, can run).
+  if (is("sytri2x") || is("hetri2x")) {
+    const std::string tail = r.name.substr(r.name.size() - 5);
+    return get("nb", 1) < 1 || n < 0 || tail != "_work";
+  }
   if (is("unmlq")) return k < 0 || m < 0 || n < 0;
   if (is("gemqrt")) {
     const bool left = letter("side") == 'L' || letter("side") == 'l';

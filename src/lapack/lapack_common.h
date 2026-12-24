@@ -254,7 +254,7 @@ class RoutineName {
   const char* c_str() const { return str_; }
 
  private:
-  char str_[16] = {};
+  char str_[24] = {};  // "DSYTRF_ROOK_WORK" is the longest.
 };
 
 // ---------------------------------------------------------------------------

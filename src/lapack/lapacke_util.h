@@ -592,7 +592,10 @@ lapack_int WithWorkspace(const std::string& name, const Work& work) {
   if (info != 0) return info;
   const lapack_int lwork = static_cast<lapack_int>(std::real(work_query));
   // Allocate memory for work arrays.
-  T* buffer = static_cast<T*>(malloc(sizeof(T) * static_cast<size_t>(lwork)));
+  // At least one element: some routines report 0 and still write WORK(1)
+  // (e.g. complex xSYSV_AA with N = 0).
+  const size_t size = lwork == 0 ? 1 : static_cast<size_t>(lwork);
+  T* buffer = static_cast<T*>(malloc(sizeof(T) * size));
   if (buffer == nullptr) {
     Xerbla(name, LAPACK_WORK_MEMORY_ERROR);
     return LAPACK_WORK_MEMORY_ERROR;
@@ -611,7 +614,7 @@ template <typename T, typename Work>
 lapack_int WithWorkArray(const std::string& name, size_t size,
                          const Work& work) {
   // Allocate memory for working array(s).
-  T* buffer = static_cast<T*>(malloc(sizeof(T) * size));
+  T* buffer = static_cast<T*>(malloc(sizeof(T) * (size == 0 ? 1 : size)));
   if (buffer == nullptr) {
     Xerbla(name, LAPACK_WORK_MEMORY_ERROR);
     return LAPACK_WORK_MEMORY_ERROR;

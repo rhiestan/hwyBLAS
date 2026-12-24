@@ -74,8 +74,7 @@ Not ported are, among others: the routines for RFP storage (e.g.
 `?pftrf`), the packed and band eigensolvers (`?spev`, `?sbev` etc.), the
 expert drivers `?ggevx`, `?ggesx` and the `?svxx` variants, `?stev`, the
 blocked `?ggev3` and `?gges3`, the 2-stage eigensolvers (`?syev_2stage`
-etc.), the other symmetric indefinite factorizations (rook, Aasen,
-`?sytrf_rk`), `?gesvdx`, the Jacobi SVD (`?gejsv`, `?gesvj`), the CS
+etc.), the 2-stage Aasen factorization (`?sytrf_aa_2stage`), `?gesvdx`, the Jacobi SVD (`?gejsv`, `?gesvj`), the CS
 decomposition, the tall-skinny and triangular-pentagonal QR (`?geqr`,
 `?latsqr`, `?tpqrt`) and the mixed-precision solvers (`?sgesv`,
 `?sposv`).
@@ -94,6 +93,8 @@ decomposition, the tall-skinny and triangular-pentagonal QR (`?geqr`,
 | `?gtsv`, `?gttrf`, `?gttrs`, `?gtts2` (tridiagonal systems), `?ptsv`, `?pttrf`, `?pttrs`, `?ptts2` (positive definite tridiagonal systems) | s d c z |
 | `?sysv`, `?sytrf`, `?lasyf`, `?sytf2` (symmetric indefinite systems, Bunch-Kaufman), `?sytrs`, `?sytrs2`, `?syconv`, `?sytri`, `?sysvx` (expert driver), `?sycon`, `?syrfs` | s d c z |
 | `?hesv`, `?hetrf`, `?lahef`, `?hetf2` (Hermitian indefinite systems), `?hetrs`, `?hetrs2`, `?hetri`, `?hesvx`, `?hecon`, `?herfs`, `?symv`, `?syr` (complex symmetric) | c z |
+| `?sysv_rook`, `?sysv_rk`, `?sysv_aa` and their factorizations `?sytrf_rook`, `?sytrf_rk`, `?sytrf_aa` (with `?lasyf_*`, `?sytf2_*`), solvers `?sytrs_rook`, `?sytrs_3`, `?sytrs_aa`, `?sytri_rook`, `?sytri_3`, `?sytri_3x`, `?sycon_rook`, `?sycon_3`, `?syconvf`, `?syconvf_rook`, `?sytri2`, `?sytri2x`, `?syswapr` | s d c z |
+| The Hermitian forms of these: `?hesv_*`, `?hetrf_*`, `?lahef_*`, `?hetf2_*`, `?hetrs_*`, `?hetri_*`, `?hecon_*`, `?hetri2`, `?hetri2x`, `?heswapr` | c z |
 | `?geqrf`, `?geqr2`, `?gelqf`, `?gelq2`, `?geqlf`, `?geql2` (QR, LQ and QL factorizations) | s d c z |
 | `?geqrt`, `?geqrt2`, `?geqrt3` (QR factorization in compact WY form), `?gemqrt` (its Q) | s d c z |
 | `?gerqf`, `?gerq2` (RQ factorization), `?tzrzf`, `?latrz`, `?larz`, `?larzt`, `?larzb` (RZ factorization of a trapezoidal matrix) | s d c z |

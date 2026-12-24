@@ -1940,6 +1940,104 @@ blasint Tprfs(char uplo, char trans, char diag, blasint n, blasint nrhs,
               RealT<T>* ferr, RealT<T>* berr, T* work, RealT<T>* rwork,
               blasint* iwork);
 
+// ---------------------------------------------------------------------------
+// Symmetric and Hermitian indefinite variants (sytrf_rook.cc, sysv_rook.cc,
+// sytrf_rk.cc, sysv_rk.cc, sysv_aa.cc, sytri2.cc). The He routines are for
+// complex T only; IWORK is for real T only.
+
+template <typename T>
+blasint Sytf2Rook(char uplo, blasint n, T* a, blasint lda, blasint* ipiv);
+template <typename T>
+blasint LasyfRook(char uplo, blasint n, blasint nb, blasint* kb, T* a, blasint lda, blasint* ipiv, T* w, blasint ldw);
+template <typename T>
+blasint SytrfRook(char uplo, blasint n, T* a, blasint lda, blasint* ipiv, T* work, blasint lwork);
+template <typename T>
+blasint Hetf2Rook(char uplo, blasint n, T* a, blasint lda, blasint* ipiv);
+template <typename T>
+blasint LahefRook(char uplo, blasint n, blasint nb, blasint* kb, T* a, blasint lda, blasint* ipiv, T* w, blasint ldw);
+template <typename T>
+blasint HetrfRook(char uplo, blasint n, T* a, blasint lda, blasint* ipiv, T* work, blasint lwork);
+template <typename T>
+blasint SytrsRook(char uplo, blasint n, blasint nrhs, const T* a, blasint lda, const blasint* ipiv, T* b, blasint ldb);
+template <typename T>
+blasint SytriRook(char uplo, blasint n, T* a, blasint lda, const blasint* ipiv, T* work);
+template <typename T>
+blasint SyconRook(char uplo, blasint n, const T* a, blasint lda, const blasint* ipiv, RealT<T> anorm, RealT<T>* rcond, T* work, blasint* iwork);
+template <typename T>
+blasint SysvRook(char uplo, blasint n, blasint nrhs, T* a, blasint lda, blasint* ipiv, T* b, blasint ldb, T* work, blasint lwork);
+template <typename T>
+blasint HetrsRook(char uplo, blasint n, blasint nrhs, const T* a, blasint lda, const blasint* ipiv, T* b, blasint ldb);
+template <typename T>
+blasint HetriRook(char uplo, blasint n, T* a, blasint lda, const blasint* ipiv, T* work);
+template <typename T>
+blasint HeconRook(char uplo, blasint n, const T* a, blasint lda, const blasint* ipiv, RealT<T> anorm, RealT<T>* rcond, T* work, blasint* iwork);
+template <typename T>
+blasint HesvRook(char uplo, blasint n, blasint nrhs, T* a, blasint lda, blasint* ipiv, T* b, blasint ldb, T* work, blasint lwork);
+template <typename T>
+blasint Sytf2Rk(char uplo, blasint n, T* a, blasint lda, T* e, blasint* ipiv);
+template <typename T>
+blasint LasyfRk(char uplo, blasint n, blasint nb, blasint* kb, T* a, blasint lda, T* e, blasint* ipiv, T* w, blasint ldw);
+template <typename T>
+blasint SytrfRk(char uplo, blasint n, T* a, blasint lda, T* e, blasint* ipiv, T* work, blasint lwork);
+template <typename T>
+blasint Hetf2Rk(char uplo, blasint n, T* a, blasint lda, T* e, blasint* ipiv);
+template <typename T>
+blasint LahefRk(char uplo, blasint n, blasint nb, blasint* kb, T* a, blasint lda, T* e, blasint* ipiv, T* w, blasint ldw);
+template <typename T>
+blasint HetrfRk(char uplo, blasint n, T* a, blasint lda, T* e, blasint* ipiv, T* work, blasint lwork);
+template <typename T>
+blasint Syconvf(char uplo, char way, blasint n, T* a, blasint lda, T* e, blasint* ipiv);
+template <typename T>
+blasint SyconvfRook(char uplo, char way, blasint n, T* a, blasint lda, T* e, const blasint* ipiv);
+template <typename T>
+blasint Sytrs3(char uplo, blasint n, blasint nrhs, const T* a, blasint lda, const T* e, const blasint* ipiv, T* b, blasint ldb);
+template <typename T>
+blasint Sytri3x(char uplo, blasint n, T* a, blasint lda, const T* e, const blasint* ipiv, T* work, blasint nb);
+template <typename T>
+blasint Sytri3(char uplo, blasint n, T* a, blasint lda, const T* e, const blasint* ipiv, T* work, blasint lwork);
+template <typename T>
+blasint Sycon3(char uplo, blasint n, const T* a, blasint lda, const T* e, const blasint* ipiv, RealT<T> anorm, RealT<T>* rcond, T* work, blasint* iwork);
+template <typename T>
+blasint SysvRk(char uplo, blasint n, blasint nrhs, T* a, blasint lda, T* e, blasint* ipiv, T* b, blasint ldb, T* work, blasint lwork);
+template <typename T>
+blasint Hetrs3(char uplo, blasint n, blasint nrhs, const T* a, blasint lda, const T* e, const blasint* ipiv, T* b, blasint ldb);
+template <typename T>
+blasint Hetri3x(char uplo, blasint n, T* a, blasint lda, const T* e, const blasint* ipiv, T* work, blasint nb);
+template <typename T>
+blasint Hetri3(char uplo, blasint n, T* a, blasint lda, const T* e, const blasint* ipiv, T* work, blasint lwork);
+template <typename T>
+blasint Hecon3(char uplo, blasint n, const T* a, blasint lda, const T* e, const blasint* ipiv, RealT<T> anorm, RealT<T>* rcond, T* work, blasint* iwork);
+template <typename T>
+blasint HesvRk(char uplo, blasint n, blasint nrhs, T* a, blasint lda, T* e, blasint* ipiv, T* b, blasint ldb, T* work, blasint lwork);
+template <typename T>
+void LasyfAa(char uplo, blasint j1, blasint m, blasint nb, T* a, blasint lda, blasint* ipiv, T* h, blasint ldh, T* work);
+template <typename T>
+blasint SytrfAa(char uplo, blasint n, T* a, blasint lda, blasint* ipiv, T* work, blasint lwork);
+template <typename T>
+blasint SytrsAa(char uplo, blasint n, blasint nrhs, const T* a, blasint lda, const blasint* ipiv, T* b, blasint ldb, T* work, blasint lwork);
+template <typename T>
+blasint SysvAa(char uplo, blasint n, blasint nrhs, T* a, blasint lda, blasint* ipiv, T* b, blasint ldb, T* work, blasint lwork);
+template <typename T>
+void LahefAa(char uplo, blasint j1, blasint m, blasint nb, T* a, blasint lda, blasint* ipiv, T* h, blasint ldh, T* work);
+template <typename T>
+blasint HetrfAa(char uplo, blasint n, T* a, blasint lda, blasint* ipiv, T* work, blasint lwork);
+template <typename T>
+blasint HetrsAa(char uplo, blasint n, blasint nrhs, const T* a, blasint lda, const blasint* ipiv, T* b, blasint ldb, T* work, blasint lwork);
+template <typename T>
+blasint HesvAa(char uplo, blasint n, blasint nrhs, T* a, blasint lda, blasint* ipiv, T* b, blasint ldb, T* work, blasint lwork);
+template <typename T>
+void Syswapr(char uplo, blasint n, T* a, blasint lda, blasint i1, blasint i2);
+template <typename T>
+blasint Sytri2x(char uplo, blasint n, T* a, blasint lda, const blasint* ipiv, T* work, blasint nb);
+template <typename T>
+blasint Sytri2(char uplo, blasint n, T* a, blasint lda, const blasint* ipiv, T* work, blasint lwork);
+template <typename T>
+void Heswapr(char uplo, blasint n, T* a, blasint lda, blasint i1, blasint i2);
+template <typename T>
+blasint Hetri2x(char uplo, blasint n, T* a, blasint lda, const blasint* ipiv, T* work, blasint nb);
+template <typename T>
+blasint Hetri2(char uplo, blasint n, T* a, blasint lda, const blasint* ipiv, T* work, blasint lwork);
+
 }  // namespace lapack
 }  // namespace hwyblas
 

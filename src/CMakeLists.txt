@@ -63,6 +63,13 @@ if(HWYBLAS_LAPACK)
     lapack/lapacke_packed.cc
     lapack/lapacke_band_drivers.cc
     lapack/band_aux.cc
+    lapack/lapacke_sytrf_variants.cc
+    lapack/sytrf_rook.cc
+    lapack/sysv_rook.cc
+    lapack/sytrf_rk.cc
+    lapack/sysv_rk.cc
+    lapack/sysv_aa.cc
+    lapack/sytri2.cc
     lapack/packed_aux.cc
     lapack/ppsv.cc
     lapack/spsv.cc

@@ -5171,6 +5171,7 @@ void RunQrt(const BlasLibrary& hwy, const BlasLibrary& ref, I s) {
 }
 
 #include "compare_reference_storage.inc"
+#include "compare_reference_indefinite.inc"
 
 template <typename T>
 void RunAll(const BlasLibrary& hwy, const BlasLibrary& ref, int cases) {
@@ -5308,6 +5309,7 @@ void RunAll(const BlasLibrary& hwy, const BlasLibrary& ref, int cases) {
     RunGeneralized<T>(hwy, ref, n);
     RunQrt<T>(hwy, ref, n);
     RunStorage<T>(hwy, ref, n);
+    RunIndefinite<T>(hwy, ref, n);
   }
 }
 
