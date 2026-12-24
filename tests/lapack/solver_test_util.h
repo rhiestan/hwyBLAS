@@ -117,9 +117,10 @@ RealT<T> DenseRcond(const std::vector<T>& a, int n, char norm) {
   std::vector<T> lu = a;
   std::vector<hwyblas_int> ipiv(n);
   RealT<T> rcond = 0;
-  const RealT<T> anorm = LK(lange, kCol, norm, n, n, lu.data(), n);
-  EXPECT_EQ(LK(getrf, kCol, n, n, lu.data(), n, ipiv.data()), 0);
-  EXPECT_EQ(LK(gecon, kCol, norm, n, lu.data(), n, anorm, &rcond), 0);
+  const RealT<T> anorm = LK(lange, LAPACK_COL_MAJOR, norm, n, n, lu.data(), n);
+  EXPECT_EQ(LK(getrf, LAPACK_COL_MAJOR, n, n, lu.data(), n, ipiv.data()), 0);
+  EXPECT_EQ(LK(gecon, LAPACK_COL_MAJOR, norm, n, lu.data(), n, anorm, &rcond),
+            0);
   return rcond;
 }
 
