@@ -170,6 +170,7 @@ if(HWYBLAS_LAPACK)
     lapack/linear_test.cc
     lapack/norms_test.cc
     lapack/posv_test.cc
+    lapack/small_aux_test.cc
     lapack/potrf_test.cc
     lapack/qr_test.cc
     lapack/reference_values_test.cc

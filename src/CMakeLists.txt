@@ -58,6 +58,9 @@ if(HWYBLAS_LAPACK)
     lapack/pbsv.cc
     lapack/posv.cc
     lapack/potrf.cc
+    lapack/small_aux.cc
+    lapack/lapacke_small.cc
+    lapack/band_aux.cc
     lapack/steqr.cc
     lapack/triangular.cc
     lapack/tzrzf.cc

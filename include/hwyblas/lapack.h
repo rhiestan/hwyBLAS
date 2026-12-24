@@ -5721,6 +5721,324 @@ HWYBLAS_API void zgemqrt_(const char* side, const char* trans,
                           const hwyblas_int* ldc, double* work,
                           hwyblas_int* info);
 
+/* The unblocked LU factorization (?getf2), 1-norm estimation by reverse
+ * communication with static state (?lacon), row permutation by k (?lapmr), a
+ * reflector applied from both sides (?larfy), D**-1 * X and D * X (?larscl2,
+ * ?lascl2), an overflow-safe scale factor (?larmm), complex rotations and
+ * 2-by-2 eigenproblems (?lacrt, ?laesy, ?laev2), X / a for complex a (?rscl),
+ * ?labad (does nothing), LSAMEN and XERBLA_ARRAY. */
+HWYBLAS_API void sgetf2_(const hwyblas_int* m, const hwyblas_int* n, float* a,
+                         const hwyblas_int* lda, hwyblas_int* ipiv,
+                         hwyblas_int* info);
+HWYBLAS_API void slapmr_(const hwyblas_int* forwrd, const hwyblas_int* m,
+                         const hwyblas_int* n, float* x, const hwyblas_int* ldx,
+                         hwyblas_int* k);
+HWYBLAS_API void slarfy_(const char* uplo, const hwyblas_int* n, const float* v,
+                         const hwyblas_int* incv, const float* tau, float* c,
+                         const hwyblas_int* ldc, float* work, size_t uplo_len);
+HWYBLAS_API void slarscl2_(const hwyblas_int* m, const hwyblas_int* n,
+                           const float* d, float* x, const hwyblas_int* ldx);
+HWYBLAS_API void slascl2_(const hwyblas_int* m, const hwyblas_int* n,
+                          const float* d, float* x, const hwyblas_int* ldx);
+HWYBLAS_API void dgetf2_(const hwyblas_int* m, const hwyblas_int* n, double* a,
+                         const hwyblas_int* lda, hwyblas_int* ipiv,
+                         hwyblas_int* info);
+HWYBLAS_API void dlapmr_(const hwyblas_int* forwrd, const hwyblas_int* m,
+                         const hwyblas_int* n, double* x,
+                         const hwyblas_int* ldx, hwyblas_int* k);
+HWYBLAS_API void dlarfy_(const char* uplo, const hwyblas_int* n,
+                         const double* v, const hwyblas_int* incv,
+                         const double* tau, double* c, const hwyblas_int* ldc,
+                         double* work, size_t uplo_len);
+HWYBLAS_API void dlarscl2_(const hwyblas_int* m, const hwyblas_int* n,
+                           const double* d, double* x, const hwyblas_int* ldx);
+HWYBLAS_API void dlascl2_(const hwyblas_int* m, const hwyblas_int* n,
+                          const double* d, double* x, const hwyblas_int* ldx);
+HWYBLAS_API void cgetf2_(const hwyblas_int* m, const hwyblas_int* n, float* a,
+                         const hwyblas_int* lda, hwyblas_int* ipiv,
+                         hwyblas_int* info);
+HWYBLAS_API void clapmr_(const hwyblas_int* forwrd, const hwyblas_int* m,
+                         const hwyblas_int* n, float* x, const hwyblas_int* ldx,
+                         hwyblas_int* k);
+HWYBLAS_API void clarfy_(const char* uplo, const hwyblas_int* n, const float* v,
+                         const hwyblas_int* incv, const float* tau, float* c,
+                         const hwyblas_int* ldc, float* work, size_t uplo_len);
+HWYBLAS_API void clarscl2_(const hwyblas_int* m, const hwyblas_int* n,
+                           const float* d, float* x, const hwyblas_int* ldx);
+HWYBLAS_API void clascl2_(const hwyblas_int* m, const hwyblas_int* n,
+                          const float* d, float* x, const hwyblas_int* ldx);
+HWYBLAS_API void zgetf2_(const hwyblas_int* m, const hwyblas_int* n, double* a,
+                         const hwyblas_int* lda, hwyblas_int* ipiv,
+                         hwyblas_int* info);
+HWYBLAS_API void zlapmr_(const hwyblas_int* forwrd, const hwyblas_int* m,
+                         const hwyblas_int* n, double* x,
+                         const hwyblas_int* ldx, hwyblas_int* k);
+HWYBLAS_API void zlarfy_(const char* uplo, const hwyblas_int* n,
+                         const double* v, const hwyblas_int* incv,
+                         const double* tau, double* c, const hwyblas_int* ldc,
+                         double* work, size_t uplo_len);
+HWYBLAS_API void zlarscl2_(const hwyblas_int* m, const hwyblas_int* n,
+                           const double* d, double* x, const hwyblas_int* ldx);
+HWYBLAS_API void zlascl2_(const hwyblas_int* m, const hwyblas_int* n,
+                          const double* d, double* x, const hwyblas_int* ldx);
+HWYBLAS_API void slacon_(const hwyblas_int* n, float* v, float* x,
+                         hwyblas_int* isgn, float* est, hwyblas_int* kase);
+HWYBLAS_API float slarmm_(const float* anorm, const float* bnorm,
+                          const float* cnorm);
+HWYBLAS_API void slabad_(float* small_number, float* large_number);
+HWYBLAS_API void dlacon_(const hwyblas_int* n, double* v, double* x,
+                         hwyblas_int* isgn, double* est, hwyblas_int* kase);
+HWYBLAS_API double dlarmm_(const double* anorm, const double* bnorm,
+                           const double* cnorm);
+HWYBLAS_API void dlabad_(double* small_number, double* large_number);
+HWYBLAS_API void clacon_(const hwyblas_int* n, float* v, float* x, float* est,
+                         hwyblas_int* kase);
+HWYBLAS_API void clacrt_(const hwyblas_int* n, float* cx,
+                         const hwyblas_int* incx, float* cy,
+                         const hwyblas_int* incy, const float* c,
+                         const float* s);
+HWYBLAS_API void claesy_(const float* a, const float* b, const float* c,
+                         float* rt1, float* rt2, float* evscal, float* cs1,
+                         float* sn1);
+HWYBLAS_API void claev2_(const float* a, const float* b, const float* c,
+                         float* rt1, float* rt2, float* cs1, float* sn1);
+HWYBLAS_API void crscl_(const hwyblas_int* n, const float* a, float* x,
+                        const hwyblas_int* incx);
+HWYBLAS_API void zlacon_(const hwyblas_int* n, double* v, double* x,
+                         double* est, hwyblas_int* kase);
+HWYBLAS_API void zlacrt_(const hwyblas_int* n, double* cx,
+                         const hwyblas_int* incx, double* cy,
+                         const hwyblas_int* incy, const double* c,
+                         const double* s);
+HWYBLAS_API void zlaesy_(const double* a, const double* b, const double* c,
+                         double* rt1, double* rt2, double* evscal, double* cs1,
+                         double* sn1);
+HWYBLAS_API void zlaev2_(const double* a, const double* b, const double* c,
+                         double* rt1, double* rt2, double* cs1, double* sn1);
+HWYBLAS_API void zrscl_(const hwyblas_int* n, const double* a, double* x,
+                        const hwyblas_int* incx);
+HWYBLAS_API hwyblas_int lsamen_(const hwyblas_int* n, const char* ca,
+                                const char* cb, size_t ca_len, size_t cb_len);
+HWYBLAS_API void xerbla_array_(const char* srname_array,
+                               const hwyblas_int* srname_len,
+                               const hwyblas_int* info, size_t len);
+
+/* Band and tridiagonal matrices: norms (?langb, ?lansb / ?lanhb, ?lantb,
+ * ?langt, ?lanht), equilibration (?gbequ, ?pbequ, ?laqgb, ?laqsb / ?laqhb),
+ * band triangular solves (?tbtrs) and tridiagonal products (?lagtm). */
+HWYBLAS_API float slangb_(const char* norm, const hwyblas_int* n,
+                          const hwyblas_int* kl, const hwyblas_int* ku,
+                          const float* ab, const hwyblas_int* ldab, float* work,
+                          size_t norm_len);
+HWYBLAS_API float slansb_(const char* norm, const char* uplo,
+                          const hwyblas_int* n, const hwyblas_int* k,
+                          const float* ab, const hwyblas_int* ldab, float* work,
+                          size_t norm_len, size_t uplo_len);
+HWYBLAS_API float slantb_(const char* norm, const char* uplo, const char* diag,
+                          const hwyblas_int* n, const hwyblas_int* k,
+                          const float* ab, const hwyblas_int* ldab, float* work,
+                          size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API float slangt_(const char* norm, const hwyblas_int* n,
+                          const float* dl, const float* d, const float* du,
+                          size_t norm_len);
+HWYBLAS_API void slaqgb_(const hwyblas_int* m, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         float* ab, const hwyblas_int* ldab, const float* r,
+                         const float* c, const float* rowcnd,
+                         const float* colcnd, const float* amax, char* equed,
+                         size_t equed_len);
+HWYBLAS_API void slaqsb_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, float* ab,
+                         const hwyblas_int* ldab, const float* s,
+                         const float* scond, const float* amax, char* equed,
+                         size_t uplo_len, size_t equed_len);
+HWYBLAS_API void sgbequ_(const hwyblas_int* m, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         const float* ab, const hwyblas_int* ldab, float* r,
+                         float* c, float* rowcnd, float* colcnd, float* amax,
+                         hwyblas_int* info);
+HWYBLAS_API void spbequ_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const float* ab,
+                         const hwyblas_int* ldab, float* s, float* scond,
+                         float* amax, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void stbtrs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, const float* ab,
+                         const hwyblas_int* ldab, float* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+HWYBLAS_API void slagtm_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* alpha,
+                         const float* dl, const float* d, const float* du,
+                         const float* x, const hwyblas_int* ldx,
+                         const float* beta, float* b, const hwyblas_int* ldb,
+                         size_t trans_len);
+HWYBLAS_API double dlangb_(const char* norm, const hwyblas_int* n,
+                           const hwyblas_int* kl, const hwyblas_int* ku,
+                           const double* ab, const hwyblas_int* ldab,
+                           double* work, size_t norm_len);
+HWYBLAS_API double dlansb_(const char* norm, const char* uplo,
+                           const hwyblas_int* n, const hwyblas_int* k,
+                           const double* ab, const hwyblas_int* ldab,
+                           double* work, size_t norm_len, size_t uplo_len);
+HWYBLAS_API double dlantb_(const char* norm, const char* uplo, const char* diag,
+                           const hwyblas_int* n, const hwyblas_int* k,
+                           const double* ab, const hwyblas_int* ldab,
+                           double* work, size_t norm_len, size_t uplo_len,
+                           size_t diag_len);
+HWYBLAS_API double dlangt_(const char* norm, const hwyblas_int* n,
+                           const double* dl, const double* d, const double* du,
+                           size_t norm_len);
+HWYBLAS_API void dlaqgb_(const hwyblas_int* m, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         double* ab, const hwyblas_int* ldab, const double* r,
+                         const double* c, const double* rowcnd,
+                         const double* colcnd, const double* amax, char* equed,
+                         size_t equed_len);
+HWYBLAS_API void dlaqsb_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, double* ab,
+                         const hwyblas_int* ldab, const double* s,
+                         const double* scond, const double* amax, char* equed,
+                         size_t uplo_len, size_t equed_len);
+HWYBLAS_API void dgbequ_(const hwyblas_int* m, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         const double* ab, const hwyblas_int* ldab, double* r,
+                         double* c, double* rowcnd, double* colcnd,
+                         double* amax, hwyblas_int* info);
+HWYBLAS_API void dpbequ_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const double* ab,
+                         const hwyblas_int* ldab, double* s, double* scond,
+                         double* amax, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void dtbtrs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, const double* ab,
+                         const hwyblas_int* ldab, double* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+HWYBLAS_API void dlagtm_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* alpha,
+                         const double* dl, const double* d, const double* du,
+                         const double* x, const hwyblas_int* ldx,
+                         const double* beta, double* b, const hwyblas_int* ldb,
+                         size_t trans_len);
+HWYBLAS_API float clangb_(const char* norm, const hwyblas_int* n,
+                          const hwyblas_int* kl, const hwyblas_int* ku,
+                          const float* ab, const hwyblas_int* ldab, float* work,
+                          size_t norm_len);
+HWYBLAS_API float clansb_(const char* norm, const char* uplo,
+                          const hwyblas_int* n, const hwyblas_int* k,
+                          const float* ab, const hwyblas_int* ldab, float* work,
+                          size_t norm_len, size_t uplo_len);
+HWYBLAS_API float clantb_(const char* norm, const char* uplo, const char* diag,
+                          const hwyblas_int* n, const hwyblas_int* k,
+                          const float* ab, const hwyblas_int* ldab, float* work,
+                          size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API float clangt_(const char* norm, const hwyblas_int* n,
+                          const float* dl, const float* d, const float* du,
+                          size_t norm_len);
+HWYBLAS_API float clanhb_(const char* norm, const char* uplo,
+                          const hwyblas_int* n, const hwyblas_int* k,
+                          const float* ab, const hwyblas_int* ldab, float* work,
+                          size_t norm_len, size_t uplo_len);
+HWYBLAS_API float clanht_(const char* norm, const hwyblas_int* n,
+                          const float* d, const float* e, size_t norm_len);
+HWYBLAS_API void claqgb_(const hwyblas_int* m, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         float* ab, const hwyblas_int* ldab, const float* r,
+                         const float* c, const float* rowcnd,
+                         const float* colcnd, const float* amax, char* equed,
+                         size_t equed_len);
+HWYBLAS_API void claqsb_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, float* ab,
+                         const hwyblas_int* ldab, const float* s,
+                         const float* scond, const float* amax, char* equed,
+                         size_t uplo_len, size_t equed_len);
+HWYBLAS_API void claqhb_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, float* ab,
+                         const hwyblas_int* ldab, const float* s,
+                         const float* scond, const float* amax, char* equed,
+                         size_t uplo_len, size_t equed_len);
+HWYBLAS_API void cgbequ_(const hwyblas_int* m, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         const float* ab, const hwyblas_int* ldab, float* r,
+                         float* c, float* rowcnd, float* colcnd, float* amax,
+                         hwyblas_int* info);
+HWYBLAS_API void cpbequ_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const float* ab,
+                         const hwyblas_int* ldab, float* s, float* scond,
+                         float* amax, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void ctbtrs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, const float* ab,
+                         const hwyblas_int* ldab, float* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+HWYBLAS_API void clagtm_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* alpha,
+                         const float* dl, const float* d, const float* du,
+                         const float* x, const hwyblas_int* ldx,
+                         const float* beta, float* b, const hwyblas_int* ldb,
+                         size_t trans_len);
+HWYBLAS_API double zlangb_(const char* norm, const hwyblas_int* n,
+                           const hwyblas_int* kl, const hwyblas_int* ku,
+                           const double* ab, const hwyblas_int* ldab,
+                           double* work, size_t norm_len);
+HWYBLAS_API double zlansb_(const char* norm, const char* uplo,
+                           const hwyblas_int* n, const hwyblas_int* k,
+                           const double* ab, const hwyblas_int* ldab,
+                           double* work, size_t norm_len, size_t uplo_len);
+HWYBLAS_API double zlantb_(const char* norm, const char* uplo, const char* diag,
+                           const hwyblas_int* n, const hwyblas_int* k,
+                           const double* ab, const hwyblas_int* ldab,
+                           double* work, size_t norm_len, size_t uplo_len,
+                           size_t diag_len);
+HWYBLAS_API double zlangt_(const char* norm, const hwyblas_int* n,
+                           const double* dl, const double* d, const double* du,
+                           size_t norm_len);
+HWYBLAS_API double zlanhb_(const char* norm, const char* uplo,
+                           const hwyblas_int* n, const hwyblas_int* k,
+                           const double* ab, const hwyblas_int* ldab,
+                           double* work, size_t norm_len, size_t uplo_len);
+HWYBLAS_API double zlanht_(const char* norm, const hwyblas_int* n,
+                           const double* d, const double* e, size_t norm_len);
+HWYBLAS_API void zlaqgb_(const hwyblas_int* m, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         double* ab, const hwyblas_int* ldab, const double* r,
+                         const double* c, const double* rowcnd,
+                         const double* colcnd, const double* amax, char* equed,
+                         size_t equed_len);
+HWYBLAS_API void zlaqsb_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, double* ab,
+                         const hwyblas_int* ldab, const double* s,
+                         const double* scond, const double* amax, char* equed,
+                         size_t uplo_len, size_t equed_len);
+HWYBLAS_API void zlaqhb_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, double* ab,
+                         const hwyblas_int* ldab, const double* s,
+                         const double* scond, const double* amax, char* equed,
+                         size_t uplo_len, size_t equed_len);
+HWYBLAS_API void zgbequ_(const hwyblas_int* m, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         const double* ab, const hwyblas_int* ldab, double* r,
+                         double* c, double* rowcnd, double* colcnd,
+                         double* amax, hwyblas_int* info);
+HWYBLAS_API void zpbequ_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const double* ab,
+                         const hwyblas_int* ldab, double* s, double* scond,
+                         double* amax, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void ztbtrs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, const double* ab,
+                         const hwyblas_int* ldab, double* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+HWYBLAS_API void zlagtm_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* alpha,
+                         const double* dl, const double* d, const double* du,
+                         const double* x, const hwyblas_int* ldx,
+                         const double* beta, double* b, const hwyblas_int* ldb,
+                         size_t trans_len);
+
 #ifdef __cplusplus
 } /* extern "C" */
 #endif

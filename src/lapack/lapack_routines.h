@@ -1682,6 +1682,61 @@ blasint Gemqrt(char side, char trans, blasint m, blasint n, blasint k,
                blasint nb, const T* v, blasint ldv, const T* t, blasint ldt,
                T* c, blasint ldc, T* work);
 
+// ---------------------------------------------------------------------------
+// Smaller routines (small_aux.cc)
+
+// xGETF2: the unblocked LU factorization with partial pivoting.
+template <typename T>
+blasint Getf2(blasint m, blasint n, T* a, blasint lda, blasint* ipiv);
+
+// xLAPMR: permutes the rows of x by k.
+template <typename T>
+void Lapmr(bool forwrd, blasint m, blasint n, T* x, blasint ldx, blasint* k);
+
+// ---------------------------------------------------------------------------
+// Band and tridiagonal matrices (band_aux.cc)
+
+template <typename T>
+RealT<T> Langb(char norm, blasint n, blasint kl, blasint ku, const T* ab,
+               blasint ldab, RealT<T>* work);
+template <typename T>
+RealT<T> Lansb(char norm, char uplo, blasint n, blasint k, const T* ab,
+               blasint ldab, RealT<T>* work);
+template <typename T>
+RealT<T> Lanhb(char norm, char uplo, blasint n, blasint k, const T* ab,
+               blasint ldab, RealT<T>* work);
+template <typename T>
+RealT<T> Lantb(char norm, char uplo, char diag, blasint n, blasint k,
+               const T* ab, blasint ldab, RealT<T>* work);
+template <typename T>
+RealT<T> Langt(char norm, blasint n, const T* dl, const T* d, const T* du);
+template <typename T>
+RealT<T> Lanht(char norm, blasint n, const RealT<T>* d, const T* e);
+template <typename T>
+void Laqgb(blasint m, blasint n, blasint kl, blasint ku, T* ab, blasint ldab,
+           const RealT<T>* r, const RealT<T>* c, RealT<T> rowcnd,
+           RealT<T> colcnd, RealT<T> amax, char* equed);
+template <typename T>
+void Laqsb(char uplo, blasint n, blasint kd, T* ab, blasint ldab,
+           const RealT<T>* s, RealT<T> scond, RealT<T> amax, char* equed);
+template <typename T>
+void Laqhb(char uplo, blasint n, blasint kd, T* ab, blasint ldab,
+           const RealT<T>* s, RealT<T> scond, RealT<T> amax, char* equed);
+template <typename T>
+blasint Gbequ(blasint m, blasint n, blasint kl, blasint ku, const T* ab,
+              blasint ldab, RealT<T>* r, RealT<T>* c, RealT<T>* rowcnd_out,
+              RealT<T>* colcnd_out, RealT<T>* amax_out);
+template <typename T>
+blasint Pbequ(char uplo, blasint n, blasint kd, const T* ab, blasint ldab,
+              RealT<T>* s, RealT<T>* scond_out, RealT<T>* amax_out);
+template <typename T>
+blasint Tbtrs(char uplo, char trans, char diag, blasint n, blasint kd,
+              blasint nrhs, const T* ab, blasint ldab, T* b, blasint ldb);
+template <typename T>
+void Lagtm(char trans, blasint n, blasint nrhs, RealT<T> alpha, const T* dl,
+           const T* d, const T* du, const T* x, blasint ldx, RealT<T> beta,
+           T* b, blasint ldb);
+
 }  // namespace lapack
 }  // namespace hwyblas
 

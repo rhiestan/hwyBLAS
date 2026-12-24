@@ -5526,8 +5526,9 @@ HWYBLAS_API lapack_int LAPACKE_zlapmt_work(int matrix_layout,
  * nb x k, ldt >= k) and the v of ?gemqrt m x k or n x k (ldv >= k). The
  * reference LAPACKE (3.12.1) instead copies ldt x nb of t and ldv x k of v
  * in ?gemqrt (it reads past them or computes wrong results unless k = nb,
- * ldt = nb and ldv = m or n), and its work array of m * nb elements is too small for side = 'L' with
- * n > m; here the work array has n * nb (side = 'L') or m * nb elements. */
+ * ldt = nb and ldv = m or n), and its work array of m * nb elements is too
+ * small for side = 'L' with n > m; here the work array has n * nb (side = 'L')
+ * or m * nb elements. */
 HWYBLAS_API lapack_int LAPACKE_sgeqlf(int matrix_layout, lapack_int m,
                                       lapack_int n, float* a, lapack_int lda,
                                       float* tau);
@@ -5716,6 +5717,66 @@ HWYBLAS_API lapack_int LAPACKE_zgemqrt_work(
     lapack_int k, lapack_int nb, const lapack_complex_double* v, lapack_int ldv,
     const lapack_complex_double* t, lapack_int ldt, lapack_complex_double* c,
     lapack_int ldc, lapack_complex_double* work);
+
+/* ?getf2: unblocked LU factorization; ?lapmr: row permutation by k. */
+HWYBLAS_API lapack_int LAPACKE_sgetf2(int matrix_layout, lapack_int m,
+                                      lapack_int n, float* a, lapack_int lda,
+                                      lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_slapmr(int matrix_layout, lapack_logical forwrd,
+                                      lapack_int m, lapack_int n, float* x,
+                                      lapack_int ldx, lapack_int* k);
+HWYBLAS_API lapack_int LAPACKE_sgetf2_work(int matrix_layout, lapack_int m,
+                                           lapack_int n, float* a,
+                                           lapack_int lda, lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_slapmr_work(int matrix_layout,
+                                           lapack_logical forwrd, lapack_int m,
+                                           lapack_int n, float* x,
+                                           lapack_int ldx, lapack_int* k);
+HWYBLAS_API lapack_int LAPACKE_dgetf2(int matrix_layout, lapack_int m,
+                                      lapack_int n, double* a, lapack_int lda,
+                                      lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_dlapmr(int matrix_layout, lapack_logical forwrd,
+                                      lapack_int m, lapack_int n, double* x,
+                                      lapack_int ldx, lapack_int* k);
+HWYBLAS_API lapack_int LAPACKE_dgetf2_work(int matrix_layout, lapack_int m,
+                                           lapack_int n, double* a,
+                                           lapack_int lda, lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_dlapmr_work(int matrix_layout,
+                                           lapack_logical forwrd, lapack_int m,
+                                           lapack_int n, double* x,
+                                           lapack_int ldx, lapack_int* k);
+HWYBLAS_API lapack_int LAPACKE_cgetf2(int matrix_layout, lapack_int m,
+                                      lapack_int n, lapack_complex_float* a,
+                                      lapack_int lda, lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_clapmr(int matrix_layout, lapack_logical forwrd,
+                                      lapack_int m, lapack_int n,
+                                      lapack_complex_float* x, lapack_int ldx,
+                                      lapack_int* k);
+HWYBLAS_API lapack_int LAPACKE_cgetf2_work(int matrix_layout, lapack_int m,
+                                           lapack_int n,
+                                           lapack_complex_float* a,
+                                           lapack_int lda, lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_clapmr_work(int matrix_layout,
+                                           lapack_logical forwrd, lapack_int m,
+                                           lapack_int n,
+                                           lapack_complex_float* x,
+                                           lapack_int ldx, lapack_int* k);
+HWYBLAS_API lapack_int LAPACKE_zgetf2(int matrix_layout, lapack_int m,
+                                      lapack_int n, lapack_complex_double* a,
+                                      lapack_int lda, lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_zlapmr(int matrix_layout, lapack_logical forwrd,
+                                      lapack_int m, lapack_int n,
+                                      lapack_complex_double* x, lapack_int ldx,
+                                      lapack_int* k);
+HWYBLAS_API lapack_int LAPACKE_zgetf2_work(int matrix_layout, lapack_int m,
+                                           lapack_int n,
+                                           lapack_complex_double* a,
+                                           lapack_int lda, lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_zlapmr_work(int matrix_layout,
+                                           lapack_logical forwrd, lapack_int m,
+                                           lapack_int n,
+                                           lapack_complex_double* x,
+                                           lapack_int ldx, lapack_int* k);
 
 #ifdef __cplusplus
 } /* extern "C" */
