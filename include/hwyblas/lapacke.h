@@ -5778,6 +5778,1648 @@ HWYBLAS_API lapack_int LAPACKE_zlapmr_work(int matrix_layout,
                                            lapack_complex_double* x,
                                            lapack_int ldx, lapack_int* k);
 
+/* Band and tridiagonal matrices (lapacke_band_drivers.cc). */
+HWYBLAS_API lapack_int LAPACKE_sgbequ_work(int matrix_layout, lapack_int m,
+                                           lapack_int n, lapack_int kl,
+                                           lapack_int ku, const float* ab,
+                                           lapack_int ldab, float* r, float* c,
+                                           float* rowcnd, float* colcnd,
+                                           float* amax);
+HWYBLAS_API lapack_int LAPACKE_sgbequ(int matrix_layout, lapack_int m,
+                                      lapack_int n, lapack_int kl,
+                                      lapack_int ku, const float* ab,
+                                      lapack_int ldab, float* r, float* c,
+                                      float* rowcnd, float* colcnd,
+                                      float* amax);
+HWYBLAS_API lapack_int LAPACKE_spbequ_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int kd,
+                                           const float* ab, lapack_int ldab,
+                                           float* s, float* scond, float* amax);
+HWYBLAS_API lapack_int LAPACKE_spbequ(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int kd,
+                                      const float* ab, lapack_int ldab,
+                                      float* s, float* scond, float* amax);
+HWYBLAS_API lapack_int LAPACKE_stbtrs_work(int matrix_layout, char uplo,
+                                           char trans, char diag, lapack_int n,
+                                           lapack_int kd, lapack_int nrhs,
+                                           const float* ab, lapack_int ldab,
+                                           float* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_stbtrs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int kd,
+                                      lapack_int nrhs, const float* ab,
+                                      lapack_int ldab, float* b,
+                                      lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_sgbbrd_work(
+    int matrix_layout, char vect, lapack_int m, lapack_int n, lapack_int ncc,
+    lapack_int kl, lapack_int ku, float* ab, lapack_int ldab, float* d,
+    float* e, float* q, lapack_int ldq, float* pt, lapack_int ldpt, float* c,
+    lapack_int ldc, float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int
+LAPACKE_sgbbrd(int matrix_layout, char vect, lapack_int m, lapack_int n,
+               lapack_int ncc, lapack_int kl, lapack_int ku, float* ab,
+               lapack_int ldab, float* d, float* e, float* q, lapack_int ldq,
+               float* pt, lapack_int ldpt, float* c, lapack_int ldc);
+HWYBLAS_API lapack_int LAPACKE_sgbrfs_work(
+    int matrix_layout, char trans, lapack_int n, lapack_int kl, lapack_int ku,
+    lapack_int nrhs, const float* ab, lapack_int ldab, const float* afb,
+    lapack_int ldafb, const lapack_int* ipiv, const float* b, lapack_int ldb,
+    float* x, lapack_int ldx, float* ferr, float* berr, float* work,
+    lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_sgbrfs(
+    int matrix_layout, char trans, lapack_int n, lapack_int kl, lapack_int ku,
+    lapack_int nrhs, const float* ab, lapack_int ldab, const float* afb,
+    lapack_int ldafb, const lapack_int* ipiv, const float* b, lapack_int ldb,
+    float* x, lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_sgbsvx_work(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int kl,
+    lapack_int ku, lapack_int nrhs, float* ab, lapack_int ldab, float* afb,
+    lapack_int ldafb, lapack_int* ipiv, char* equed, float* r, float* c,
+    float* b, lapack_int ldb, float* x, lapack_int ldx, float* rcond,
+    float* ferr, float* berr, float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_sgbsvx(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int kl,
+    lapack_int ku, lapack_int nrhs, float* ab, lapack_int ldab, float* afb,
+    lapack_int ldafb, lapack_int* ipiv, char* equed, float* r, float* c,
+    float* b, lapack_int ldb, float* x, lapack_int ldx, float* rcond,
+    float* ferr, float* berr, float* rpivot);
+HWYBLAS_API lapack_int LAPACKE_sgtcon_work(char norm, lapack_int n,
+                                           const float* dl, const float* d,
+                                           const float* du, const float* du2,
+                                           const lapack_int* ipiv, float anorm,
+                                           float* rcond, float* work,
+                                           lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_sgtcon(char norm, lapack_int n, const float* dl,
+                                      const float* d, const float* du,
+                                      const float* du2, const lapack_int* ipiv,
+                                      float anorm, float* rcond);
+HWYBLAS_API lapack_int LAPACKE_sgtrfs_work(
+    int matrix_layout, char trans, lapack_int n, lapack_int nrhs,
+    const float* dl, const float* d, const float* du, const float* dlf,
+    const float* df, const float* duf, const float* du2, const lapack_int* ipiv,
+    const float* b, lapack_int ldb, float* x, lapack_int ldx, float* ferr,
+    float* berr, float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_sgtrfs(int matrix_layout, char trans,
+                                      lapack_int n, lapack_int nrhs,
+                                      const float* dl, const float* d,
+                                      const float* du, const float* dlf,
+                                      const float* df, const float* duf,
+                                      const float* du2, const lapack_int* ipiv,
+                                      const float* b, lapack_int ldb, float* x,
+                                      lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_sgtsvx_work(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int nrhs,
+    const float* dl, const float* d, const float* du, float* dlf, float* df,
+    float* duf, float* du2, lapack_int* ipiv, const float* b, lapack_int ldb,
+    float* x, lapack_int ldx, float* rcond, float* ferr, float* berr,
+    float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_sgtsvx(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int nrhs,
+    const float* dl, const float* d, const float* du, float* dlf, float* df,
+    float* duf, float* du2, lapack_int* ipiv, const float* b, lapack_int ldb,
+    float* x, lapack_int ldx, float* rcond, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_sptcon_work(lapack_int n, const float* d,
+                                           const float* e, float anorm,
+                                           float* rcond, float* work);
+HWYBLAS_API lapack_int LAPACKE_sptcon(lapack_int n, const float* d,
+                                      const float* e, float anorm,
+                                      float* rcond);
+HWYBLAS_API lapack_int LAPACKE_sptrfs_work(int matrix_layout, lapack_int n,
+                                           lapack_int nrhs, const float* d,
+                                           const float* e, const float* df,
+                                           const float* ef, const float* b,
+                                           lapack_int ldb, float* x,
+                                           lapack_int ldx, float* ferr,
+                                           float* berr, float* work);
+HWYBLAS_API lapack_int LAPACKE_sptrfs(int matrix_layout, lapack_int n,
+                                      lapack_int nrhs, const float* d,
+                                      const float* e, const float* df,
+                                      const float* ef, const float* b,
+                                      lapack_int ldb, float* x, lapack_int ldx,
+                                      float* ferr, float* berr);
+HWYBLAS_API lapack_int
+LAPACKE_sptsvx_work(int matrix_layout, char fact, lapack_int n, lapack_int nrhs,
+                    const float* d, const float* e, float* df, float* ef,
+                    const float* b, lapack_int ldb, float* x, lapack_int ldx,
+                    float* rcond, float* ferr, float* berr, float* work);
+HWYBLAS_API lapack_int LAPACKE_sptsvx(int matrix_layout, char fact,
+                                      lapack_int n, lapack_int nrhs,
+                                      const float* d, const float* e, float* df,
+                                      float* ef, const float* b, lapack_int ldb,
+                                      float* x, lapack_int ldx, float* rcond,
+                                      float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_spbcon_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int kd,
+                                           const float* ab, lapack_int ldab,
+                                           float anorm, float* rcond,
+                                           float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_spbcon(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int kd,
+                                      const float* ab, lapack_int ldab,
+                                      float anorm, float* rcond);
+HWYBLAS_API lapack_int LAPACKE_spbrfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int kd, lapack_int nrhs,
+    const float* ab, lapack_int ldab, const float* afb, lapack_int ldafb,
+    const float* b, lapack_int ldb, float* x, lapack_int ldx, float* ferr,
+    float* berr, float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_spbrfs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int kd,
+                                      lapack_int nrhs, const float* ab,
+                                      lapack_int ldab, const float* afb,
+                                      lapack_int ldafb, const float* b,
+                                      lapack_int ldb, float* x, lapack_int ldx,
+                                      float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_spbsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int kd,
+    lapack_int nrhs, float* ab, lapack_int ldab, float* afb, lapack_int ldafb,
+    char* equed, float* s, float* b, lapack_int ldb, float* x, lapack_int ldx,
+    float* rcond, float* ferr, float* berr, float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_spbsvx(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int kd,
+    lapack_int nrhs, float* ab, lapack_int ldab, float* afb, lapack_int ldafb,
+    char* equed, float* s, float* b, lapack_int ldb, float* x, lapack_int ldx,
+    float* rcond, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_stbcon_work(int matrix_layout, char norm,
+                                           char uplo, char diag, lapack_int n,
+                                           lapack_int kd, const float* ab,
+                                           lapack_int ldab, float* rcond,
+                                           float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_stbcon(int matrix_layout, char norm, char uplo,
+                                      char diag, lapack_int n, lapack_int kd,
+                                      const float* ab, lapack_int ldab,
+                                      float* rcond);
+HWYBLAS_API lapack_int LAPACKE_stbrfs_work(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int kd, lapack_int nrhs, const float* ab, lapack_int ldab,
+    const float* b, lapack_int ldb, const float* x, lapack_int ldx, float* ferr,
+    float* berr, float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_stbrfs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int kd,
+                                      lapack_int nrhs, const float* ab,
+                                      lapack_int ldab, const float* b,
+                                      lapack_int ldb, const float* x,
+                                      lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API float LAPACKE_slangb_work(int matrix_layout, char norm,
+                                      lapack_int n, lapack_int kl,
+                                      lapack_int ku, const float* ab,
+                                      lapack_int ldab, float* work);
+HWYBLAS_API float LAPACKE_slangb(int matrix_layout, char norm, lapack_int n,
+                                 lapack_int kl, lapack_int ku, const float* ab,
+                                 lapack_int ldab);
+HWYBLAS_API lapack_int LAPACKE_dgbequ_work(int matrix_layout, lapack_int m,
+                                           lapack_int n, lapack_int kl,
+                                           lapack_int ku, const double* ab,
+                                           lapack_int ldab, double* r,
+                                           double* c, double* rowcnd,
+                                           double* colcnd, double* amax);
+HWYBLAS_API lapack_int LAPACKE_dgbequ(int matrix_layout, lapack_int m,
+                                      lapack_int n, lapack_int kl,
+                                      lapack_int ku, const double* ab,
+                                      lapack_int ldab, double* r, double* c,
+                                      double* rowcnd, double* colcnd,
+                                      double* amax);
+HWYBLAS_API lapack_int LAPACKE_dpbequ_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int kd,
+                                           const double* ab, lapack_int ldab,
+                                           double* s, double* scond,
+                                           double* amax);
+HWYBLAS_API lapack_int LAPACKE_dpbequ(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int kd,
+                                      const double* ab, lapack_int ldab,
+                                      double* s, double* scond, double* amax);
+HWYBLAS_API lapack_int LAPACKE_dtbtrs_work(int matrix_layout, char uplo,
+                                           char trans, char diag, lapack_int n,
+                                           lapack_int kd, lapack_int nrhs,
+                                           const double* ab, lapack_int ldab,
+                                           double* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dtbtrs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int kd,
+                                      lapack_int nrhs, const double* ab,
+                                      lapack_int ldab, double* b,
+                                      lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dgbbrd_work(
+    int matrix_layout, char vect, lapack_int m, lapack_int n, lapack_int ncc,
+    lapack_int kl, lapack_int ku, double* ab, lapack_int ldab, double* d,
+    double* e, double* q, lapack_int ldq, double* pt, lapack_int ldpt,
+    double* c, lapack_int ldc, double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int
+LAPACKE_dgbbrd(int matrix_layout, char vect, lapack_int m, lapack_int n,
+               lapack_int ncc, lapack_int kl, lapack_int ku, double* ab,
+               lapack_int ldab, double* d, double* e, double* q, lapack_int ldq,
+               double* pt, lapack_int ldpt, double* c, lapack_int ldc);
+HWYBLAS_API lapack_int LAPACKE_dgbrfs_work(
+    int matrix_layout, char trans, lapack_int n, lapack_int kl, lapack_int ku,
+    lapack_int nrhs, const double* ab, lapack_int ldab, const double* afb,
+    lapack_int ldafb, const lapack_int* ipiv, const double* b, lapack_int ldb,
+    double* x, lapack_int ldx, double* ferr, double* berr, double* work,
+    lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dgbrfs(
+    int matrix_layout, char trans, lapack_int n, lapack_int kl, lapack_int ku,
+    lapack_int nrhs, const double* ab, lapack_int ldab, const double* afb,
+    lapack_int ldafb, const lapack_int* ipiv, const double* b, lapack_int ldb,
+    double* x, lapack_int ldx, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_dgbsvx_work(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int kl,
+    lapack_int ku, lapack_int nrhs, double* ab, lapack_int ldab, double* afb,
+    lapack_int ldafb, lapack_int* ipiv, char* equed, double* r, double* c,
+    double* b, lapack_int ldb, double* x, lapack_int ldx, double* rcond,
+    double* ferr, double* berr, double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dgbsvx(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int kl,
+    lapack_int ku, lapack_int nrhs, double* ab, lapack_int ldab, double* afb,
+    lapack_int ldafb, lapack_int* ipiv, char* equed, double* r, double* c,
+    double* b, lapack_int ldb, double* x, lapack_int ldx, double* rcond,
+    double* ferr, double* berr, double* rpivot);
+HWYBLAS_API lapack_int LAPACKE_dgtcon_work(char norm, lapack_int n,
+                                           const double* dl, const double* d,
+                                           const double* du, const double* du2,
+                                           const lapack_int* ipiv, double anorm,
+                                           double* rcond, double* work,
+                                           lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dgtcon(char norm, lapack_int n, const double* dl,
+                                      const double* d, const double* du,
+                                      const double* du2, const lapack_int* ipiv,
+                                      double anorm, double* rcond);
+HWYBLAS_API lapack_int LAPACKE_dgtrfs_work(
+    int matrix_layout, char trans, lapack_int n, lapack_int nrhs,
+    const double* dl, const double* d, const double* du, const double* dlf,
+    const double* df, const double* duf, const double* du2,
+    const lapack_int* ipiv, const double* b, lapack_int ldb, double* x,
+    lapack_int ldx, double* ferr, double* berr, double* work,
+    lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dgtrfs(
+    int matrix_layout, char trans, lapack_int n, lapack_int nrhs,
+    const double* dl, const double* d, const double* du, const double* dlf,
+    const double* df, const double* duf, const double* du2,
+    const lapack_int* ipiv, const double* b, lapack_int ldb, double* x,
+    lapack_int ldx, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_dgtsvx_work(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int nrhs,
+    const double* dl, const double* d, const double* du, double* dlf,
+    double* df, double* duf, double* du2, lapack_int* ipiv, const double* b,
+    lapack_int ldb, double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr, double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dgtsvx(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int nrhs,
+    const double* dl, const double* d, const double* du, double* dlf,
+    double* df, double* duf, double* du2, lapack_int* ipiv, const double* b,
+    lapack_int ldb, double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr);
+HWYBLAS_API lapack_int LAPACKE_dptcon_work(lapack_int n, const double* d,
+                                           const double* e, double anorm,
+                                           double* rcond, double* work);
+HWYBLAS_API lapack_int LAPACKE_dptcon(lapack_int n, const double* d,
+                                      const double* e, double anorm,
+                                      double* rcond);
+HWYBLAS_API lapack_int LAPACKE_dptrfs_work(int matrix_layout, lapack_int n,
+                                           lapack_int nrhs, const double* d,
+                                           const double* e, const double* df,
+                                           const double* ef, const double* b,
+                                           lapack_int ldb, double* x,
+                                           lapack_int ldx, double* ferr,
+                                           double* berr, double* work);
+HWYBLAS_API lapack_int LAPACKE_dptrfs(int matrix_layout, lapack_int n,
+                                      lapack_int nrhs, const double* d,
+                                      const double* e, const double* df,
+                                      const double* ef, const double* b,
+                                      lapack_int ldb, double* x, lapack_int ldx,
+                                      double* ferr, double* berr);
+HWYBLAS_API lapack_int
+LAPACKE_dptsvx_work(int matrix_layout, char fact, lapack_int n, lapack_int nrhs,
+                    const double* d, const double* e, double* df, double* ef,
+                    const double* b, lapack_int ldb, double* x, lapack_int ldx,
+                    double* rcond, double* ferr, double* berr, double* work);
+HWYBLAS_API lapack_int LAPACKE_dptsvx(int matrix_layout, char fact,
+                                      lapack_int n, lapack_int nrhs,
+                                      const double* d, const double* e,
+                                      double* df, double* ef, const double* b,
+                                      lapack_int ldb, double* x, lapack_int ldx,
+                                      double* rcond, double* ferr,
+                                      double* berr);
+HWYBLAS_API lapack_int LAPACKE_dpbcon_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int kd,
+                                           const double* ab, lapack_int ldab,
+                                           double anorm, double* rcond,
+                                           double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dpbcon(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int kd,
+                                      const double* ab, lapack_int ldab,
+                                      double anorm, double* rcond);
+HWYBLAS_API lapack_int LAPACKE_dpbrfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int kd, lapack_int nrhs,
+    const double* ab, lapack_int ldab, const double* afb, lapack_int ldafb,
+    const double* b, lapack_int ldb, double* x, lapack_int ldx, double* ferr,
+    double* berr, double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dpbrfs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int kd,
+                                      lapack_int nrhs, const double* ab,
+                                      lapack_int ldab, const double* afb,
+                                      lapack_int ldafb, const double* b,
+                                      lapack_int ldb, double* x, lapack_int ldx,
+                                      double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_dpbsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int kd,
+    lapack_int nrhs, double* ab, lapack_int ldab, double* afb, lapack_int ldafb,
+    char* equed, double* s, double* b, lapack_int ldb, double* x,
+    lapack_int ldx, double* rcond, double* ferr, double* berr, double* work,
+    lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dpbsvx(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int kd,
+    lapack_int nrhs, double* ab, lapack_int ldab, double* afb, lapack_int ldafb,
+    char* equed, double* s, double* b, lapack_int ldb, double* x,
+    lapack_int ldx, double* rcond, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_dtbcon_work(int matrix_layout, char norm,
+                                           char uplo, char diag, lapack_int n,
+                                           lapack_int kd, const double* ab,
+                                           lapack_int ldab, double* rcond,
+                                           double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dtbcon(int matrix_layout, char norm, char uplo,
+                                      char diag, lapack_int n, lapack_int kd,
+                                      const double* ab, lapack_int ldab,
+                                      double* rcond);
+HWYBLAS_API lapack_int LAPACKE_dtbrfs_work(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int kd, lapack_int nrhs, const double* ab, lapack_int ldab,
+    const double* b, lapack_int ldb, const double* x, lapack_int ldx,
+    double* ferr, double* berr, double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dtbrfs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int kd,
+                                      lapack_int nrhs, const double* ab,
+                                      lapack_int ldab, const double* b,
+                                      lapack_int ldb, const double* x,
+                                      lapack_int ldx, double* ferr,
+                                      double* berr);
+HWYBLAS_API double LAPACKE_dlangb_work(int matrix_layout, char norm,
+                                       lapack_int n, lapack_int kl,
+                                       lapack_int ku, const double* ab,
+                                       lapack_int ldab, double* work);
+HWYBLAS_API double LAPACKE_dlangb(int matrix_layout, char norm, lapack_int n,
+                                  lapack_int kl, lapack_int ku,
+                                  const double* ab, lapack_int ldab);
+HWYBLAS_API lapack_int LAPACKE_cgbequ_work(
+    int matrix_layout, lapack_int m, lapack_int n, lapack_int kl, lapack_int ku,
+    const lapack_complex_float* ab, lapack_int ldab, float* r, float* c,
+    float* rowcnd, float* colcnd, float* amax);
+HWYBLAS_API lapack_int
+LAPACKE_cgbequ(int matrix_layout, lapack_int m, lapack_int n, lapack_int kl,
+               lapack_int ku, const lapack_complex_float* ab, lapack_int ldab,
+               float* r, float* c, float* rowcnd, float* colcnd, float* amax);
+HWYBLAS_API lapack_int LAPACKE_cpbequ_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int kd,
+                                           const lapack_complex_float* ab,
+                                           lapack_int ldab, float* s,
+                                           float* scond, float* amax);
+HWYBLAS_API lapack_int LAPACKE_cpbequ(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int kd,
+                                      const lapack_complex_float* ab,
+                                      lapack_int ldab, float* s, float* scond,
+                                      float* amax);
+HWYBLAS_API lapack_int LAPACKE_ctbtrs_work(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int kd, lapack_int nrhs, const lapack_complex_float* ab,
+    lapack_int ldab, lapack_complex_float* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_ctbtrs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int kd,
+                                      lapack_int nrhs,
+                                      const lapack_complex_float* ab,
+                                      lapack_int ldab, lapack_complex_float* b,
+                                      lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_cgbbrd_work(
+    int matrix_layout, char vect, lapack_int m, lapack_int n, lapack_int ncc,
+    lapack_int kl, lapack_int ku, lapack_complex_float* ab, lapack_int ldab,
+    float* d, float* e, lapack_complex_float* q, lapack_int ldq,
+    lapack_complex_float* pt, lapack_int ldpt, lapack_complex_float* c,
+    lapack_int ldc, lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cgbbrd(int matrix_layout, char vect,
+                                      lapack_int m, lapack_int n,
+                                      lapack_int ncc, lapack_int kl,
+                                      lapack_int ku, lapack_complex_float* ab,
+                                      lapack_int ldab, float* d, float* e,
+                                      lapack_complex_float* q, lapack_int ldq,
+                                      lapack_complex_float* pt, lapack_int ldpt,
+                                      lapack_complex_float* c, lapack_int ldc);
+HWYBLAS_API lapack_int LAPACKE_cgbrfs_work(
+    int matrix_layout, char trans, lapack_int n, lapack_int kl, lapack_int ku,
+    lapack_int nrhs, const lapack_complex_float* ab, lapack_int ldab,
+    const lapack_complex_float* afb, lapack_int ldafb, const lapack_int* ipiv,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* ferr, float* berr, lapack_complex_float* work,
+    float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cgbrfs(
+    int matrix_layout, char trans, lapack_int n, lapack_int kl, lapack_int ku,
+    lapack_int nrhs, const lapack_complex_float* ab, lapack_int ldab,
+    const lapack_complex_float* afb, lapack_int ldafb, const lapack_int* ipiv,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_cgbsvx_work(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int kl,
+    lapack_int ku, lapack_int nrhs, lapack_complex_float* ab, lapack_int ldab,
+    lapack_complex_float* afb, lapack_int ldafb, lapack_int* ipiv, char* equed,
+    float* r, float* c, lapack_complex_float* b, lapack_int ldb,
+    lapack_complex_float* x, lapack_int ldx, float* rcond, float* ferr,
+    float* berr, lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cgbsvx(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int kl,
+    lapack_int ku, lapack_int nrhs, lapack_complex_float* ab, lapack_int ldab,
+    lapack_complex_float* afb, lapack_int ldafb, lapack_int* ipiv, char* equed,
+    float* r, float* c, lapack_complex_float* b, lapack_int ldb,
+    lapack_complex_float* x, lapack_int ldx, float* rcond, float* ferr,
+    float* berr, float* rpivot);
+HWYBLAS_API lapack_int LAPACKE_cgtcon_work(
+    char norm, lapack_int n, const lapack_complex_float* dl,
+    const lapack_complex_float* d, const lapack_complex_float* du,
+    const lapack_complex_float* du2, const lapack_int* ipiv, float anorm,
+    float* rcond, lapack_complex_float* work);
+HWYBLAS_API lapack_int LAPACKE_cgtcon(char norm, lapack_int n,
+                                      const lapack_complex_float* dl,
+                                      const lapack_complex_float* d,
+                                      const lapack_complex_float* du,
+                                      const lapack_complex_float* du2,
+                                      const lapack_int* ipiv, float anorm,
+                                      float* rcond);
+HWYBLAS_API lapack_int LAPACKE_cgtrfs_work(
+    int matrix_layout, char trans, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* dl, const lapack_complex_float* d,
+    const lapack_complex_float* du, const lapack_complex_float* dlf,
+    const lapack_complex_float* df, const lapack_complex_float* duf,
+    const lapack_complex_float* du2, const lapack_int* ipiv,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* ferr, float* berr, lapack_complex_float* work,
+    float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cgtrfs(
+    int matrix_layout, char trans, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* dl, const lapack_complex_float* d,
+    const lapack_complex_float* du, const lapack_complex_float* dlf,
+    const lapack_complex_float* df, const lapack_complex_float* duf,
+    const lapack_complex_float* du2, const lapack_int* ipiv,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_cgtsvx_work(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* dl, const lapack_complex_float* d,
+    const lapack_complex_float* du, lapack_complex_float* dlf,
+    lapack_complex_float* df, lapack_complex_float* duf,
+    lapack_complex_float* du2, lapack_int* ipiv, const lapack_complex_float* b,
+    lapack_int ldb, lapack_complex_float* x, lapack_int ldx, float* rcond,
+    float* ferr, float* berr, lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cgtsvx(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* dl, const lapack_complex_float* d,
+    const lapack_complex_float* du, lapack_complex_float* dlf,
+    lapack_complex_float* df, lapack_complex_float* duf,
+    lapack_complex_float* du2, lapack_int* ipiv, const lapack_complex_float* b,
+    lapack_int ldb, lapack_complex_float* x, lapack_int ldx, float* rcond,
+    float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_cptcon_work(lapack_int n, const float* d,
+                                           const lapack_complex_float* e,
+                                           float anorm, float* rcond,
+                                           float* work);
+HWYBLAS_API lapack_int LAPACKE_cptcon(lapack_int n, const float* d,
+                                      const lapack_complex_float* e,
+                                      float anorm, float* rcond);
+HWYBLAS_API lapack_int LAPACKE_cptrfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs, const float* d,
+    const lapack_complex_float* e, const float* df,
+    const lapack_complex_float* ef, const lapack_complex_float* b,
+    lapack_int ldb, lapack_complex_float* x, lapack_int ldx, float* ferr,
+    float* berr, lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int
+LAPACKE_cptrfs(int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+               const float* d, const lapack_complex_float* e, const float* df,
+               const lapack_complex_float* ef, const lapack_complex_float* b,
+               lapack_int ldb, lapack_complex_float* x, lapack_int ldx,
+               float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_cptsvx_work(
+    int matrix_layout, char fact, lapack_int n, lapack_int nrhs, const float* d,
+    const lapack_complex_float* e, float* df, lapack_complex_float* ef,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* rcond, float* ferr, float* berr,
+    lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cptsvx(
+    int matrix_layout, char fact, lapack_int n, lapack_int nrhs, const float* d,
+    const lapack_complex_float* e, float* df, lapack_complex_float* ef,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* rcond, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_cpbcon_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int kd,
+    const lapack_complex_float* ab, lapack_int ldab, float anorm, float* rcond,
+    lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cpbcon(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int kd,
+                                      const lapack_complex_float* ab,
+                                      lapack_int ldab, float anorm,
+                                      float* rcond);
+HWYBLAS_API lapack_int LAPACKE_cpbrfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int kd, lapack_int nrhs,
+    const lapack_complex_float* ab, lapack_int ldab,
+    const lapack_complex_float* afb, lapack_int ldafb,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* ferr, float* berr, lapack_complex_float* work,
+    float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cpbrfs(
+    int matrix_layout, char uplo, lapack_int n, lapack_int kd, lapack_int nrhs,
+    const lapack_complex_float* ab, lapack_int ldab,
+    const lapack_complex_float* afb, lapack_int ldafb,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_cpbsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int kd,
+    lapack_int nrhs, lapack_complex_float* ab, lapack_int ldab,
+    lapack_complex_float* afb, lapack_int ldafb, char* equed, float* s,
+    lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* rcond, float* ferr, float* berr,
+    lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cpbsvx(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int kd,
+    lapack_int nrhs, lapack_complex_float* ab, lapack_int ldab,
+    lapack_complex_float* afb, lapack_int ldafb, char* equed, float* s,
+    lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* rcond, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_ctbcon_work(
+    int matrix_layout, char norm, char uplo, char diag, lapack_int n,
+    lapack_int kd, const lapack_complex_float* ab, lapack_int ldab,
+    float* rcond, lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_ctbcon(int matrix_layout, char norm, char uplo,
+                                      char diag, lapack_int n, lapack_int kd,
+                                      const lapack_complex_float* ab,
+                                      lapack_int ldab, float* rcond);
+HWYBLAS_API lapack_int LAPACKE_ctbrfs_work(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int kd, lapack_int nrhs, const lapack_complex_float* ab,
+    lapack_int ldab, const lapack_complex_float* b, lapack_int ldb,
+    const lapack_complex_float* x, lapack_int ldx, float* ferr, float* berr,
+    lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_ctbrfs(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int kd, lapack_int nrhs, const lapack_complex_float* ab,
+    lapack_int ldab, const lapack_complex_float* b, lapack_int ldb,
+    const lapack_complex_float* x, lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API float LAPACKE_clangb_work(int matrix_layout, char norm,
+                                      lapack_int n, lapack_int kl,
+                                      lapack_int ku,
+                                      const lapack_complex_float* ab,
+                                      lapack_int ldab, float* work);
+HWYBLAS_API float LAPACKE_clangb(int matrix_layout, char norm, lapack_int n,
+                                 lapack_int kl, lapack_int ku,
+                                 const lapack_complex_float* ab,
+                                 lapack_int ldab);
+HWYBLAS_API lapack_int LAPACKE_zgbequ_work(
+    int matrix_layout, lapack_int m, lapack_int n, lapack_int kl, lapack_int ku,
+    const lapack_complex_double* ab, lapack_int ldab, double* r, double* c,
+    double* rowcnd, double* colcnd, double* amax);
+HWYBLAS_API lapack_int LAPACKE_zgbequ(
+    int matrix_layout, lapack_int m, lapack_int n, lapack_int kl, lapack_int ku,
+    const lapack_complex_double* ab, lapack_int ldab, double* r, double* c,
+    double* rowcnd, double* colcnd, double* amax);
+HWYBLAS_API lapack_int LAPACKE_zpbequ_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int kd,
+                                           const lapack_complex_double* ab,
+                                           lapack_int ldab, double* s,
+                                           double* scond, double* amax);
+HWYBLAS_API lapack_int LAPACKE_zpbequ(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int kd,
+                                      const lapack_complex_double* ab,
+                                      lapack_int ldab, double* s, double* scond,
+                                      double* amax);
+HWYBLAS_API lapack_int LAPACKE_ztbtrs_work(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int kd, lapack_int nrhs, const lapack_complex_double* ab,
+    lapack_int ldab, lapack_complex_double* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_ztbtrs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int kd,
+                                      lapack_int nrhs,
+                                      const lapack_complex_double* ab,
+                                      lapack_int ldab, lapack_complex_double* b,
+                                      lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zgbbrd_work(
+    int matrix_layout, char vect, lapack_int m, lapack_int n, lapack_int ncc,
+    lapack_int kl, lapack_int ku, lapack_complex_double* ab, lapack_int ldab,
+    double* d, double* e, lapack_complex_double* q, lapack_int ldq,
+    lapack_complex_double* pt, lapack_int ldpt, lapack_complex_double* c,
+    lapack_int ldc, lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zgbbrd(
+    int matrix_layout, char vect, lapack_int m, lapack_int n, lapack_int ncc,
+    lapack_int kl, lapack_int ku, lapack_complex_double* ab, lapack_int ldab,
+    double* d, double* e, lapack_complex_double* q, lapack_int ldq,
+    lapack_complex_double* pt, lapack_int ldpt, lapack_complex_double* c,
+    lapack_int ldc);
+HWYBLAS_API lapack_int LAPACKE_zgbrfs_work(
+    int matrix_layout, char trans, lapack_int n, lapack_int kl, lapack_int ku,
+    lapack_int nrhs, const lapack_complex_double* ab, lapack_int ldab,
+    const lapack_complex_double* afb, lapack_int ldafb, const lapack_int* ipiv,
+    const lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* ferr, double* berr, lapack_complex_double* work,
+    double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zgbrfs(
+    int matrix_layout, char trans, lapack_int n, lapack_int kl, lapack_int ku,
+    lapack_int nrhs, const lapack_complex_double* ab, lapack_int ldab,
+    const lapack_complex_double* afb, lapack_int ldafb, const lapack_int* ipiv,
+    const lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_zgbsvx_work(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int kl,
+    lapack_int ku, lapack_int nrhs, lapack_complex_double* ab, lapack_int ldab,
+    lapack_complex_double* afb, lapack_int ldafb, lapack_int* ipiv, char* equed,
+    double* r, double* c, lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr, lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zgbsvx(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int kl,
+    lapack_int ku, lapack_int nrhs, lapack_complex_double* ab, lapack_int ldab,
+    lapack_complex_double* afb, lapack_int ldafb, lapack_int* ipiv, char* equed,
+    double* r, double* c, lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr, double* rpivot);
+HWYBLAS_API lapack_int LAPACKE_zgtcon_work(
+    char norm, lapack_int n, const lapack_complex_double* dl,
+    const lapack_complex_double* d, const lapack_complex_double* du,
+    const lapack_complex_double* du2, const lapack_int* ipiv, double anorm,
+    double* rcond, lapack_complex_double* work);
+HWYBLAS_API lapack_int LAPACKE_zgtcon(char norm, lapack_int n,
+                                      const lapack_complex_double* dl,
+                                      const lapack_complex_double* d,
+                                      const lapack_complex_double* du,
+                                      const lapack_complex_double* du2,
+                                      const lapack_int* ipiv, double anorm,
+                                      double* rcond);
+HWYBLAS_API lapack_int LAPACKE_zgtrfs_work(
+    int matrix_layout, char trans, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* dl, const lapack_complex_double* d,
+    const lapack_complex_double* du, const lapack_complex_double* dlf,
+    const lapack_complex_double* df, const lapack_complex_double* duf,
+    const lapack_complex_double* du2, const lapack_int* ipiv,
+    const lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* ferr, double* berr, lapack_complex_double* work,
+    double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zgtrfs(
+    int matrix_layout, char trans, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* dl, const lapack_complex_double* d,
+    const lapack_complex_double* du, const lapack_complex_double* dlf,
+    const lapack_complex_double* df, const lapack_complex_double* duf,
+    const lapack_complex_double* du2, const lapack_int* ipiv,
+    const lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_zgtsvx_work(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* dl, const lapack_complex_double* d,
+    const lapack_complex_double* du, lapack_complex_double* dlf,
+    lapack_complex_double* df, lapack_complex_double* duf,
+    lapack_complex_double* du2, lapack_int* ipiv,
+    const lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* rcond, double* ferr, double* berr,
+    lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zgtsvx(
+    int matrix_layout, char fact, char trans, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* dl, const lapack_complex_double* d,
+    const lapack_complex_double* du, lapack_complex_double* dlf,
+    lapack_complex_double* df, lapack_complex_double* duf,
+    lapack_complex_double* du2, lapack_int* ipiv,
+    const lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* rcond, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_zptcon_work(lapack_int n, const double* d,
+                                           const lapack_complex_double* e,
+                                           double anorm, double* rcond,
+                                           double* work);
+HWYBLAS_API lapack_int LAPACKE_zptcon(lapack_int n, const double* d,
+                                      const lapack_complex_double* e,
+                                      double anorm, double* rcond);
+HWYBLAS_API lapack_int LAPACKE_zptrfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const double* d, const lapack_complex_double* e, const double* df,
+    const lapack_complex_double* ef, const lapack_complex_double* b,
+    lapack_int ldb, lapack_complex_double* x, lapack_int ldx, double* ferr,
+    double* berr, lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zptrfs(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const double* d, const lapack_complex_double* e, const double* df,
+    const lapack_complex_double* ef, const lapack_complex_double* b,
+    lapack_int ldb, lapack_complex_double* x, lapack_int ldx, double* ferr,
+    double* berr);
+HWYBLAS_API lapack_int LAPACKE_zptsvx_work(
+    int matrix_layout, char fact, lapack_int n, lapack_int nrhs,
+    const double* d, const lapack_complex_double* e, double* df,
+    lapack_complex_double* ef, const lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr, lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int
+LAPACKE_zptsvx(int matrix_layout, char fact, lapack_int n, lapack_int nrhs,
+               const double* d, const lapack_complex_double* e, double* df,
+               lapack_complex_double* ef, const lapack_complex_double* b,
+               lapack_int ldb, lapack_complex_double* x, lapack_int ldx,
+               double* rcond, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_zpbcon_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int kd,
+    const lapack_complex_double* ab, lapack_int ldab, double anorm,
+    double* rcond, lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zpbcon(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int kd,
+                                      const lapack_complex_double* ab,
+                                      lapack_int ldab, double anorm,
+                                      double* rcond);
+HWYBLAS_API lapack_int LAPACKE_zpbrfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int kd, lapack_int nrhs,
+    const lapack_complex_double* ab, lapack_int ldab,
+    const lapack_complex_double* afb, lapack_int ldafb,
+    const lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* ferr, double* berr, lapack_complex_double* work,
+    double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zpbrfs(
+    int matrix_layout, char uplo, lapack_int n, lapack_int kd, lapack_int nrhs,
+    const lapack_complex_double* ab, lapack_int ldab,
+    const lapack_complex_double* afb, lapack_int ldafb,
+    const lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_zpbsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int kd,
+    lapack_int nrhs, lapack_complex_double* ab, lapack_int ldab,
+    lapack_complex_double* afb, lapack_int ldafb, char* equed, double* s,
+    lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* rcond, double* ferr, double* berr,
+    lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zpbsvx(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int kd,
+    lapack_int nrhs, lapack_complex_double* ab, lapack_int ldab,
+    lapack_complex_double* afb, lapack_int ldafb, char* equed, double* s,
+    lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* rcond, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_ztbcon_work(
+    int matrix_layout, char norm, char uplo, char diag, lapack_int n,
+    lapack_int kd, const lapack_complex_double* ab, lapack_int ldab,
+    double* rcond, lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_ztbcon(int matrix_layout, char norm, char uplo,
+                                      char diag, lapack_int n, lapack_int kd,
+                                      const lapack_complex_double* ab,
+                                      lapack_int ldab, double* rcond);
+HWYBLAS_API lapack_int LAPACKE_ztbrfs_work(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int kd, lapack_int nrhs, const lapack_complex_double* ab,
+    lapack_int ldab, const lapack_complex_double* b, lapack_int ldb,
+    const lapack_complex_double* x, lapack_int ldx, double* ferr, double* berr,
+    lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_ztbrfs(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int kd, lapack_int nrhs, const lapack_complex_double* ab,
+    lapack_int ldab, const lapack_complex_double* b, lapack_int ldb,
+    const lapack_complex_double* x, lapack_int ldx, double* ferr, double* berr);
+HWYBLAS_API double LAPACKE_zlangb_work(int matrix_layout, char norm,
+                                       lapack_int n, lapack_int kl,
+                                       lapack_int ku,
+                                       const lapack_complex_double* ab,
+                                       lapack_int ldab, double* work);
+HWYBLAS_API double LAPACKE_zlangb(int matrix_layout, char norm, lapack_int n,
+                                  lapack_int kl, lapack_int ku,
+                                  const lapack_complex_double* ab,
+                                  lapack_int ldab);
+
+/* Matrices in packed storage (lapacke_packed.cc). */
+HWYBLAS_API lapack_int LAPACKE_spptrf_work(int matrix_layout, char uplo,
+                                           lapack_int n, float* ap);
+HWYBLAS_API lapack_int LAPACKE_spptrf(int matrix_layout, char uplo,
+                                      lapack_int n, float* ap);
+HWYBLAS_API lapack_int LAPACKE_spptrs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const float* ap, float* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_spptrs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const float* ap, float* b,
+                                      lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_sppsv_work(int matrix_layout, char uplo,
+                                          lapack_int n, lapack_int nrhs,
+                                          float* ap, float* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_sppsv(int matrix_layout, char uplo, lapack_int n,
+                                     lapack_int nrhs, float* ap, float* b,
+                                     lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_spptri_work(int matrix_layout, char uplo,
+                                           lapack_int n, float* ap);
+HWYBLAS_API lapack_int LAPACKE_spptri(int matrix_layout, char uplo,
+                                      lapack_int n, float* ap);
+HWYBLAS_API lapack_int LAPACKE_sppcon_work(int matrix_layout, char uplo,
+                                           lapack_int n, const float* ap,
+                                           float anorm, float* rcond,
+                                           float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_sppcon(int matrix_layout, char uplo,
+                                      lapack_int n, const float* ap,
+                                      float anorm, float* rcond);
+HWYBLAS_API lapack_int LAPACKE_spprfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const float* ap, const float* afp, const float* b, lapack_int ldb, float* x,
+    lapack_int ldx, float* ferr, float* berr, float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_spprfs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const float* ap, const float* afp,
+                                      const float* b, lapack_int ldb, float* x,
+                                      lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_sppsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    float* ap, float* afp, char* equed, float* s, float* b, lapack_int ldb,
+    float* x, lapack_int ldx, float* rcond, float* ferr, float* berr,
+    float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_sppsvx(int matrix_layout, char fact, char uplo,
+                                      lapack_int n, lapack_int nrhs, float* ap,
+                                      float* afp, char* equed, float* s,
+                                      float* b, lapack_int ldb, float* x,
+                                      lapack_int ldx, float* rcond, float* ferr,
+                                      float* berr);
+HWYBLAS_API lapack_int LAPACKE_ssptrf_work(int matrix_layout, char uplo,
+                                           lapack_int n, float* ap,
+                                           lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_ssptrf(int matrix_layout, char uplo,
+                                      lapack_int n, float* ap,
+                                      lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_ssptrs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const float* ap,
+                                           const lapack_int* ipiv, float* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_ssptrs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const float* ap, const lapack_int* ipiv,
+                                      float* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_sspsv_work(int matrix_layout, char uplo,
+                                          lapack_int n, lapack_int nrhs,
+                                          float* ap, lapack_int* ipiv, float* b,
+                                          lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_sspsv(int matrix_layout, char uplo, lapack_int n,
+                                     lapack_int nrhs, float* ap,
+                                     lapack_int* ipiv, float* b,
+                                     lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_ssptri_work(int matrix_layout, char uplo,
+                                           lapack_int n, float* ap,
+                                           const lapack_int* ipiv, float* work);
+HWYBLAS_API lapack_int LAPACKE_ssptri(int matrix_layout, char uplo,
+                                      lapack_int n, float* ap,
+                                      const lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_sspcon_work(int matrix_layout, char uplo,
+                                           lapack_int n, const float* ap,
+                                           const lapack_int* ipiv, float anorm,
+                                           float* rcond, float* work,
+                                           lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_sspcon(int matrix_layout, char uplo,
+                                      lapack_int n, const float* ap,
+                                      const lapack_int* ipiv, float anorm,
+                                      float* rcond);
+HWYBLAS_API lapack_int
+LAPACKE_ssprfs_work(int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+                    const float* ap, const float* afp, const lapack_int* ipiv,
+                    const float* b, lapack_int ldb, float* x, lapack_int ldx,
+                    float* ferr, float* berr, float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_ssprfs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const float* ap, const float* afp,
+                                      const lapack_int* ipiv, const float* b,
+                                      lapack_int ldb, float* x, lapack_int ldx,
+                                      float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_sspsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    const float* ap, float* afp, lapack_int* ipiv, const float* b,
+    lapack_int ldb, float* x, lapack_int ldx, float* rcond, float* ferr,
+    float* berr, float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_sspsvx(int matrix_layout, char fact, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const float* ap, float* afp,
+                                      lapack_int* ipiv, const float* b,
+                                      lapack_int ldb, float* x, lapack_int ldx,
+                                      float* rcond, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_sppequ_work(int matrix_layout, char uplo,
+                                           lapack_int n, const float* ap,
+                                           float* s, float* scond, float* amax);
+HWYBLAS_API lapack_int LAPACKE_sppequ(int matrix_layout, char uplo,
+                                      lapack_int n, const float* ap, float* s,
+                                      float* scond, float* amax);
+HWYBLAS_API lapack_int LAPACKE_stptri_work(int matrix_layout, char uplo,
+                                           char diag, lapack_int n, float* ap);
+HWYBLAS_API lapack_int LAPACKE_stptri(int matrix_layout, char uplo, char diag,
+                                      lapack_int n, float* ap);
+HWYBLAS_API lapack_int LAPACKE_stptrs_work(int matrix_layout, char uplo,
+                                           char trans, char diag, lapack_int n,
+                                           lapack_int nrhs, const float* ap,
+                                           float* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_stptrs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int nrhs,
+                                      const float* ap, float* b,
+                                      lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_stpcon_work(int matrix_layout, char norm,
+                                           char uplo, char diag, lapack_int n,
+                                           const float* ap, float* rcond,
+                                           float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_stpcon(int matrix_layout, char norm, char uplo,
+                                      char diag, lapack_int n, const float* ap,
+                                      float* rcond);
+HWYBLAS_API lapack_int LAPACKE_stprfs_work(int matrix_layout, char uplo,
+                                           char trans, char diag, lapack_int n,
+                                           lapack_int nrhs, const float* ap,
+                                           const float* b, lapack_int ldb,
+                                           const float* x, lapack_int ldx,
+                                           float* ferr, float* berr,
+                                           float* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_stprfs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int nrhs,
+                                      const float* ap, const float* b,
+                                      lapack_int ldb, const float* x,
+                                      lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_stpttr_work(int matrix_layout, char uplo,
+                                           lapack_int n, const float* ap,
+                                           float* a, lapack_int lda);
+HWYBLAS_API lapack_int LAPACKE_stpttr(int matrix_layout, char uplo,
+                                      lapack_int n, const float* ap, float* a,
+                                      lapack_int lda);
+HWYBLAS_API lapack_int LAPACKE_strttp_work(int matrix_layout, char uplo,
+                                           lapack_int n, const float* a,
+                                           lapack_int lda, float* ap);
+HWYBLAS_API lapack_int LAPACKE_strttp(int matrix_layout, char uplo,
+                                      lapack_int n, const float* a,
+                                      lapack_int lda, float* ap);
+HWYBLAS_API lapack_int LAPACKE_dpptrf_work(int matrix_layout, char uplo,
+                                           lapack_int n, double* ap);
+HWYBLAS_API lapack_int LAPACKE_dpptrf(int matrix_layout, char uplo,
+                                      lapack_int n, double* ap);
+HWYBLAS_API lapack_int LAPACKE_dpptrs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const double* ap, double* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dpptrs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const double* ap, double* b,
+                                      lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dppsv_work(int matrix_layout, char uplo,
+                                          lapack_int n, lapack_int nrhs,
+                                          double* ap, double* b,
+                                          lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dppsv(int matrix_layout, char uplo, lapack_int n,
+                                     lapack_int nrhs, double* ap, double* b,
+                                     lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dpptri_work(int matrix_layout, char uplo,
+                                           lapack_int n, double* ap);
+HWYBLAS_API lapack_int LAPACKE_dpptri(int matrix_layout, char uplo,
+                                      lapack_int n, double* ap);
+HWYBLAS_API lapack_int LAPACKE_dppcon_work(int matrix_layout, char uplo,
+                                           lapack_int n, const double* ap,
+                                           double anorm, double* rcond,
+                                           double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dppcon(int matrix_layout, char uplo,
+                                      lapack_int n, const double* ap,
+                                      double anorm, double* rcond);
+HWYBLAS_API lapack_int LAPACKE_dpprfs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const double* ap, const double* afp,
+                                           const double* b, lapack_int ldb,
+                                           double* x, lapack_int ldx,
+                                           double* ferr, double* berr,
+                                           double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dpprfs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const double* ap, const double* afp,
+                                      const double* b, lapack_int ldb,
+                                      double* x, lapack_int ldx, double* ferr,
+                                      double* berr);
+HWYBLAS_API lapack_int LAPACKE_dppsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    double* ap, double* afp, char* equed, double* s, double* b, lapack_int ldb,
+    double* x, lapack_int ldx, double* rcond, double* ferr, double* berr,
+    double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dppsvx(int matrix_layout, char fact, char uplo,
+                                      lapack_int n, lapack_int nrhs, double* ap,
+                                      double* afp, char* equed, double* s,
+                                      double* b, lapack_int ldb, double* x,
+                                      lapack_int ldx, double* rcond,
+                                      double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_dsptrf_work(int matrix_layout, char uplo,
+                                           lapack_int n, double* ap,
+                                           lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_dsptrf(int matrix_layout, char uplo,
+                                      lapack_int n, double* ap,
+                                      lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_dsptrs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const double* ap,
+                                           const lapack_int* ipiv, double* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dsptrs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const double* ap, const lapack_int* ipiv,
+                                      double* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dspsv_work(int matrix_layout, char uplo,
+                                          lapack_int n, lapack_int nrhs,
+                                          double* ap, lapack_int* ipiv,
+                                          double* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dspsv(int matrix_layout, char uplo, lapack_int n,
+                                     lapack_int nrhs, double* ap,
+                                     lapack_int* ipiv, double* b,
+                                     lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dsptri_work(int matrix_layout, char uplo,
+                                           lapack_int n, double* ap,
+                                           const lapack_int* ipiv,
+                                           double* work);
+HWYBLAS_API lapack_int LAPACKE_dsptri(int matrix_layout, char uplo,
+                                      lapack_int n, double* ap,
+                                      const lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_dspcon_work(int matrix_layout, char uplo,
+                                           lapack_int n, const double* ap,
+                                           const lapack_int* ipiv, double anorm,
+                                           double* rcond, double* work,
+                                           lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dspcon(int matrix_layout, char uplo,
+                                      lapack_int n, const double* ap,
+                                      const lapack_int* ipiv, double anorm,
+                                      double* rcond);
+HWYBLAS_API lapack_int LAPACKE_dsprfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const double* ap, const double* afp, const lapack_int* ipiv,
+    const double* b, lapack_int ldb, double* x, lapack_int ldx, double* ferr,
+    double* berr, double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dsprfs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const double* ap, const double* afp,
+                                      const lapack_int* ipiv, const double* b,
+                                      lapack_int ldb, double* x, lapack_int ldx,
+                                      double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_dspsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    const double* ap, double* afp, lapack_int* ipiv, const double* b,
+    lapack_int ldb, double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr, double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dspsvx(int matrix_layout, char fact, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const double* ap, double* afp,
+                                      lapack_int* ipiv, const double* b,
+                                      lapack_int ldb, double* x, lapack_int ldx,
+                                      double* rcond, double* ferr,
+                                      double* berr);
+HWYBLAS_API lapack_int LAPACKE_dppequ_work(int matrix_layout, char uplo,
+                                           lapack_int n, const double* ap,
+                                           double* s, double* scond,
+                                           double* amax);
+HWYBLAS_API lapack_int LAPACKE_dppequ(int matrix_layout, char uplo,
+                                      lapack_int n, const double* ap, double* s,
+                                      double* scond, double* amax);
+HWYBLAS_API lapack_int LAPACKE_dtptri_work(int matrix_layout, char uplo,
+                                           char diag, lapack_int n, double* ap);
+HWYBLAS_API lapack_int LAPACKE_dtptri(int matrix_layout, char uplo, char diag,
+                                      lapack_int n, double* ap);
+HWYBLAS_API lapack_int LAPACKE_dtptrs_work(int matrix_layout, char uplo,
+                                           char trans, char diag, lapack_int n,
+                                           lapack_int nrhs, const double* ap,
+                                           double* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dtptrs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int nrhs,
+                                      const double* ap, double* b,
+                                      lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_dtpcon_work(int matrix_layout, char norm,
+                                           char uplo, char diag, lapack_int n,
+                                           const double* ap, double* rcond,
+                                           double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dtpcon(int matrix_layout, char norm, char uplo,
+                                      char diag, lapack_int n, const double* ap,
+                                      double* rcond);
+HWYBLAS_API lapack_int LAPACKE_dtprfs_work(int matrix_layout, char uplo,
+                                           char trans, char diag, lapack_int n,
+                                           lapack_int nrhs, const double* ap,
+                                           const double* b, lapack_int ldb,
+                                           const double* x, lapack_int ldx,
+                                           double* ferr, double* berr,
+                                           double* work, lapack_int* iwork);
+HWYBLAS_API lapack_int LAPACKE_dtprfs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int nrhs,
+                                      const double* ap, const double* b,
+                                      lapack_int ldb, const double* x,
+                                      lapack_int ldx, double* ferr,
+                                      double* berr);
+HWYBLAS_API lapack_int LAPACKE_dtpttr_work(int matrix_layout, char uplo,
+                                           lapack_int n, const double* ap,
+                                           double* a, lapack_int lda);
+HWYBLAS_API lapack_int LAPACKE_dtpttr(int matrix_layout, char uplo,
+                                      lapack_int n, const double* ap, double* a,
+                                      lapack_int lda);
+HWYBLAS_API lapack_int LAPACKE_dtrttp_work(int matrix_layout, char uplo,
+                                           lapack_int n, const double* a,
+                                           lapack_int lda, double* ap);
+HWYBLAS_API lapack_int LAPACKE_dtrttp(int matrix_layout, char uplo,
+                                      lapack_int n, const double* a,
+                                      lapack_int lda, double* ap);
+HWYBLAS_API lapack_int LAPACKE_cpptrf_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_float* ap);
+HWYBLAS_API lapack_int LAPACKE_cpptrf(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_float* ap);
+HWYBLAS_API lapack_int LAPACKE_cpptrs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const lapack_complex_float* ap,
+                                           lapack_complex_float* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_cpptrs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const lapack_complex_float* ap,
+                                      lapack_complex_float* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_cppsv_work(int matrix_layout, char uplo,
+                                          lapack_int n, lapack_int nrhs,
+                                          lapack_complex_float* ap,
+                                          lapack_complex_float* b,
+                                          lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_cppsv(int matrix_layout, char uplo, lapack_int n,
+                                     lapack_int nrhs, lapack_complex_float* ap,
+                                     lapack_complex_float* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_cpptri_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_float* ap);
+HWYBLAS_API lapack_int LAPACKE_cpptri(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_float* ap);
+HWYBLAS_API lapack_int LAPACKE_cppcon_work(
+    int matrix_layout, char uplo, lapack_int n, const lapack_complex_float* ap,
+    float anorm, float* rcond, lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cppcon(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_float* ap,
+                                      float anorm, float* rcond);
+HWYBLAS_API lapack_int LAPACKE_cpprfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* ap, const lapack_complex_float* afp,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* ferr, float* berr, lapack_complex_float* work,
+    float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cpprfs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const lapack_complex_float* ap,
+                                      const lapack_complex_float* afp,
+                                      const lapack_complex_float* b,
+                                      lapack_int ldb, lapack_complex_float* x,
+                                      lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_cppsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    lapack_complex_float* ap, lapack_complex_float* afp, char* equed, float* s,
+    lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* rcond, float* ferr, float* berr,
+    lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cppsvx(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    lapack_complex_float* ap, lapack_complex_float* afp, char* equed, float* s,
+    lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* rcond, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_csptrf_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_float* ap,
+                                           lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_csptrf(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_float* ap,
+                                      lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_csptrs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const lapack_complex_float* ap,
+                                           const lapack_int* ipiv,
+                                           lapack_complex_float* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_csptrs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const lapack_complex_float* ap,
+                                      const lapack_int* ipiv,
+                                      lapack_complex_float* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_cspsv_work(int matrix_layout, char uplo,
+                                          lapack_int n, lapack_int nrhs,
+                                          lapack_complex_float* ap,
+                                          lapack_int* ipiv,
+                                          lapack_complex_float* b,
+                                          lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_cspsv(int matrix_layout, char uplo, lapack_int n,
+                                     lapack_int nrhs, lapack_complex_float* ap,
+                                     lapack_int* ipiv, lapack_complex_float* b,
+                                     lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_csptri_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_float* ap,
+                                           const lapack_int* ipiv,
+                                           lapack_complex_float* work);
+HWYBLAS_API lapack_int LAPACKE_csptri(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_float* ap,
+                                      const lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_cspcon_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           const lapack_complex_float* ap,
+                                           const lapack_int* ipiv, float anorm,
+                                           float* rcond,
+                                           lapack_complex_float* work);
+HWYBLAS_API lapack_int LAPACKE_cspcon(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_float* ap,
+                                      const lapack_int* ipiv, float anorm,
+                                      float* rcond);
+HWYBLAS_API lapack_int LAPACKE_csprfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* ap, const lapack_complex_float* afp,
+    const lapack_int* ipiv, const lapack_complex_float* b, lapack_int ldb,
+    lapack_complex_float* x, lapack_int ldx, float* ferr, float* berr,
+    lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_csprfs(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* ap, const lapack_complex_float* afp,
+    const lapack_int* ipiv, const lapack_complex_float* b, lapack_int ldb,
+    lapack_complex_float* x, lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_cspsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* ap, lapack_complex_float* afp, lapack_int* ipiv,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* rcond, float* ferr, float* berr,
+    lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_cspsvx(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* ap, lapack_complex_float* afp, lapack_int* ipiv,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* rcond, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_chptrf_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_float* ap,
+                                           lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_chptrf(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_float* ap,
+                                      lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_chptrs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const lapack_complex_float* ap,
+                                           const lapack_int* ipiv,
+                                           lapack_complex_float* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_chptrs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const lapack_complex_float* ap,
+                                      const lapack_int* ipiv,
+                                      lapack_complex_float* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_chpsv_work(int matrix_layout, char uplo,
+                                          lapack_int n, lapack_int nrhs,
+                                          lapack_complex_float* ap,
+                                          lapack_int* ipiv,
+                                          lapack_complex_float* b,
+                                          lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_chpsv(int matrix_layout, char uplo, lapack_int n,
+                                     lapack_int nrhs, lapack_complex_float* ap,
+                                     lapack_int* ipiv, lapack_complex_float* b,
+                                     lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_chptri_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_float* ap,
+                                           const lapack_int* ipiv,
+                                           lapack_complex_float* work);
+HWYBLAS_API lapack_int LAPACKE_chptri(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_float* ap,
+                                      const lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_chpcon_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           const lapack_complex_float* ap,
+                                           const lapack_int* ipiv, float anorm,
+                                           float* rcond,
+                                           lapack_complex_float* work);
+HWYBLAS_API lapack_int LAPACKE_chpcon(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_float* ap,
+                                      const lapack_int* ipiv, float anorm,
+                                      float* rcond);
+HWYBLAS_API lapack_int LAPACKE_chprfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* ap, const lapack_complex_float* afp,
+    const lapack_int* ipiv, const lapack_complex_float* b, lapack_int ldb,
+    lapack_complex_float* x, lapack_int ldx, float* ferr, float* berr,
+    lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_chprfs(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* ap, const lapack_complex_float* afp,
+    const lapack_int* ipiv, const lapack_complex_float* b, lapack_int ldb,
+    lapack_complex_float* x, lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_chpsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* ap, lapack_complex_float* afp, lapack_int* ipiv,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* rcond, float* ferr, float* berr,
+    lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_chpsvx(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_float* ap, lapack_complex_float* afp, lapack_int* ipiv,
+    const lapack_complex_float* b, lapack_int ldb, lapack_complex_float* x,
+    lapack_int ldx, float* rcond, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_cppequ_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           const lapack_complex_float* ap,
+                                           float* s, float* scond, float* amax);
+HWYBLAS_API lapack_int LAPACKE_cppequ(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_float* ap, float* s,
+                                      float* scond, float* amax);
+HWYBLAS_API lapack_int LAPACKE_ctptri_work(int matrix_layout, char uplo,
+                                           char diag, lapack_int n,
+                                           lapack_complex_float* ap);
+HWYBLAS_API lapack_int LAPACKE_ctptri(int matrix_layout, char uplo, char diag,
+                                      lapack_int n, lapack_complex_float* ap);
+HWYBLAS_API lapack_int LAPACKE_ctptrs_work(int matrix_layout, char uplo,
+                                           char trans, char diag, lapack_int n,
+                                           lapack_int nrhs,
+                                           const lapack_complex_float* ap,
+                                           lapack_complex_float* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_ctptrs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int nrhs,
+                                      const lapack_complex_float* ap,
+                                      lapack_complex_float* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_ctpcon_work(int matrix_layout, char norm,
+                                           char uplo, char diag, lapack_int n,
+                                           const lapack_complex_float* ap,
+                                           float* rcond,
+                                           lapack_complex_float* work,
+                                           float* rwork);
+HWYBLAS_API lapack_int LAPACKE_ctpcon(int matrix_layout, char norm, char uplo,
+                                      char diag, lapack_int n,
+                                      const lapack_complex_float* ap,
+                                      float* rcond);
+HWYBLAS_API lapack_int LAPACKE_ctprfs_work(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int nrhs, const lapack_complex_float* ap,
+    const lapack_complex_float* b, lapack_int ldb,
+    const lapack_complex_float* x, lapack_int ldx, float* ferr, float* berr,
+    lapack_complex_float* work, float* rwork);
+HWYBLAS_API lapack_int LAPACKE_ctprfs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int nrhs,
+                                      const lapack_complex_float* ap,
+                                      const lapack_complex_float* b,
+                                      lapack_int ldb,
+                                      const lapack_complex_float* x,
+                                      lapack_int ldx, float* ferr, float* berr);
+HWYBLAS_API lapack_int LAPACKE_ctpttr_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           const lapack_complex_float* ap,
+                                           lapack_complex_float* a,
+                                           lapack_int lda);
+HWYBLAS_API lapack_int LAPACKE_ctpttr(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_float* ap,
+                                      lapack_complex_float* a, lapack_int lda);
+HWYBLAS_API lapack_int LAPACKE_ctrttp_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           const lapack_complex_float* a,
+                                           lapack_int lda,
+                                           lapack_complex_float* ap);
+HWYBLAS_API lapack_int LAPACKE_ctrttp(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_float* a,
+                                      lapack_int lda, lapack_complex_float* ap);
+HWYBLAS_API lapack_int LAPACKE_zpptrf_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_double* ap);
+HWYBLAS_API lapack_int LAPACKE_zpptrf(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_double* ap);
+HWYBLAS_API lapack_int LAPACKE_zpptrs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const lapack_complex_double* ap,
+                                           lapack_complex_double* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zpptrs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const lapack_complex_double* ap,
+                                      lapack_complex_double* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zppsv_work(int matrix_layout, char uplo,
+                                          lapack_int n, lapack_int nrhs,
+                                          lapack_complex_double* ap,
+                                          lapack_complex_double* b,
+                                          lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zppsv(int matrix_layout, char uplo, lapack_int n,
+                                     lapack_int nrhs, lapack_complex_double* ap,
+                                     lapack_complex_double* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zpptri_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_double* ap);
+HWYBLAS_API lapack_int LAPACKE_zpptri(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_double* ap);
+HWYBLAS_API lapack_int LAPACKE_zppcon_work(
+    int matrix_layout, char uplo, lapack_int n, const lapack_complex_double* ap,
+    double anorm, double* rcond, lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zppcon(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_double* ap,
+                                      double anorm, double* rcond);
+HWYBLAS_API lapack_int LAPACKE_zpprfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* ap, const lapack_complex_double* afp,
+    const lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* ferr, double* berr, lapack_complex_double* work,
+    double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zpprfs(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* ap, const lapack_complex_double* afp,
+    const lapack_complex_double* b, lapack_int ldb, lapack_complex_double* x,
+    lapack_int ldx, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_zppsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    lapack_complex_double* ap, lapack_complex_double* afp, char* equed,
+    double* s, lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr, lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zppsvx(int matrix_layout, char fact, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      lapack_complex_double* ap,
+                                      lapack_complex_double* afp, char* equed,
+                                      double* s, lapack_complex_double* b,
+                                      lapack_int ldb, lapack_complex_double* x,
+                                      lapack_int ldx, double* rcond,
+                                      double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_zsptrf_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_double* ap,
+                                           lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_zsptrf(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_double* ap,
+                                      lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_zsptrs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const lapack_complex_double* ap,
+                                           const lapack_int* ipiv,
+                                           lapack_complex_double* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zsptrs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const lapack_complex_double* ap,
+                                      const lapack_int* ipiv,
+                                      lapack_complex_double* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zspsv_work(int matrix_layout, char uplo,
+                                          lapack_int n, lapack_int nrhs,
+                                          lapack_complex_double* ap,
+                                          lapack_int* ipiv,
+                                          lapack_complex_double* b,
+                                          lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zspsv(int matrix_layout, char uplo, lapack_int n,
+                                     lapack_int nrhs, lapack_complex_double* ap,
+                                     lapack_int* ipiv, lapack_complex_double* b,
+                                     lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zsptri_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_double* ap,
+                                           const lapack_int* ipiv,
+                                           lapack_complex_double* work);
+HWYBLAS_API lapack_int LAPACKE_zsptri(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_double* ap,
+                                      const lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_zspcon_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           const lapack_complex_double* ap,
+                                           const lapack_int* ipiv, double anorm,
+                                           double* rcond,
+                                           lapack_complex_double* work);
+HWYBLAS_API lapack_int LAPACKE_zspcon(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_double* ap,
+                                      const lapack_int* ipiv, double anorm,
+                                      double* rcond);
+HWYBLAS_API lapack_int LAPACKE_zsprfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* ap, const lapack_complex_double* afp,
+    const lapack_int* ipiv, const lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* ferr, double* berr,
+    lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zsprfs(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* ap, const lapack_complex_double* afp,
+    const lapack_int* ipiv, const lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_zspsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* ap, lapack_complex_double* afp,
+    lapack_int* ipiv, const lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr, lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zspsvx(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* ap, lapack_complex_double* afp,
+    lapack_int* ipiv, const lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr);
+HWYBLAS_API lapack_int LAPACKE_zhptrf_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_double* ap,
+                                           lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_zhptrf(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_double* ap,
+                                      lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_zhptrs_work(int matrix_layout, char uplo,
+                                           lapack_int n, lapack_int nrhs,
+                                           const lapack_complex_double* ap,
+                                           const lapack_int* ipiv,
+                                           lapack_complex_double* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zhptrs(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_int nrhs,
+                                      const lapack_complex_double* ap,
+                                      const lapack_int* ipiv,
+                                      lapack_complex_double* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zhpsv_work(int matrix_layout, char uplo,
+                                          lapack_int n, lapack_int nrhs,
+                                          lapack_complex_double* ap,
+                                          lapack_int* ipiv,
+                                          lapack_complex_double* b,
+                                          lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zhpsv(int matrix_layout, char uplo, lapack_int n,
+                                     lapack_int nrhs, lapack_complex_double* ap,
+                                     lapack_int* ipiv, lapack_complex_double* b,
+                                     lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_zhptri_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           lapack_complex_double* ap,
+                                           const lapack_int* ipiv,
+                                           lapack_complex_double* work);
+HWYBLAS_API lapack_int LAPACKE_zhptri(int matrix_layout, char uplo,
+                                      lapack_int n, lapack_complex_double* ap,
+                                      const lapack_int* ipiv);
+HWYBLAS_API lapack_int LAPACKE_zhpcon_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           const lapack_complex_double* ap,
+                                           const lapack_int* ipiv, double anorm,
+                                           double* rcond,
+                                           lapack_complex_double* work);
+HWYBLAS_API lapack_int LAPACKE_zhpcon(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_double* ap,
+                                      const lapack_int* ipiv, double anorm,
+                                      double* rcond);
+HWYBLAS_API lapack_int LAPACKE_zhprfs_work(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* ap, const lapack_complex_double* afp,
+    const lapack_int* ipiv, const lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* ferr, double* berr,
+    lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zhprfs(
+    int matrix_layout, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* ap, const lapack_complex_double* afp,
+    const lapack_int* ipiv, const lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_zhpsvx_work(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* ap, lapack_complex_double* afp,
+    lapack_int* ipiv, const lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr, lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_zhpsvx(
+    int matrix_layout, char fact, char uplo, lapack_int n, lapack_int nrhs,
+    const lapack_complex_double* ap, lapack_complex_double* afp,
+    lapack_int* ipiv, const lapack_complex_double* b, lapack_int ldb,
+    lapack_complex_double* x, lapack_int ldx, double* rcond, double* ferr,
+    double* berr);
+HWYBLAS_API lapack_int LAPACKE_zppequ_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           const lapack_complex_double* ap,
+                                           double* s, double* scond,
+                                           double* amax);
+HWYBLAS_API lapack_int LAPACKE_zppequ(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_double* ap,
+                                      double* s, double* scond, double* amax);
+HWYBLAS_API lapack_int LAPACKE_ztptri_work(int matrix_layout, char uplo,
+                                           char diag, lapack_int n,
+                                           lapack_complex_double* ap);
+HWYBLAS_API lapack_int LAPACKE_ztptri(int matrix_layout, char uplo, char diag,
+                                      lapack_int n, lapack_complex_double* ap);
+HWYBLAS_API lapack_int LAPACKE_ztptrs_work(int matrix_layout, char uplo,
+                                           char trans, char diag, lapack_int n,
+                                           lapack_int nrhs,
+                                           const lapack_complex_double* ap,
+                                           lapack_complex_double* b,
+                                           lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_ztptrs(int matrix_layout, char uplo, char trans,
+                                      char diag, lapack_int n, lapack_int nrhs,
+                                      const lapack_complex_double* ap,
+                                      lapack_complex_double* b, lapack_int ldb);
+HWYBLAS_API lapack_int LAPACKE_ztpcon_work(int matrix_layout, char norm,
+                                           char uplo, char diag, lapack_int n,
+                                           const lapack_complex_double* ap,
+                                           double* rcond,
+                                           lapack_complex_double* work,
+                                           double* rwork);
+HWYBLAS_API lapack_int LAPACKE_ztpcon(int matrix_layout, char norm, char uplo,
+                                      char diag, lapack_int n,
+                                      const lapack_complex_double* ap,
+                                      double* rcond);
+HWYBLAS_API lapack_int LAPACKE_ztprfs_work(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int nrhs, const lapack_complex_double* ap,
+    const lapack_complex_double* b, lapack_int ldb,
+    const lapack_complex_double* x, lapack_int ldx, double* ferr, double* berr,
+    lapack_complex_double* work, double* rwork);
+HWYBLAS_API lapack_int LAPACKE_ztprfs(
+    int matrix_layout, char uplo, char trans, char diag, lapack_int n,
+    lapack_int nrhs, const lapack_complex_double* ap,
+    const lapack_complex_double* b, lapack_int ldb,
+    const lapack_complex_double* x, lapack_int ldx, double* ferr, double* berr);
+HWYBLAS_API lapack_int LAPACKE_ztpttr_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           const lapack_complex_double* ap,
+                                           lapack_complex_double* a,
+                                           lapack_int lda);
+HWYBLAS_API lapack_int LAPACKE_ztpttr(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_double* ap,
+                                      lapack_complex_double* a, lapack_int lda);
+HWYBLAS_API lapack_int LAPACKE_ztrttp_work(int matrix_layout, char uplo,
+                                           lapack_int n,
+                                           const lapack_complex_double* a,
+                                           lapack_int lda,
+                                           lapack_complex_double* ap);
+HWYBLAS_API lapack_int LAPACKE_ztrttp(int matrix_layout, char uplo,
+                                      lapack_int n,
+                                      const lapack_complex_double* a,
+                                      lapack_int lda,
+                                      lapack_complex_double* ap);
+
 #ifdef __cplusplus
 } /* extern "C" */
 #endif

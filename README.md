@@ -59,8 +59,8 @@ diagonal, any vector increments including negative ones).
 hwyBLAS contains a port of the reference LAPACK 3.12.1: all routines that
 Eigen calls with `EIGEN_USE_LAPACKE`, and the common drivers for dense
 matrices, with the routines they call. These cover linear systems
-(general, triangular, positive definite, symmetric indefinite, band and
-tridiagonal), least squares, the symmetric, nonsymmetric and generalized
+(general, triangular, positive definite, symmetric indefinite, band,
+tridiagonal and packed storage), least squares, the symmetric, nonsymmetric and generalized
 eigenproblems, and the singular value decompositions.
 
 The ports follow the Fortran original line by line (same algorithms, INFO
@@ -70,15 +70,15 @@ The interfaces are the Fortran one (`hwyblas/lapack.h`, `dgetrf_` etc.)
 and LAPACKE (`hwyblas/lapacke.h`, compatible with the reference LAPACKE and
 Eigen). `-DHWYBLAS_LAPACK=OFF` leaves LAPACK out.
 
-Not ported are, among others: the routines for packed and RFP storage
-(e.g. `?spsv`, `?spev`, `?pftrf`), the band eigensolvers (`?sbev` etc.),
-the expert drivers `?gbsvx`, `?gtsvx`, `?ggevx`, `?ggesx` and the `?svxx`
-variants, `?stev`, the blocked `?ggev3` and `?gges3`, the 2-stage
-eigensolvers (`?syev_2stage` etc.), the other symmetric indefinite
-factorizations (rook, Aasen, `?sytrf_rk`), `?gesvdx`, the Jacobi SVD
-(`?gejsv`, `?gesvj`), the CS decomposition, the tall-skinny and
-triangular-pentagonal QR (`?geqr`, `?latsqr`, `?tpqrt`) and the
-mixed-precision solvers (`?sgesv`, `?sposv`).
+Not ported are, among others: the routines for RFP storage (e.g.
+`?pftrf`), the packed and band eigensolvers (`?spev`, `?sbev` etc.), the
+expert drivers `?ggevx`, `?ggesx` and the `?svxx` variants, `?stev`, the
+blocked `?ggev3` and `?gges3`, the 2-stage eigensolvers (`?syev_2stage`
+etc.), the other symmetric indefinite factorizations (rook, Aasen,
+`?sytrf_rk`), `?gesvdx`, the Jacobi SVD (`?gejsv`, `?gesvj`), the CS
+decomposition, the tall-skinny and triangular-pentagonal QR (`?geqr`,
+`?latsqr`, `?tpqrt`) and the mixed-precision solvers (`?sgesv`,
+`?sposv`).
 
 | Routines | Precisions |
 |----------|------------|
@@ -144,6 +144,17 @@ mixed-precision solvers (`?sgesv`, `?sposv`).
 | `?rscl`, `csrscl`, `zdrscl` | s d c z |
 | `?lacgv` | c z |
 | `?lapy2`, `?lapy3`, `?ladiv`, `?isnan`, `?laisnan` | s d |
+| `?gbrfs`, `?gtrfs`, `?ptrfs`, `?pbrfs`, `?tbrfs` (iterative refinement), `?gtcon`, `?ptcon`, `?pbcon`, `?tbcon` (condition numbers), `?gbsvx`, `?gtsvx`, `?ptsvx`, `?pbsvx` (expert drivers) | s d c z |
+| `?tbtrs` (triangular band systems), `?gbequ`, `?pbequ`, `?laqgb`, `?laqsb` (equilibration), `?gbbrd`, `?largv`, `?lartv` (band bidiagonal reduction), `?lagtm`, `?langb`, `?langt`, `?lansb`, `?lantb` | s d c z |
+| `?lanhb`, `?lanht`, `?laqhb` | c z |
+| `?ppsv`, `?pptrf`, `?pptrs`, `?pptri`, `?ppcon`, `?pprfs`, `?ppsvx`, `?ppequ` (positive definite, packed) | s d c z |
+| `?spsv`, `?sptrf`, `?sptrs`, `?sptri`, `?spcon`, `?sprfs`, `?spsvx` (symmetric indefinite, packed) | s d c z |
+| `?hpsv`, `?hptrf`, `?hptrs`, `?hptri`, `?hpcon`, `?hprfs`, `?hpsvx` (Hermitian indefinite, packed), `?lanhp`, `?laqhp`, `?spmv`, `?spr` (complex symmetric, packed) | c z |
+| `?tptri`, `?tptrs`, `?tpcon`, `?tprfs`, `?latps` (triangular, packed), `?tpttr`, `?trttp` (conversions), `?lansp`, `?lantp`, `?laqsp` | s d c z |
+| `?getf2`, `?lapmr`, `?larfy`, `?lacon`, `?larscl2`, `?lascl2` | s d c z |
+| `?larmm`, `?labad` | s d |
+| `?lacrt`, `?laesy`, `?laev2` and `?rscl` for complex data | c z |
+| `lsamen`, `xerbla_array` | |
 | `ilaenv`, `iparmq`, `ieeeck`, `lsame`, `?lamch` | |
 
 LAPACKE has the reference LAPACKE's functions for these routines (with

@@ -60,7 +60,19 @@ if(HWYBLAS_LAPACK)
     lapack/potrf.cc
     lapack/small_aux.cc
     lapack/lapacke_small.cc
+    lapack/lapacke_packed.cc
+    lapack/lapacke_band_drivers.cc
     lapack/band_aux.cc
+    lapack/packed_aux.cc
+    lapack/ppsv.cc
+    lapack/spsv.cc
+    lapack/hpsv.cc
+    lapack/tptrs.cc
+    lapack/gbbrd.cc
+    lapack/gbsvx.cc
+    lapack/gtsvx.cc
+    lapack/pbsvx.cc
+    lapack/tbrfs.cc
     lapack/steqr.cc
     lapack/triangular.cc
     lapack/tzrzf.cc

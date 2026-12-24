@@ -175,6 +175,8 @@ void Lacon(blasint n, R* v, R* x, blasint* isgn, R* est, blasint* kase) {
     return;
   }
 
+  // As LAPACK: no other values occur.
+  // NOLINTNEXTLINE(bugprone-switch-missing-default-case)
   switch (jump) {
     case 1:
       goto L20;
@@ -290,6 +292,8 @@ void Lacon(blasint n, T* v, T* x, RealT<T>* est, blasint* kase) {
     return;
   }
 
+  // As LAPACK: no other values occur.
+  // NOLINTNEXTLINE(bugprone-switch-missing-default-case)
   switch (jump) {
     case 1:
       goto L20;

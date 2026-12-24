@@ -897,8 +897,6 @@ blasint Pbequ(char uplo, blasint n, blasint kd, const T* ab, blasint ldab,
 template <typename T>
 blasint Tbtrs(char uplo, char trans, char diag, blasint n, blasint kd,
               blasint nrhs, const T* ab, blasint ldab, T* b, blasint ldb) {
-  using R = RealT<T>;
-
   const T zero = T(0);
   const Matrix<const T> AB(ab, ldab);
   const Matrix<T> B(b, ldb);
@@ -1007,6 +1005,8 @@ void Lagtm(char trans, blasint n, blasint nrhs, RealT<T> alpha, const T* dl,
     }
   };
   const auto same = [](T a) { return a; };
+  // As LAPACK, which has two equal branches.
+  // NOLINTBEGIN(bugprone-branch-clone)
   if (Lsame(trans, 'N')) {
     apply(DL, DU, same);
   } else if constexpr (!IsComplex<T>::value) {
@@ -1016,6 +1016,7 @@ void Lagtm(char trans, blasint n, blasint nrhs, RealT<T> alpha, const T* dl,
   } else if (Lsame(trans, 'C')) {
     apply(DU, DL, [](T a) { return std::conj(a); });
   }
+  // NOLINTEND(bugprone-branch-clone)
 }
 
 #define HWYBLAS_LAPACK_INSTANTIATE(T)                                          \

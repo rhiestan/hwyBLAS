@@ -217,6 +217,79 @@ bool PbNancheck(int matrix_layout, char uplo, lapack_int n, lapack_int kd,
   return false;
 }
 
+// LAPACKE_xtb_nancheck: the triangular band matrix of order n with kd super-
+// (uplo = 'U') or subdiagonals ('L'); without the diagonal for diag = 'U'.
+// Returns false for invalid arguments.
+template <typename T>
+bool TbNancheck(int matrix_layout, char uplo, char diag, lapack_int n,
+                lapack_int kd, const T* ab, lapack_int ldab) {
+  const bool upper = lapack::Lsame(uplo, 'U');
+  const bool unit = lapack::Lsame(diag, 'U');
+  if ((!upper && !lapack::Lsame(uplo, 'L')) ||
+      (!unit && !lapack::Lsame(diag, 'N'))) {
+    return false;
+  }
+  if (!unit) return PbNancheck(matrix_layout, uplo, n, kd, ab, ldab);
+  // The band of order n - 1 beside the diagonal.
+  const bool column = matrix_layout == LAPACK_COL_MAJOR;
+  const ptrdiff_t offset = upper == column ? ldab : 1;
+  return GbNancheck(matrix_layout, n - 1, n - 1, upper ? 0 : kd - 1,
+                    upper ? kd - 1 : 0, ab + offset, ldab);
+}
+
+// LAPACKE_xpp_nancheck: the n * (n + 1) / 2 elements of a packed matrix.
+template <typename T>
+bool PpNancheck(lapack_int n, const T* ap) {
+  return VectorNancheck(n * (n + 1) / 2, ap, 1);
+}
+
+// The position of element (i, j) (0-based) of the triangle `upper` of an n x n
+// matrix in column-major packed storage; row-major packed storage holds (i, j)
+// where column-major storage of the other triangle holds (j, i).
+inline ptrdiff_t PackedIndex(bool upper, ptrdiff_t n, ptrdiff_t i,
+                             ptrdiff_t j) {
+  return upper ? i + j * (j + 1) / 2 : i + j * (2 * n - j - 1) / 2;
+}
+
+// LAPACKE_xtp_nancheck: like PpNancheck, without the diagonal for diag = 'U'.
+// Returns false for invalid arguments.
+template <typename T>
+bool TpNancheck(int matrix_layout, char uplo, char diag, lapack_int n,
+                const T* ap) {
+  const bool upper = lapack::Lsame(uplo, 'U');
+  const bool unit = lapack::Lsame(diag, 'U');
+  if ((!upper && !lapack::Lsame(uplo, 'L')) ||
+      (!unit && !lapack::Lsame(diag, 'N'))) {
+    return false;
+  }
+  if (!unit) return PpNancheck(n, ap);
+  const bool column = matrix_layout == LAPACK_COL_MAJOR;
+  for (lapack_int j = 0; j < n; ++j) {
+    for (lapack_int i = upper ? 0 : j + 1; i < (upper ? j : n); ++i) {
+      const ptrdiff_t k =
+          column ? PackedIndex(upper, n, i, j) : PackedIndex(!upper, n, j, i);
+      if (IsNan(ap[k])) return true;
+    }
+  }
+  return false;
+}
+
+// LAPACKE_xpp_trans: copies the packed triangle `uplo` of an n x n matrix in
+// the given layout to the other layout. Does nothing for an invalid uplo.
+template <typename T>
+void PpTrans(int matrix_layout, char uplo, lapack_int n, const T* in, T* out) {
+  const bool upper = lapack::Lsame(uplo, 'U');
+  if (!upper && !lapack::Lsame(uplo, 'L')) return;
+  const bool column = matrix_layout == LAPACK_COL_MAJOR;
+  for (lapack_int j = 0; j < n; ++j) {
+    for (lapack_int i = upper ? 0 : j; i < (upper ? j + 1 : n); ++i) {
+      const ptrdiff_t c = PackedIndex(upper, n, i, j);
+      const ptrdiff_t r = PackedIndex(!upper, n, j, i);
+      out[column ? r : c] = in[column ? c : r];
+    }
+  }
+}
+
 // LAPACKE_xge_trans: copies the transpose of the m x n matrix `in` (in the
 // given layout) to `out`, which then holds it in the other layout. In case
 // of incorrect m, n, ldin or ldout it does nothing (or copies less).
@@ -359,7 +432,22 @@ struct MatrixArg {
   // false: ld is not checked in row-major layout either (Q of xTREXC for
   // COMPQ = 'N').
   bool check_ld = true;
+  // Not 0: a packed matrix of order band_m with the triangle 'U' or 'L'
+  // (LAPACKE_xpp_trans).
+  char packed = 0;
 };
+
+// A packed matrix argument (see MatrixArg::packed): the triangle uplo of an
+// n x n matrix.
+template <typename T>
+MatrixArg<T> Packed(T* ap, char uplo, lapack_int n) {
+  const lapack_int size = n > 0 ? n * (n + 1) / 2 : 1;
+  MatrixArg<T> arg{ap, size, 1, size, 0};
+  arg.packed = uplo;
+  arg.band_m = n;
+  arg.check_ld = false;
+  return arg;
+}
 
 // A matrix that the routine only reads.
 template <typename T>
@@ -398,7 +486,9 @@ template <typename T>
 void Transpose(int matrix_layout, const MatrixArg<T>& arg, const T* in,
                lapack_int ldin, T* out, lapack_int ldout) {
   const bool back = matrix_layout == LAPACK_COL_MAJOR;
-  if (arg.uplo == 'B') {
+  if (arg.packed != 0) {
+    PpTrans(matrix_layout, arg.packed, arg.band_m, in, out);
+  } else if (arg.uplo == 'B') {
     GbTrans(matrix_layout, arg.band_m, arg.cols, arg.kl, arg.ku, in, ldin, out,
             ldout);
   } else if ((arg.uplo == 'U' || arg.uplo == 'L') &&

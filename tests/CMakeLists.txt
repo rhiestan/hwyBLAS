@@ -154,6 +154,8 @@ if(HWYBLAS_LAPACK)
     lapack/argument_validation_test.cc
     lapack/auxiliary_test.cc
     lapack/band_test.cc
+    lapack/band_drivers_test.cc
+    lapack/packed_test.cc
     lapack/gees_test.cc
     lapack/geev_test.cc
     lapack/ggev_test.cc

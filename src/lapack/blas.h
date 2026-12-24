@@ -128,6 +128,73 @@ void Tbsv(char uplo, char trans, char diag, blasint n, blasint k, const T* a,
                            &diag, &n, &k, Raw(a), &lda, Raw(x), &incx);
 }
 
+// x := op(A) * x with triangular band A.
+template <typename T>
+void Tbmv(char uplo, char trans, char diag, blasint n, blasint k, const T* a,
+          blasint lda, T* x, blasint incx) {
+  using blas_detail::Raw;
+  HWYBLAS_LAPACK_BLAS_CALL(T, stbmv_, dtbmv_, ctbmv_, ztbmv_, &uplo, &trans,
+                           &diag, &n, &k, Raw(a), &lda, Raw(x), &incx);
+}
+
+// y := alpha * op(A) * x + beta * y with general band A.
+template <typename T>
+void Gbmv(char trans, blasint m, blasint n, blasint kl, blasint ku, T alpha,
+          const T* a, blasint lda, const T* x, blasint incx, T beta, T* y,
+          blasint incy) {
+  using blas_detail::Raw;
+  HWYBLAS_LAPACK_BLAS_CALL(T, sgbmv_, dgbmv_, cgbmv_, zgbmv_, &trans, &m, &n,
+                           &kl, &ku, Raw(&alpha), Raw(a), &lda, Raw(x), &incx,
+                           Raw(&beta), Raw(y), &incy);
+}
+
+// y := alpha * A * x + beta * y with Hermitian (real T: symmetric) band A.
+template <typename T>
+void Hbmv(char uplo, blasint n, blasint k, T alpha, const T* a, blasint lda,
+          const T* x, blasint incx, T beta, T* y, blasint incy) {
+  using blas_detail::Raw;
+  HWYBLAS_LAPACK_BLAS_CALL(T, ssbmv_, dsbmv_, chbmv_, zhbmv_, &uplo, &n, &k,
+                           Raw(&alpha), Raw(a), &lda, Raw(x), &incx, Raw(&beta),
+                           Raw(y), &incy);
+}
+
+// Solves op(A) * x = b with triangular packed A; x overwrites b.
+template <typename T>
+void Tpsv(char uplo, char trans, char diag, blasint n, const T* ap, T* x,
+          blasint incx) {
+  using blas_detail::Raw;
+  HWYBLAS_LAPACK_BLAS_CALL(T, stpsv_, dtpsv_, ctpsv_, ztpsv_, &uplo, &trans,
+                           &diag, &n, Raw(ap), Raw(x), &incx);
+}
+
+// x := op(A) * x with triangular packed A.
+template <typename T>
+void Tpmv(char uplo, char trans, char diag, blasint n, const T* ap, T* x,
+          blasint incx) {
+  using blas_detail::Raw;
+  HWYBLAS_LAPACK_BLAS_CALL(T, stpmv_, dtpmv_, ctpmv_, ztpmv_, &uplo, &trans,
+                           &diag, &n, Raw(ap), Raw(x), &incx);
+}
+
+// y := alpha * A * x + beta * y with Hermitian (real T: symmetric) packed A.
+template <typename T>
+void Hpmv(char uplo, blasint n, T alpha, const T* ap, const T* x, blasint incx,
+          T beta, T* y, blasint incy) {
+  using blas_detail::Raw;
+  HWYBLAS_LAPACK_BLAS_CALL(T, sspmv_, dspmv_, chpmv_, zhpmv_, &uplo, &n,
+                           Raw(&alpha), Raw(ap), Raw(x), &incx, Raw(&beta),
+                           Raw(y), &incy);
+}
+
+// A := alpha * x * x**H + A with Hermitian (real T: symmetric) packed A.
+template <typename T>
+void Hpr(char uplo, blasint n, RealT<T> alpha, const T* x, blasint incx,
+         T* ap) {
+  using blas_detail::Raw;
+  HWYBLAS_LAPACK_BLAS_CALL(T, sspr_, dspr_, chpr_, zhpr_, &uplo, &n, &alpha,
+                           Raw(x), &incx, Raw(ap));
+}
+
 // y := alpha * op(A) * x + beta * y.
 template <typename T>
 void Gemv(char trans, blasint m, blasint n, T alpha, const T* a, blasint lda,

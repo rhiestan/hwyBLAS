@@ -112,6 +112,8 @@ the ones visible to callers also in `hwyblas/lapacke.h`).
 | Function | Reference LAPACKE 3.12.1 | hwyBLAS |
 |----------|--------------------------|---------|
 | `LAPACKE_?gesvx` | Row-major, FACT = 'E': does not copy the equilibrated B back | copies it back, as in column-major layout |
+| `LAPACKE_?gbsvx` | Row-major, FACT = 'E': does not copy the equilibrated B back | copies it back, as in column-major layout |
+| `LAPACKE_?langb_work` | Row-major: passes the array on as the band storage of A**T (with KL and KU exchanged), which it is not, so the norm is of other elements | transposes the band, as the other LAPACKE functions do |
 | `LAPACKE_sgeesx`, `LAPACKE_dgeesx` | Passes the IWORK(1) of the workspace query as LIWORK, which is 0 for N = 1 and SENSE = 'V' or 'B', and `?geesx` rejects it | LIWORK is at least 1 |
 | `LAPACKE_strsen`, `LAPACKE_dtrsen` | Passes no IWORK for JOB = 'N' or 'E', although `?trsen` writes IWORK(1): crashes | always passes IWORK |
 | `LAPACKE_?syconv` | Row-major: transposes LDA rows of A, reading and writing past its N rows if LDA > N | transposes the N x N matrix |

@@ -6039,6 +6039,973 @@ HWYBLAS_API void zlagtm_(const char* trans, const hwyblas_int* n,
                          const double* beta, double* b, const hwyblas_int* ldb,
                          size_t trans_len);
 
+/* Band and tridiagonal matrices: condition estimates (?gtcon, ?ptcon,
+ * ?pbcon, ?tbcon), iterative refinement and error bounds (?gbrfs, ?gtrfs,
+ * ?ptrfs, ?pbrfs, ?tbrfs) and expert drivers (?gbsvx, ?gtsvx, ?ptsvx,
+ * ?pbsvx). */
+HWYBLAS_API void sgbrfs_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         const hwyblas_int* nrhs, const float* ab,
+                         const hwyblas_int* ldab, const float* afb,
+                         const hwyblas_int* ldafb, const hwyblas_int* ipiv,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t trans_len);
+HWYBLAS_API void dgbrfs_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         const hwyblas_int* nrhs, const double* ab,
+                         const hwyblas_int* ldab, const double* afb,
+                         const hwyblas_int* ldafb, const hwyblas_int* ipiv,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t trans_len);
+HWYBLAS_API void cgbrfs_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         const hwyblas_int* nrhs, const float* ab,
+                         const hwyblas_int* ldab, const float* afb,
+                         const hwyblas_int* ldafb, const hwyblas_int* ipiv,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t trans_len);
+HWYBLAS_API void zgbrfs_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         const hwyblas_int* nrhs, const double* ab,
+                         const hwyblas_int* ldab, const double* afb,
+                         const hwyblas_int* ldafb, const hwyblas_int* ipiv,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t trans_len);
+HWYBLAS_API void sgbsvx_(
+    const char* fact, const char* trans, const hwyblas_int* n,
+    const hwyblas_int* kl, const hwyblas_int* ku, const hwyblas_int* nrhs,
+    float* ab, const hwyblas_int* ldab, float* afb, const hwyblas_int* ldafb,
+    hwyblas_int* ipiv, char* equed, float* r, float* c, float* b,
+    const hwyblas_int* ldb, float* x, const hwyblas_int* ldx, float* rcond,
+    float* ferr, float* berr, float* work, hwyblas_int* iwork,
+    hwyblas_int* info, size_t fact_len, size_t trans_len, size_t equed_len);
+HWYBLAS_API void dgbsvx_(
+    const char* fact, const char* trans, const hwyblas_int* n,
+    const hwyblas_int* kl, const hwyblas_int* ku, const hwyblas_int* nrhs,
+    double* ab, const hwyblas_int* ldab, double* afb, const hwyblas_int* ldafb,
+    hwyblas_int* ipiv, char* equed, double* r, double* c, double* b,
+    const hwyblas_int* ldb, double* x, const hwyblas_int* ldx, double* rcond,
+    double* ferr, double* berr, double* work, hwyblas_int* iwork,
+    hwyblas_int* info, size_t fact_len, size_t trans_len, size_t equed_len);
+HWYBLAS_API void cgbsvx_(
+    const char* fact, const char* trans, const hwyblas_int* n,
+    const hwyblas_int* kl, const hwyblas_int* ku, const hwyblas_int* nrhs,
+    float* ab, const hwyblas_int* ldab, float* afb, const hwyblas_int* ldafb,
+    hwyblas_int* ipiv, char* equed, float* r, float* c, float* b,
+    const hwyblas_int* ldb, float* x, const hwyblas_int* ldx, float* rcond,
+    float* ferr, float* berr, float* work, float* rwork, hwyblas_int* info,
+    size_t fact_len, size_t trans_len, size_t equed_len);
+HWYBLAS_API void zgbsvx_(
+    const char* fact, const char* trans, const hwyblas_int* n,
+    const hwyblas_int* kl, const hwyblas_int* ku, const hwyblas_int* nrhs,
+    double* ab, const hwyblas_int* ldab, double* afb, const hwyblas_int* ldafb,
+    hwyblas_int* ipiv, char* equed, double* r, double* c, double* b,
+    const hwyblas_int* ldb, double* x, const hwyblas_int* ldx, double* rcond,
+    double* ferr, double* berr, double* work, double* rwork, hwyblas_int* info,
+    size_t fact_len, size_t trans_len, size_t equed_len);
+HWYBLAS_API void sgtcon_(const char* norm, const hwyblas_int* n,
+                         const float* dl, const float* d, const float* du,
+                         const float* du2, const hwyblas_int* ipiv,
+                         const float* anorm, float* rcond, float* work,
+                         hwyblas_int* iwork, hwyblas_int* info,
+                         size_t norm_len);
+HWYBLAS_API void dgtcon_(const char* norm, const hwyblas_int* n,
+                         const double* dl, const double* d, const double* du,
+                         const double* du2, const hwyblas_int* ipiv,
+                         const double* anorm, double* rcond, double* work,
+                         hwyblas_int* iwork, hwyblas_int* info,
+                         size_t norm_len);
+HWYBLAS_API void cgtcon_(const char* norm, const hwyblas_int* n,
+                         const float* dl, const float* d, const float* du,
+                         const float* du2, const hwyblas_int* ipiv,
+                         const float* anorm, float* rcond, float* work,
+                         hwyblas_int* info, size_t norm_len);
+HWYBLAS_API void zgtcon_(const char* norm, const hwyblas_int* n,
+                         const double* dl, const double* d, const double* du,
+                         const double* du2, const hwyblas_int* ipiv,
+                         const double* anorm, double* rcond, double* work,
+                         hwyblas_int* info, size_t norm_len);
+HWYBLAS_API void sgtrfs_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* dl,
+                         const float* d, const float* du, const float* dlf,
+                         const float* df, const float* duf, const float* du2,
+                         const hwyblas_int* ipiv, const float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t trans_len);
+HWYBLAS_API void dgtrfs_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* dl,
+                         const double* d, const double* du, const double* dlf,
+                         const double* df, const double* duf, const double* du2,
+                         const hwyblas_int* ipiv, const double* b,
+                         const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t trans_len);
+HWYBLAS_API void cgtrfs_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* dl,
+                         const float* d, const float* du, const float* dlf,
+                         const float* df, const float* duf, const float* du2,
+                         const hwyblas_int* ipiv, const float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t trans_len);
+HWYBLAS_API void zgtrfs_(const char* trans, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* dl,
+                         const double* d, const double* du, const double* dlf,
+                         const double* df, const double* duf, const double* du2,
+                         const hwyblas_int* ipiv, const double* b,
+                         const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t trans_len);
+HWYBLAS_API void sgtsvx_(const char* fact, const char* trans,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const float* dl, const float* d, const float* du,
+                         float* dlf, float* df, float* duf, float* du2,
+                         hwyblas_int* ipiv, const float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t fact_len, size_t trans_len);
+HWYBLAS_API void dgtsvx_(const char* fact, const char* trans,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const double* dl, const double* d, const double* du,
+                         double* dlf, double* df, double* duf, double* du2,
+                         hwyblas_int* ipiv, const double* b,
+                         const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t fact_len, size_t trans_len);
+HWYBLAS_API void cgtsvx_(const char* fact, const char* trans,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const float* dl, const float* d, const float* du,
+                         float* dlf, float* df, float* duf, float* du2,
+                         hwyblas_int* ipiv, const float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, float* rwork,
+                         hwyblas_int* info, size_t fact_len, size_t trans_len);
+HWYBLAS_API void zgtsvx_(const char* fact, const char* trans,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const double* dl, const double* d, const double* du,
+                         double* dlf, double* df, double* duf, double* du2,
+                         hwyblas_int* ipiv, const double* b,
+                         const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, double* rwork,
+                         hwyblas_int* info, size_t fact_len, size_t trans_len);
+HWYBLAS_API void sptcon_(const hwyblas_int* n, const float* d, const float* e,
+                         const float* anorm, float* rcond, float* work,
+                         hwyblas_int* info);
+HWYBLAS_API void dptcon_(const hwyblas_int* n, const double* d, const double* e,
+                         const double* anorm, double* rcond, double* work,
+                         hwyblas_int* info);
+HWYBLAS_API void cptcon_(const hwyblas_int* n, const float* d, const float* e,
+                         const float* anorm, float* rcond, float* rwork,
+                         hwyblas_int* info);
+HWYBLAS_API void zptcon_(const hwyblas_int* n, const double* d, const double* e,
+                         const double* anorm, double* rcond, double* rwork,
+                         hwyblas_int* info);
+HWYBLAS_API void sptrfs_(const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const float* d, const float* e, const float* df,
+                         const float* ef, const float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, hwyblas_int* info);
+HWYBLAS_API void dptrfs_(const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const double* d, const double* e, const double* df,
+                         const double* ef, const double* b,
+                         const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, hwyblas_int* info);
+HWYBLAS_API void cptrfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* d,
+                         const float* e, const float* df, const float* ef,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void zptrfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* d,
+                         const double* e, const double* df, const double* ef,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void sptsvx_(const char* fact, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* d,
+                         const float* e, float* df, float* ef, const float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, hwyblas_int* info,
+                         size_t fact_len);
+HWYBLAS_API void dptsvx_(const char* fact, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* d,
+                         const double* e, double* df, double* ef,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, hwyblas_int* info,
+                         size_t fact_len);
+HWYBLAS_API void cptsvx_(const char* fact, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* d,
+                         const float* e, float* df, float* ef, const float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, float* rwork,
+                         hwyblas_int* info, size_t fact_len);
+HWYBLAS_API void zptsvx_(const char* fact, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* d,
+                         const double* e, double* df, double* ef,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, double* rwork,
+                         hwyblas_int* info, size_t fact_len);
+HWYBLAS_API void spbcon_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const float* ab,
+                         const hwyblas_int* ldab, const float* anorm,
+                         float* rcond, float* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void dpbcon_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const double* ab,
+                         const hwyblas_int* ldab, const double* anorm,
+                         double* rcond, double* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void cpbcon_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const float* ab,
+                         const hwyblas_int* ldab, const float* anorm,
+                         float* rcond, float* work, float* rwork,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void zpbcon_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const double* ab,
+                         const hwyblas_int* ldab, const double* anorm,
+                         double* rcond, double* work, double* rwork,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void spbrfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const hwyblas_int* nrhs,
+                         const float* ab, const hwyblas_int* ldab,
+                         const float* afb, const hwyblas_int* ldafb,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void dpbrfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const hwyblas_int* nrhs,
+                         const double* ab, const hwyblas_int* ldab,
+                         const double* afb, const hwyblas_int* ldafb,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void cpbrfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const hwyblas_int* nrhs,
+                         const float* ab, const hwyblas_int* ldab,
+                         const float* afb, const hwyblas_int* ldafb,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void zpbrfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* kd, const hwyblas_int* nrhs,
+                         const double* ab, const hwyblas_int* ldab,
+                         const double* afb, const hwyblas_int* ldafb,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void spbsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, float* ab,
+                         const hwyblas_int* ldab, float* afb,
+                         const hwyblas_int* ldafb, char* equed, float* s,
+                         float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void dpbsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, double* ab,
+                         const hwyblas_int* ldab, double* afb,
+                         const hwyblas_int* ldafb, char* equed, double* s,
+                         double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void cpbsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, float* ab,
+                         const hwyblas_int* ldab, float* afb,
+                         const hwyblas_int* ldafb, char* equed, float* s,
+                         float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, float* rwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void zpbsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, double* ab,
+                         const hwyblas_int* ldab, double* afb,
+                         const hwyblas_int* ldafb, char* equed, double* s,
+                         double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, double* rwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void stbcon_(const char* norm, const char* uplo, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const float* ab, const hwyblas_int* ldab, float* rcond,
+                         float* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API void dtbcon_(const char* norm, const char* uplo, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const double* ab, const hwyblas_int* ldab,
+                         double* rcond, double* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t norm_len, size_t uplo_len,
+                         size_t diag_len);
+HWYBLAS_API void ctbcon_(const char* norm, const char* uplo, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const float* ab, const hwyblas_int* ldab, float* rcond,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API void ztbcon_(const char* norm, const char* uplo, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const double* ab, const hwyblas_int* ldab,
+                         double* rcond, double* work, double* rwork,
+                         hwyblas_int* info, size_t norm_len, size_t uplo_len,
+                         size_t diag_len);
+HWYBLAS_API void stbrfs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, const float* ab,
+                         const hwyblas_int* ldab, const float* b,
+                         const hwyblas_int* ldb, const float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+HWYBLAS_API void dtbrfs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, const double* ab,
+                         const hwyblas_int* ldab, const double* b,
+                         const hwyblas_int* ldb, const double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+HWYBLAS_API void ctbrfs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, const float* ab,
+                         const hwyblas_int* ldab, const float* b,
+                         const hwyblas_int* ldb, const float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+HWYBLAS_API void ztbrfs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* kd,
+                         const hwyblas_int* nrhs, const double* ab,
+                         const hwyblas_int* ldab, const double* b,
+                         const hwyblas_int* ldb, const double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+
+/* Reduction of a band matrix to bidiagonal form (?gbbrd) and vectors of
+ * plane rotations (?largv, ?lartv). */
+HWYBLAS_API void slargv_(const hwyblas_int* n, float* x,
+                         const hwyblas_int* incx, float* y,
+                         const hwyblas_int* incy, float* c,
+                         const hwyblas_int* incc);
+HWYBLAS_API void slartv_(const hwyblas_int* n, float* x,
+                         const hwyblas_int* incx, float* y,
+                         const hwyblas_int* incy, const float* c,
+                         const float* s, const hwyblas_int* incc);
+HWYBLAS_API void sgbbrd_(const char* vect, const hwyblas_int* m,
+                         const hwyblas_int* n, const hwyblas_int* ncc,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         float* ab, const hwyblas_int* ldab, float* d, float* e,
+                         float* q, const hwyblas_int* ldq, float* pt,
+                         const hwyblas_int* ldpt, float* c,
+                         const hwyblas_int* ldc, float* work, hwyblas_int* info,
+                         size_t vect_len);
+HWYBLAS_API void dlargv_(const hwyblas_int* n, double* x,
+                         const hwyblas_int* incx, double* y,
+                         const hwyblas_int* incy, double* c,
+                         const hwyblas_int* incc);
+HWYBLAS_API void dlartv_(const hwyblas_int* n, double* x,
+                         const hwyblas_int* incx, double* y,
+                         const hwyblas_int* incy, const double* c,
+                         const double* s, const hwyblas_int* incc);
+HWYBLAS_API void dgbbrd_(const char* vect, const hwyblas_int* m,
+                         const hwyblas_int* n, const hwyblas_int* ncc,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         double* ab, const hwyblas_int* ldab, double* d,
+                         double* e, double* q, const hwyblas_int* ldq,
+                         double* pt, const hwyblas_int* ldpt, double* c,
+                         const hwyblas_int* ldc, double* work,
+                         hwyblas_int* info, size_t vect_len);
+HWYBLAS_API void clargv_(const hwyblas_int* n, float* x,
+                         const hwyblas_int* incx, float* y,
+                         const hwyblas_int* incy, float* c,
+                         const hwyblas_int* incc);
+HWYBLAS_API void clartv_(const hwyblas_int* n, float* x,
+                         const hwyblas_int* incx, float* y,
+                         const hwyblas_int* incy, const float* c,
+                         const float* s, const hwyblas_int* incc);
+HWYBLAS_API void cgbbrd_(const char* vect, const hwyblas_int* m,
+                         const hwyblas_int* n, const hwyblas_int* ncc,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         float* ab, const hwyblas_int* ldab, float* d, float* e,
+                         float* q, const hwyblas_int* ldq, float* pt,
+                         const hwyblas_int* ldpt, float* c,
+                         const hwyblas_int* ldc, float* work, float* rwork,
+                         hwyblas_int* info, size_t vect_len);
+HWYBLAS_API void zlargv_(const hwyblas_int* n, double* x,
+                         const hwyblas_int* incx, double* y,
+                         const hwyblas_int* incy, double* c,
+                         const hwyblas_int* incc);
+HWYBLAS_API void zlartv_(const hwyblas_int* n, double* x,
+                         const hwyblas_int* incx, double* y,
+                         const hwyblas_int* incy, const double* c,
+                         const double* s, const hwyblas_int* incc);
+HWYBLAS_API void zgbbrd_(const char* vect, const hwyblas_int* m,
+                         const hwyblas_int* n, const hwyblas_int* ncc,
+                         const hwyblas_int* kl, const hwyblas_int* ku,
+                         double* ab, const hwyblas_int* ldab, double* d,
+                         double* e, double* q, const hwyblas_int* ldq,
+                         double* pt, const hwyblas_int* ldpt, double* c,
+                         const hwyblas_int* ldc, double* work, double* rwork,
+                         hwyblas_int* info, size_t vect_len);
+
+/* Matrices in packed storage: norms, scaling, conversions, positive definite
+ * (?pp), symmetric (?sp), Hermitian (?hp) and triangular (?tp) routines, and
+ * the complex symmetric ?spmv and ?spr. */
+HWYBLAS_API float slansp_(const char* norm, const char* uplo,
+                          const hwyblas_int* n, const float* ap, float* work,
+                          size_t norm_len, size_t uplo_len);
+HWYBLAS_API double dlansp_(const char* norm, const char* uplo,
+                           const hwyblas_int* n, const double* ap, double* work,
+                           size_t norm_len, size_t uplo_len);
+HWYBLAS_API float clansp_(const char* norm, const char* uplo,
+                          const hwyblas_int* n, const float* ap, float* work,
+                          size_t norm_len, size_t uplo_len);
+HWYBLAS_API double zlansp_(const char* norm, const char* uplo,
+                           const hwyblas_int* n, const double* ap, double* work,
+                           size_t norm_len, size_t uplo_len);
+HWYBLAS_API float clanhp_(const char* norm, const char* uplo,
+                          const hwyblas_int* n, const float* ap, float* work,
+                          size_t norm_len, size_t uplo_len);
+HWYBLAS_API double zlanhp_(const char* norm, const char* uplo,
+                           const hwyblas_int* n, const double* ap, double* work,
+                           size_t norm_len, size_t uplo_len);
+HWYBLAS_API float slantp_(const char* norm, const char* uplo, const char* diag,
+                          const hwyblas_int* n, const float* ap, float* work,
+                          size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API double dlantp_(const char* norm, const char* uplo, const char* diag,
+                           const hwyblas_int* n, const double* ap, double* work,
+                           size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API float clantp_(const char* norm, const char* uplo, const char* diag,
+                          const hwyblas_int* n, const float* ap, float* work,
+                          size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API double zlantp_(const char* norm, const char* uplo, const char* diag,
+                           const hwyblas_int* n, const double* ap, double* work,
+                           size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API void slaqsp_(const char* uplo, const hwyblas_int* n, float* ap,
+                         const float* s, const float* scond, const float* amax,
+                         char* equed, size_t uplo_len, size_t equed_len);
+HWYBLAS_API void dlaqsp_(const char* uplo, const hwyblas_int* n, double* ap,
+                         const double* s, const double* scond,
+                         const double* amax, char* equed, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void claqsp_(const char* uplo, const hwyblas_int* n, float* ap,
+                         const float* s, const float* scond, const float* amax,
+                         char* equed, size_t uplo_len, size_t equed_len);
+HWYBLAS_API void zlaqsp_(const char* uplo, const hwyblas_int* n, double* ap,
+                         const double* s, const double* scond,
+                         const double* amax, char* equed, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void claqhp_(const char* uplo, const hwyblas_int* n, float* ap,
+                         const float* s, const float* scond, const float* amax,
+                         char* equed, size_t uplo_len, size_t equed_len);
+HWYBLAS_API void zlaqhp_(const char* uplo, const hwyblas_int* n, double* ap,
+                         const double* s, const double* scond,
+                         const double* amax, char* equed, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void stpttr_(const char* uplo, const hwyblas_int* n,
+                         const float* ap, float* a, const hwyblas_int* lda,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void dtpttr_(const char* uplo, const hwyblas_int* n,
+                         const double* ap, double* a, const hwyblas_int* lda,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void ctpttr_(const char* uplo, const hwyblas_int* n,
+                         const float* ap, float* a, const hwyblas_int* lda,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void ztpttr_(const char* uplo, const hwyblas_int* n,
+                         const double* ap, double* a, const hwyblas_int* lda,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void strttp_(const char* uplo, const hwyblas_int* n, const float* a,
+                         const hwyblas_int* lda, float* ap, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void dtrttp_(const char* uplo, const hwyblas_int* n,
+                         const double* a, const hwyblas_int* lda, double* ap,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void ctrttp_(const char* uplo, const hwyblas_int* n, const float* a,
+                         const hwyblas_int* lda, float* ap, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void ztrttp_(const char* uplo, const hwyblas_int* n,
+                         const double* a, const hwyblas_int* lda, double* ap,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void cspmv_(const char* uplo, const hwyblas_int* n,
+                        const float* alpha, const float* ap, const float* x,
+                        const hwyblas_int* incx, const float* beta, float* y,
+                        const hwyblas_int* incy, size_t uplo_len);
+HWYBLAS_API void cspr_(const char* uplo, const hwyblas_int* n,
+                       const float* alpha, const float* x,
+                       const hwyblas_int* incx, float* ap, size_t uplo_len);
+HWYBLAS_API void zspmv_(const char* uplo, const hwyblas_int* n,
+                        const double* alpha, const double* ap, const double* x,
+                        const hwyblas_int* incx, const double* beta, double* y,
+                        const hwyblas_int* incy, size_t uplo_len);
+HWYBLAS_API void zspr_(const char* uplo, const hwyblas_int* n,
+                       const double* alpha, const double* x,
+                       const hwyblas_int* incx, double* ap, size_t uplo_len);
+HWYBLAS_API void spptrf_(const char* uplo, const hwyblas_int* n, float* ap,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void dpptrf_(const char* uplo, const hwyblas_int* n, double* ap,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void cpptrf_(const char* uplo, const hwyblas_int* n, float* ap,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void zpptrf_(const char* uplo, const hwyblas_int* n, double* ap,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void spptrs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* ap, float* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void dpptrs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* ap, double* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void cpptrs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* ap, float* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void zpptrs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* ap, double* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void spptri_(const char* uplo, const hwyblas_int* n, float* ap,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void dpptri_(const char* uplo, const hwyblas_int* n, double* ap,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void cpptri_(const char* uplo, const hwyblas_int* n, float* ap,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void zpptri_(const char* uplo, const hwyblas_int* n, double* ap,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void sppsv_(const char* uplo, const hwyblas_int* n,
+                        const hwyblas_int* nrhs, float* ap, float* b,
+                        const hwyblas_int* ldb, hwyblas_int* info,
+                        size_t uplo_len);
+HWYBLAS_API void dppsv_(const char* uplo, const hwyblas_int* n,
+                        const hwyblas_int* nrhs, double* ap, double* b,
+                        const hwyblas_int* ldb, hwyblas_int* info,
+                        size_t uplo_len);
+HWYBLAS_API void cppsv_(const char* uplo, const hwyblas_int* n,
+                        const hwyblas_int* nrhs, float* ap, float* b,
+                        const hwyblas_int* ldb, hwyblas_int* info,
+                        size_t uplo_len);
+HWYBLAS_API void zppsv_(const char* uplo, const hwyblas_int* n,
+                        const hwyblas_int* nrhs, double* ap, double* b,
+                        const hwyblas_int* ldb, hwyblas_int* info,
+                        size_t uplo_len);
+HWYBLAS_API void sppcon_(const char* uplo, const hwyblas_int* n,
+                         const float* ap, const float* anorm, float* rcond,
+                         float* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void dppcon_(const char* uplo, const hwyblas_int* n,
+                         const double* ap, const double* anorm, double* rcond,
+                         double* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void cppcon_(const char* uplo, const hwyblas_int* n,
+                         const float* ap, const float* anorm, float* rcond,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void zppcon_(const char* uplo, const hwyblas_int* n,
+                         const double* ap, const double* anorm, double* rcond,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void sppequ_(const char* uplo, const hwyblas_int* n,
+                         const float* ap, float* s, float* scond, float* amax,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void dppequ_(const char* uplo, const hwyblas_int* n,
+                         const double* ap, double* s, double* scond,
+                         double* amax, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void cppequ_(const char* uplo, const hwyblas_int* n,
+                         const float* ap, float* s, float* scond, float* amax,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void zppequ_(const char* uplo, const hwyblas_int* n,
+                         const double* ap, double* s, double* scond,
+                         double* amax, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void spprfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* ap,
+                         const float* afp, const float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void dpprfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* ap,
+                         const double* afp, const double* b,
+                         const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void cpprfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* ap,
+                         const float* afp, const float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void zpprfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* ap,
+                         const double* afp, const double* b,
+                         const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void sppsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         float* ap, float* afp, char* equed, float* s, float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void dppsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         double* ap, double* afp, char* equed, double* s,
+                         double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void cppsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         float* ap, float* afp, char* equed, float* s, float* b,
+                         const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, float* rwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void zppsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         double* ap, double* afp, char* equed, double* s,
+                         double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, double* rwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len,
+                         size_t equed_len);
+HWYBLAS_API void ssptrf_(const char* uplo, const hwyblas_int* n, float* ap,
+                         hwyblas_int* ipiv, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void dsptrf_(const char* uplo, const hwyblas_int* n, double* ap,
+                         hwyblas_int* ipiv, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void csptrf_(const char* uplo, const hwyblas_int* n, float* ap,
+                         hwyblas_int* ipiv, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void zsptrf_(const char* uplo, const hwyblas_int* n, double* ap,
+                         hwyblas_int* ipiv, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void ssptrs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* ap,
+                         const hwyblas_int* ipiv, float* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void dsptrs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* ap,
+                         const hwyblas_int* ipiv, double* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void csptrs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* ap,
+                         const hwyblas_int* ipiv, float* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void zsptrs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* ap,
+                         const hwyblas_int* ipiv, double* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void ssptri_(const char* uplo, const hwyblas_int* n, float* ap,
+                         const hwyblas_int* ipiv, float* work,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void dsptri_(const char* uplo, const hwyblas_int* n, double* ap,
+                         const hwyblas_int* ipiv, double* work,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void csptri_(const char* uplo, const hwyblas_int* n, float* ap,
+                         const hwyblas_int* ipiv, float* work,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void zsptri_(const char* uplo, const hwyblas_int* n, double* ap,
+                         const hwyblas_int* ipiv, double* work,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void sspsv_(const char* uplo, const hwyblas_int* n,
+                        const hwyblas_int* nrhs, float* ap, hwyblas_int* ipiv,
+                        float* b, const hwyblas_int* ldb, hwyblas_int* info,
+                        size_t uplo_len);
+HWYBLAS_API void dspsv_(const char* uplo, const hwyblas_int* n,
+                        const hwyblas_int* nrhs, double* ap, hwyblas_int* ipiv,
+                        double* b, const hwyblas_int* ldb, hwyblas_int* info,
+                        size_t uplo_len);
+HWYBLAS_API void cspsv_(const char* uplo, const hwyblas_int* n,
+                        const hwyblas_int* nrhs, float* ap, hwyblas_int* ipiv,
+                        float* b, const hwyblas_int* ldb, hwyblas_int* info,
+                        size_t uplo_len);
+HWYBLAS_API void zspsv_(const char* uplo, const hwyblas_int* n,
+                        const hwyblas_int* nrhs, double* ap, hwyblas_int* ipiv,
+                        double* b, const hwyblas_int* ldb, hwyblas_int* info,
+                        size_t uplo_len);
+HWYBLAS_API void sspcon_(const char* uplo, const hwyblas_int* n,
+                         const float* ap, const hwyblas_int* ipiv,
+                         const float* anorm, float* rcond, float* work,
+                         hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void dspcon_(const char* uplo, const hwyblas_int* n,
+                         const double* ap, const hwyblas_int* ipiv,
+                         const double* anorm, double* rcond, double* work,
+                         hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void cspcon_(const char* uplo, const hwyblas_int* n,
+                         const float* ap, const hwyblas_int* ipiv,
+                         const float* anorm, float* rcond, float* work,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void zspcon_(const char* uplo, const hwyblas_int* n,
+                         const double* ap, const hwyblas_int* ipiv,
+                         const double* anorm, double* rcond, double* work,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void ssprfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* ap,
+                         const float* afp, const hwyblas_int* ipiv,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void dsprfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* ap,
+                         const double* afp, const hwyblas_int* ipiv,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void csprfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* ap,
+                         const float* afp, const hwyblas_int* ipiv,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void zsprfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* ap,
+                         const double* afp, const hwyblas_int* ipiv,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void sspsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const float* ap, float* afp, hwyblas_int* ipiv,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len);
+HWYBLAS_API void dspsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const double* ap, double* afp, hwyblas_int* ipiv,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, hwyblas_int* iwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len);
+HWYBLAS_API void cspsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const float* ap, float* afp, hwyblas_int* ipiv,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, float* rwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len);
+HWYBLAS_API void zspsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const double* ap, double* afp, hwyblas_int* ipiv,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, double* rwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len);
+HWYBLAS_API void chptrf_(const char* uplo, const hwyblas_int* n, float* ap,
+                         hwyblas_int* ipiv, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void zhptrf_(const char* uplo, const hwyblas_int* n, double* ap,
+                         hwyblas_int* ipiv, hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void chptrs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* ap,
+                         const hwyblas_int* ipiv, float* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void zhptrs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* ap,
+                         const hwyblas_int* ipiv, double* b,
+                         const hwyblas_int* ldb, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void chptri_(const char* uplo, const hwyblas_int* n, float* ap,
+                         const hwyblas_int* ipiv, float* work,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void zhptri_(const char* uplo, const hwyblas_int* n, double* ap,
+                         const hwyblas_int* ipiv, double* work,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void chpsv_(const char* uplo, const hwyblas_int* n,
+                        const hwyblas_int* nrhs, float* ap, hwyblas_int* ipiv,
+                        float* b, const hwyblas_int* ldb, hwyblas_int* info,
+                        size_t uplo_len);
+HWYBLAS_API void zhpsv_(const char* uplo, const hwyblas_int* n,
+                        const hwyblas_int* nrhs, double* ap, hwyblas_int* ipiv,
+                        double* b, const hwyblas_int* ldb, hwyblas_int* info,
+                        size_t uplo_len);
+HWYBLAS_API void chpcon_(const char* uplo, const hwyblas_int* n,
+                         const float* ap, const hwyblas_int* ipiv,
+                         const float* anorm, float* rcond, float* work,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void zhpcon_(const char* uplo, const hwyblas_int* n,
+                         const double* ap, const hwyblas_int* ipiv,
+                         const double* anorm, double* rcond, double* work,
+                         hwyblas_int* info, size_t uplo_len);
+HWYBLAS_API void chprfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const float* ap,
+                         const float* afp, const hwyblas_int* ipiv,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void zhprfs_(const char* uplo, const hwyblas_int* n,
+                         const hwyblas_int* nrhs, const double* ap,
+                         const double* afp, const hwyblas_int* ipiv,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t uplo_len);
+HWYBLAS_API void chpsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const float* ap, float* afp, hwyblas_int* ipiv,
+                         const float* b, const hwyblas_int* ldb, float* x,
+                         const hwyblas_int* ldx, float* rcond, float* ferr,
+                         float* berr, float* work, float* rwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len);
+HWYBLAS_API void zhpsvx_(const char* fact, const char* uplo,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const double* ap, double* afp, hwyblas_int* ipiv,
+                         const double* b, const hwyblas_int* ldb, double* x,
+                         const hwyblas_int* ldx, double* rcond, double* ferr,
+                         double* berr, double* work, double* rwork,
+                         hwyblas_int* info, size_t fact_len, size_t uplo_len);
+HWYBLAS_API void stptri_(const char* uplo, const char* diag,
+                         const hwyblas_int* n, float* ap, hwyblas_int* info,
+                         size_t uplo_len, size_t diag_len);
+HWYBLAS_API void dtptri_(const char* uplo, const char* diag,
+                         const hwyblas_int* n, double* ap, hwyblas_int* info,
+                         size_t uplo_len, size_t diag_len);
+HWYBLAS_API void ctptri_(const char* uplo, const char* diag,
+                         const hwyblas_int* n, float* ap, hwyblas_int* info,
+                         size_t uplo_len, size_t diag_len);
+HWYBLAS_API void ztptri_(const char* uplo, const char* diag,
+                         const hwyblas_int* n, double* ap, hwyblas_int* info,
+                         size_t uplo_len, size_t diag_len);
+HWYBLAS_API void stptrs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const float* ap, float* b, const hwyblas_int* ldb,
+                         hwyblas_int* info, size_t uplo_len, size_t trans_len,
+                         size_t diag_len);
+HWYBLAS_API void dtptrs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const double* ap, double* b, const hwyblas_int* ldb,
+                         hwyblas_int* info, size_t uplo_len, size_t trans_len,
+                         size_t diag_len);
+HWYBLAS_API void ctptrs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const float* ap, float* b, const hwyblas_int* ldb,
+                         hwyblas_int* info, size_t uplo_len, size_t trans_len,
+                         size_t diag_len);
+HWYBLAS_API void ztptrs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const double* ap, double* b, const hwyblas_int* ldb,
+                         hwyblas_int* info, size_t uplo_len, size_t trans_len,
+                         size_t diag_len);
+HWYBLAS_API void stpcon_(const char* norm, const char* uplo, const char* diag,
+                         const hwyblas_int* n, const float* ap, float* rcond,
+                         float* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API void dtpcon_(const char* norm, const char* uplo, const char* diag,
+                         const hwyblas_int* n, const double* ap, double* rcond,
+                         double* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API void ctpcon_(const char* norm, const char* uplo, const char* diag,
+                         const hwyblas_int* n, const float* ap, float* rcond,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API void ztpcon_(const char* norm, const char* uplo, const char* diag,
+                         const hwyblas_int* n, const double* ap, double* rcond,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t norm_len, size_t uplo_len, size_t diag_len);
+HWYBLAS_API void stprfs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const float* ap, const float* b,
+                         const hwyblas_int* ldb, const float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+HWYBLAS_API void dtprfs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const double* ap, const double* b,
+                         const hwyblas_int* ldb, const double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, hwyblas_int* iwork, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+HWYBLAS_API void ctprfs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const float* ap, const float* b,
+                         const hwyblas_int* ldb, const float* x,
+                         const hwyblas_int* ldx, float* ferr, float* berr,
+                         float* work, float* rwork, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+HWYBLAS_API void ztprfs_(const char* uplo, const char* trans, const char* diag,
+                         const hwyblas_int* n, const hwyblas_int* nrhs,
+                         const double* ap, const double* b,
+                         const hwyblas_int* ldb, const double* x,
+                         const hwyblas_int* ldx, double* ferr, double* berr,
+                         double* work, double* rwork, hwyblas_int* info,
+                         size_t uplo_len, size_t trans_len, size_t diag_len);
+
+/* Scaled solve with a triangular matrix in packed storage. */
+HWYBLAS_API void slatps_(const char* uplo, const char* trans, const char* diag,
+                         const char* normin, const hwyblas_int* n,
+                         const float* ap, float* x, float* scale, float* cnorm,
+                         hwyblas_int* info, size_t uplo_len, size_t trans_len,
+                         size_t diag_len, size_t normin_len);
+HWYBLAS_API void dlatps_(const char* uplo, const char* trans, const char* diag,
+                         const char* normin, const hwyblas_int* n,
+                         const double* ap, double* x, double* scale,
+                         double* cnorm, hwyblas_int* info, size_t uplo_len,
+                         size_t trans_len, size_t diag_len, size_t normin_len);
+HWYBLAS_API void clatps_(const char* uplo, const char* trans, const char* diag,
+                         const char* normin, const hwyblas_int* n,
+                         const float* ap, float* x, float* scale, float* cnorm,
+                         hwyblas_int* info, size_t uplo_len, size_t trans_len,
+                         size_t diag_len, size_t normin_len);
+HWYBLAS_API void zlatps_(const char* uplo, const char* trans, const char* diag,
+                         const char* normin, const hwyblas_int* n,
+                         const double* ap, double* x, double* scale,
+                         double* cnorm, hwyblas_int* info, size_t uplo_len,
+                         size_t trans_len, size_t diag_len, size_t normin_len);
+
 #ifdef __cplusplus
 } /* extern "C" */
 #endif

@@ -1737,6 +1737,209 @@ void Lagtm(char trans, blasint n, blasint nrhs, RealT<T> alpha, const T* dl,
            const T* d, const T* du, const T* x, blasint ldx, RealT<T> beta,
            T* b, blasint ldb);
 
+// ---------------------------------------------------------------------------
+// Band and tridiagonal condition estimates, refinement and expert drivers
+// (gbsvx.cc, gtsvx.cc, pbsvx.cc, tbrfs.cc). Workspaces as in the LAPACK
+// routines: IWORK for real T only, RWORK for complex T only (PTCON and the
+// complex PTRFS / PTSVX use RWORK as in LAPACK; PTRFS takes UPLO = 'L' for
+// real T).
+
+template <typename T>
+blasint Gbrfs(char trans, blasint n, blasint kl, blasint ku, blasint nrhs,
+              const T* ab, blasint ldab, const T* afb, blasint ldafb,
+              const blasint* ipiv, const T* b, blasint ldb, T* x, blasint ldx,
+              RealT<T>* ferr, RealT<T>* berr, T* work, RealT<T>* rwork,
+              blasint* iwork);
+template <typename T>
+blasint Gbsvx(char fact, char trans, blasint n, blasint kl, blasint ku,
+              blasint nrhs, T* ab, blasint ldab, T* afb, blasint ldafb,
+              blasint* ipiv, char* equed, RealT<T>* r, RealT<T>* c, T* b,
+              blasint ldb, T* x, blasint ldx, RealT<T>* rcond, RealT<T>* ferr,
+              RealT<T>* berr, T* work, RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Gtcon(char norm, blasint n, const T* dl, const T* d, const T* du,
+              const T* du2, const blasint* ipiv, RealT<T> anorm,
+              RealT<T>* rcond, T* work, blasint* iwork);
+template <typename T>
+blasint Gtrfs(char trans, blasint n, blasint nrhs, const T* dl, const T* d,
+              const T* du, const T* dlf, const T* df, const T* duf,
+              const T* du2, const blasint* ipiv, const T* b, blasint ldb, T* x,
+              blasint ldx, RealT<T>* ferr, RealT<T>* berr, T* work,
+              RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Gtsvx(char fact, char trans, blasint n, blasint nrhs, const T* dl,
+              const T* d, const T* du, T* dlf, T* df, T* duf, T* du2,
+              blasint* ipiv, const T* b, blasint ldb, T* x, blasint ldx,
+              RealT<T>* rcond, RealT<T>* ferr, RealT<T>* berr, T* work,
+              RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Ptcon(blasint n, const RealT<T>* d, const T* e, RealT<T> anorm,
+              RealT<T>* rcond, RealT<T>* rwork);
+template <typename T>
+blasint Ptrfs(char uplo, blasint n, blasint nrhs, const RealT<T>* d, const T* e,
+              const RealT<T>* df, const T* ef, const T* b, blasint ldb, T* x,
+              blasint ldx, RealT<T>* ferr, RealT<T>* berr, T* work,
+              RealT<T>* rwork);
+template <typename T>
+blasint Ptsvx(char fact, blasint n, blasint nrhs, const RealT<T>* d, const T* e,
+              RealT<T>* df, T* ef, const T* b, blasint ldb, T* x, blasint ldx,
+              RealT<T>* rcond, RealT<T>* ferr, RealT<T>* berr, T* work,
+              RealT<T>* rwork);
+template <typename T>
+blasint Pbcon(char uplo, blasint n, blasint kd, const T* ab, blasint ldab,
+              RealT<T> anorm, RealT<T>* rcond, T* work, RealT<T>* rwork,
+              blasint* iwork);
+template <typename T>
+blasint Pbrfs(char uplo, blasint n, blasint kd, blasint nrhs, const T* ab,
+              blasint ldab, const T* afb, blasint ldafb, const T* b,
+              blasint ldb, T* x, blasint ldx, RealT<T>* ferr, RealT<T>* berr,
+              T* work, RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Pbsvx(char fact, char uplo, blasint n, blasint kd, blasint nrhs, T* ab,
+              blasint ldab, T* afb, blasint ldafb, char* equed, RealT<T>* s,
+              T* b, blasint ldb, T* x, blasint ldx, RealT<T>* rcond,
+              RealT<T>* ferr, RealT<T>* berr, T* work, RealT<T>* rwork,
+              blasint* iwork);
+template <typename T>
+blasint Tbcon(char norm, char uplo, char diag, blasint n, blasint kd,
+              const T* ab, blasint ldab, RealT<T>* rcond, T* work,
+              RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Tbrfs(char uplo, char trans, char diag, blasint n, blasint kd,
+              blasint nrhs, const T* ab, blasint ldab, const T* b, blasint ldb,
+              const T* x, blasint ldx, RealT<T>* ferr, RealT<T>* berr, T* work,
+              RealT<T>* rwork, blasint* iwork);
+
+// ---------------------------------------------------------------------------
+// Band bidiagonal reduction (gbbrd.cc). xGBBRD: WORK (2 * max(m, n)) for real
+// T, WORK (max(m, n)) and RWORK (max(m, n)) for complex T.
+
+template <typename T>
+void Largv(blasint n, T* x, blasint incx, T* y, blasint incy, RealT<T>* c,
+           blasint incc);
+template <typename T>
+void Lartv(blasint n, T* x, blasint incx, T* y, blasint incy, const RealT<T>* c,
+           const T* s, blasint incc);
+template <typename T>
+blasint Gbbrd(char vect, blasint m, blasint n, blasint ncc, blasint kl,
+              blasint ku, T* ab, blasint ldab, RealT<T>* d, RealT<T>* e, T* q,
+              blasint ldq, T* pt, blasint ldpt, T* c, blasint ldc, T* work,
+              RealT<T>* rwork);
+
+// ---------------------------------------------------------------------------
+// Matrices in packed storage (packed_aux.cc, ppsv.cc, spsv.cc, hpsv.cc,
+// tptrs.cc). Workspaces as for the band routines: IWORK for real T only, RWORK
+// for complex T only.
+
+template <typename T>
+void Spmv(char uplo, blasint n, T alpha, const T* ap, const T* x, blasint incx,
+          T beta, T* y, blasint incy);
+template <typename T>
+void Spr(char uplo, blasint n, T alpha, const T* x, blasint incx, T* ap);
+template <typename T>
+blasint Latps(char uplo, char trans, char diag, char normin, blasint n,
+              const T* ap, T* x, RealT<T>* scale, RealT<T>* cnorm);
+template <typename T>
+RealT<T> Lansp(char norm, char uplo, blasint n, const T* ap, RealT<T>* work);
+template <typename T>
+RealT<T> Lanhp(char norm, char uplo, blasint n, const T* ap, RealT<T>* work);
+template <typename T>
+RealT<T> Lantp(char norm, char uplo, char diag, blasint n, const T* ap,
+               RealT<T>* work);
+template <typename T>
+void Laqsp(char uplo, blasint n, T* ap, const RealT<T>* s, RealT<T> scond,
+           RealT<T> amax, char* equed);
+template <typename T>
+void Laqhp(char uplo, blasint n, T* ap, const RealT<T>* s, RealT<T> scond,
+           RealT<T> amax, char* equed);
+template <typename T>
+blasint Tpttr(char uplo, blasint n, const T* ap, T* a, blasint lda);
+template <typename T>
+blasint Trttp(char uplo, blasint n, const T* a, blasint lda, T* ap);
+template <typename T>
+blasint Pptrf(char uplo, blasint n, T* ap);
+template <typename T>
+blasint Pptrs(char uplo, blasint n, blasint nrhs, const T* ap, T* b,
+              blasint ldb);
+template <typename T>
+blasint Pptri(char uplo, blasint n, T* ap);
+template <typename T>
+blasint Ppsv(char uplo, blasint n, blasint nrhs, T* ap, T* b, blasint ldb);
+template <typename T>
+blasint Ppcon(char uplo, blasint n, const T* ap, RealT<T> anorm,
+              RealT<T>* rcond, T* work, RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Ppequ(char uplo, blasint n, const T* ap, RealT<T>* s, RealT<T>* scond,
+              RealT<T>* amax);
+template <typename T>
+blasint Pprfs(char uplo, blasint n, blasint nrhs, const T* ap, const T* afp,
+              const T* b, blasint ldb, T* x, blasint ldx, RealT<T>* ferr,
+              RealT<T>* berr, T* work, RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Ppsvx(char fact, char uplo, blasint n, blasint nrhs, T* ap, T* afp,
+              char* equed, RealT<T>* s, T* b, blasint ldb, T* x, blasint ldx,
+              RealT<T>* rcond, RealT<T>* ferr, RealT<T>* berr, T* work,
+              RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Sptrf(char uplo, blasint n, T* ap, blasint* ipiv);
+template <typename T>
+blasint Sptrs(char uplo, blasint n, blasint nrhs, const T* ap,
+              const blasint* ipiv, T* b, blasint ldb);
+template <typename T>
+blasint Sptri(char uplo, blasint n, T* ap, const blasint* ipiv, T* work);
+template <typename T>
+blasint Spsv(char uplo, blasint n, blasint nrhs, T* ap, blasint* ipiv, T* b,
+             blasint ldb);
+template <typename T>
+blasint Spcon(char uplo, blasint n, const T* ap, const blasint* ipiv,
+              RealT<T> anorm, RealT<T>* rcond, T* work, blasint* iwork);
+template <typename T>
+blasint Sprfs(char uplo, blasint n, blasint nrhs, const T* ap, const T* afp,
+              const blasint* ipiv, const T* b, blasint ldb, T* x, blasint ldx,
+              RealT<T>* ferr, RealT<T>* berr, T* work, RealT<T>* rwork,
+              blasint* iwork);
+template <typename T>
+blasint Spsvx(char fact, char uplo, blasint n, blasint nrhs, const T* ap,
+              T* afp, blasint* ipiv, const T* b, blasint ldb, T* x, blasint ldx,
+              RealT<T>* rcond, RealT<T>* ferr, RealT<T>* berr, T* work,
+              RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Hptrf(char uplo, blasint n, T* ap, blasint* ipiv);
+template <typename T>
+blasint Hptrs(char uplo, blasint n, blasint nrhs, const T* ap,
+              const blasint* ipiv, T* b, blasint ldb);
+template <typename T>
+blasint Hptri(char uplo, blasint n, T* ap, const blasint* ipiv, T* work);
+template <typename T>
+blasint Hpsv(char uplo, blasint n, blasint nrhs, T* ap, blasint* ipiv, T* b,
+             blasint ldb);
+template <typename T>
+blasint Hpcon(char uplo, blasint n, const T* ap, const blasint* ipiv,
+              RealT<T> anorm, RealT<T>* rcond, T* work, blasint* iwork);
+template <typename T>
+blasint Hprfs(char uplo, blasint n, blasint nrhs, const T* ap, const T* afp,
+              const blasint* ipiv, const T* b, blasint ldb, T* x, blasint ldx,
+              RealT<T>* ferr, RealT<T>* berr, T* work, RealT<T>* rwork,
+              blasint* iwork);
+template <typename T>
+blasint Hpsvx(char fact, char uplo, blasint n, blasint nrhs, const T* ap,
+              T* afp, blasint* ipiv, const T* b, blasint ldb, T* x, blasint ldx,
+              RealT<T>* rcond, RealT<T>* ferr, RealT<T>* berr, T* work,
+              RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Tptri(char uplo, char diag, blasint n, T* ap);
+template <typename T>
+blasint Tptrs(char uplo, char trans, char diag, blasint n, blasint nrhs,
+              const T* ap, T* b, blasint ldb);
+template <typename T>
+blasint Tpcon(char norm, char uplo, char diag, blasint n, const T* ap,
+              RealT<T>* rcond, T* work, RealT<T>* rwork, blasint* iwork);
+template <typename T>
+blasint Tprfs(char uplo, char trans, char diag, blasint n, blasint nrhs,
+              const T* ap, const T* b, blasint ldb, const T* x, blasint ldx,
+              RealT<T>* ferr, RealT<T>* berr, T* work, RealT<T>* rwork,
+              blasint* iwork);
+
 }  // namespace lapack
 }  // namespace hwyblas
 

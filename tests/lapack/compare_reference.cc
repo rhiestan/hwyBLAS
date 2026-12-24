@@ -5170,6 +5170,8 @@ void RunQrt(const BlasLibrary& hwy, const BlasLibrary& ref, I s) {
   rng = saved;
 }
 
+#include "compare_reference_storage.inc"
+
 template <typename T>
 void RunAll(const BlasLibrary& hwy, const BlasLibrary& ref, int cases) {
   std::vector<I> sizes = {0, 1, 2, 3, 5, 8, 16, 31, 64, 65, 100, 150, 200};
@@ -5305,6 +5307,7 @@ void RunAll(const BlasLibrary& hwy, const BlasLibrary& ref, int cases) {
     RunBand<T>(hwy, ref, n);
     RunGeneralized<T>(hwy, ref, n);
     RunQrt<T>(hwy, ref, n);
+    RunStorage<T>(hwy, ref, n);
   }
 }
 
