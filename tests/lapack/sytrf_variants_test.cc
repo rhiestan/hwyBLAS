@@ -422,33 +422,39 @@ TYPED_TEST(SytrfVariantsTest, SingularAndArgumentErrors) {
 }
 
 // N = 0, also for the routines that the drivers do not call then: nothing is
-// read or written (the null arrays would fault).
+// written. The arrays hold marks around the pointer passed (not null: the
+// routines form addresses from it).
 TYPED_TEST(SytrfVariantsTest, Empty) {
   using T = TypeParam;
+  const T mark = T(7);
   for (const bool herm : Kinds<T>()) {
     for (const char uplo : {'U', 'L'}) {
       const hwyblas_int n = 0, ld = 1, nb = 4;
       hwyblas_int info = -99, kb = -99;
-      T* null = nullptr;
-      hwyblas_int* ipiv = nullptr;
-      SYHE_F(tf2_rk, &uplo, &n, P(null), &ld, P(null), ipiv, &info, 1);
+      std::vector<T> a(3, mark), e(3, mark), w(3, mark);
+      std::vector<hwyblas_int> ipiv(3, 7);
+      SYHE_F(tf2_rk, &uplo, &n, P(&a[1]), &ld, P(&e[1]), &ipiv[1], &info, 1);
       EXPECT_EQ(info, 0);
-      SYHE_F(tf2_rook, &uplo, &n, P(null), &ld, ipiv, &info, 1);
+      SYHE_F(tf2_rook, &uplo, &n, P(&a[1]), &ld, &ipiv[1], &info, 1);
       EXPECT_EQ(info, 0);
+      bool done = false;
       if constexpr (IsComplex<T>::value) {
         if (herm) {
-          HWYBLAS_CALL_COMPLEX(T, lahef_rk, &uplo, &n, &nb, &kb, P(null), &ld,
-                               P(null), ipiv, P(null), &ld, &info, 1);
-        } else {
-          HWYBLAS_CALL(T, lasyf_rk, &uplo, &n, &nb, &kb, P(null), &ld, P(null),
-                       ipiv, P(null), &ld, &info, 1);
+          HWYBLAS_CALL_COMPLEX(T, lahef_rk, &uplo, &n, &nb, &kb, P(&a[1]), &ld,
+                               P(&e[1]), &ipiv[1], P(&w[1]), &ld, &info, 1);
+          done = true;
         }
-      } else {
-        HWYBLAS_CALL(T, lasyf_rk, &uplo, &n, &nb, &kb, P(null), &ld, P(null),
-                     ipiv, P(null), &ld, &info, 1);
+      }
+      if (!done) {
+        HWYBLAS_CALL(T, lasyf_rk, &uplo, &n, &nb, &kb, P(&a[1]), &ld, P(&e[1]),
+                     &ipiv[1], P(&w[1]), &ld, &info, 1);
       }
       EXPECT_EQ(info, 0);
       EXPECT_EQ(kb, 0);
+      const std::vector<T> marks(3, mark);
+      EXPECT_EQ(a, marks);
+      EXPECT_EQ(e, marks);
+      EXPECT_EQ(ipiv, std::vector<hwyblas_int>(3, 7));
     }
   }
 }
